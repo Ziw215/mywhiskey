@@ -1,0 +1,83 @@
+/* 마신 위스키 */
+.home__head { padding: 28px var(--gutter) 0; }
+.home__title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.home__title p { font-size: 15px; color: var(--text-sub); }
+.home__tools { margin-top: 16px; display: flex; gap: 8px; }
+.search {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 8px; background: var(--surface); color: var(--text-sub);
+  display: flex; align-items: center; gap: 10px;
+}
+.search:focus-within { outline: 3px solid var(--copper-link); outline-offset: 2px; }
+.search input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent;
+  color: var(--text); font-size: 16px; appearance: none; -webkit-appearance: none;
+}
+.home__tools select {
+  height: 48px; padding: 0 34px 0 12px; border: 1px solid var(--border-weak); border-radius: 8px;
+  background: transparent; font-size: 15px;
+}
+.home__tools .select > svg { right: 12px; }
+.shelf { padding: 12px var(--gutter) 0; }
+.shelf__item {
+  position: relative; padding-top: 16px; border-bottom: 2px solid var(--shelf);
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 52px; column-gap: 14px;
+}
+.shelf__text { min-width: 0; min-height: 112px; padding-bottom: 14px; font-size: 14px; }
+.shelf__text h2 { font: 600 19px/1.35 var(--font-title); letter-spacing: -0.03em; }
+.shelf__text h2 a { color: var(--text); }
+.shelf__text h2 a::after { content: ''; position: absolute; inset: 0; } /* 줄 전체가 눌린다 */
+.shelf__text h2 a:focus-visible { outline: none; }
+.shelf__text h2 a:focus-visible::after { outline: 3px solid var(--copper-link); outline-offset: 2px; }
+.shelf__count { font-size: 15px; }
+.shelf__when { color: var(--text-sub); }
+.shelf__line { margin-top: 2px; color: var(--patina); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 빈 화면, 준비 중, 오류 */
+.notice { padding: 44px var(--gutter) 0; }
+.notice__shelf { margin-bottom: 24px; border-bottom: 2px solid var(--shelf); }
+.notice h2 { font: 600 22px/1.35 var(--font-title); }
+.notice p { margin-top: 8px; color: var(--text-sub); }
+.notice .btn { margin-top: 22px; }
+.page-title { padding: 28px var(--gutter) 0; }
+
+/* 위스키 상세 */
+.hero { padding: 8px var(--gutter) 0; border-bottom: 2px solid var(--shelf); display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
+.hero__text { align-self: center; padding-bottom: 20px; }
+.facts { margin-top: 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 10px; font-size: 15px; line-height: 1.45; }
+.facts dt { color: var(--text-sub); }
+.summary { padding: 20px var(--gutter); background: var(--surface); display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.summary__sub { margin-top: 2px; font-size: 15px; color: var(--text-sub-raised); }
+.summary__quote { margin-top: 10px; }
+.records { padding: 26px var(--gutter) 0; }
+.records li + li { border-top: 1px solid var(--divider); }
+.records a {
+  min-height: 72px; padding: 14px 0; color: var(--text); line-height: 1.5;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center;
+}
+.records__when { display: block; font-size: 15px; color: var(--text-sub-raised); }
+
+/* 기록 보기 */
+.tasting { padding: 16px var(--gutter) 0; }
+.tasting__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.tasting__head h1 { font-size: 28px; }
+.tasting__quote { margin-top: 24px; font-size: 18px; }
+.tasting .facts { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--divider); grid-template-columns: 64px minmax(0, 1fr); gap: 12px; font-size: 16px; }
+
+/* 기록하기 폼 */
+.form { padding: 16px var(--gutter) 0; display: flex; flex-direction: column; gap: 28px; }
+.draft-note {
+  margin-bottom: -8px; padding: 4px 8px 4px 14px; border-radius: 8px; background: var(--surface); font-size: 15px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+}
+.info { border-block: 1px solid var(--divider); }
+.info summary {
+  min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 600; line-height: 1.4;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;
+}
+.info summary::-webkit-details-marker { display: none; }
+.info summary svg { transition: transform .15s; }
+.info[open] summary svg { transform: rotate(180deg); }
+.info__value { display: block; font-size: 14px; font-weight: 400; color: var(--text-sub); }
+.info__fields { padding: 4px 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.info__fields .field > label { font-size: 15px; font-weight: 500; }
+.info__fields .field:last-child { grid-column: 1 / -1; }

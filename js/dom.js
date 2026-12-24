@@ -1,0 +1,41 @@
+// 화면 요소를 만드는 작은 도우미. 문자열 자식은 항상 텍스트 노드가 되므로
+// 사용자 입력에 HTML이 섞여 있어도 그대로 글자로 보인다.
+
+export function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
+    else if (key === 'class') el.className = value;
+    else if (key === 'value') el.value = value;
+    else el.setAttribute(key, value === true ? '' : value);
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child !== null && child !== undefined && child !== false) el.append(child);
+  }
+  return el;
+}
+
+// 코드에 적어 둔 SVG 문자열만 넣는다. 사용자 입력을 넘기지 말 것.
+export function staticSvg(markup) {
+  const template = document.createElement('template');
+  template.innerHTML = markup.trim();
+  return template.content.firstElementChild;
+}
+
+const line = (size, box, width, body) =>
+  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 ${box} ${box}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+
+const ICONS = {
+  glass: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 62" fill="currentColor"><path d="M15 3C15 16 7 22 7 34 7 45 15 50 20 51V55L13 60H35L28 55V51C33 50 41 45 41 34 41 22 33 16 33 3Z"/></svg>',
+  book: line(26, 18, 1.3, '<path d="M9 4.5C7.5 3.3 5 3 2 3v11c3 0 5.5.3 7 1.5 1.5-1.2 4-1.5 7-1.5V3c-3 0-5.5.3-7 1.5zM9 4.5v11"/>'),
+  plus: line(24, 24, 2.2, '<path d="M12 5v14M5 12h14"/>'),
+  taste: line(26, 26, 1.9, '<path d="M4 7h11M4 13h18M4 19h7"/>'),
+  more: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="currentColor"><circle cx="6" cy="13" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="20" cy="13" r="2"/></svg>',
+  search: line(20, 20, 1.8, '<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17.5 17.5"/>'),
+  chevron: line(14, 14, 1.8, '<path d="M3 5l4 4 4-4"/>'),
+  back: line(24, 24, 2, '<path d="M14.5 6 8.5 12l6 6"/>'),
+  close: line(24, 24, 2, '<path d="M6 6l12 12M18 6 6 18"/>'),
+};
+
+export const icon = (name) => staticSvg(ICONS[name]);

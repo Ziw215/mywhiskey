@@ -1,0 +1,43 @@
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding: 80px 0 120px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.55 var(--font-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font: 600 30px/1.25 var(--font-title); letter-spacing: -0.02em; }
+h1:focus { outline: none; } /* 화면이 바뀔 때 코드로만 초점을 받는다 */
+h2 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+a { color: var(--copper-link); text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+svg { display: block; flex: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--copper-link); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* 화면 뼈대: 본문이 짧아도 아래 막대는 화면 끝에 붙는다 */
+#app {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding-top: var(--safe-top);
+}
+#app > main { flex: 1; width: 100%; max-width: var(--column); margin: 0 auto; padding-bottom: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

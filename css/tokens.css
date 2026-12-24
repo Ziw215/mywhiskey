@@ -1,0 +1,35 @@
+/* 디자인 토큰. 색과 글꼴은 여기서만 정하고, 다른 파일은 변수로 쓴다. */
+:root {
+  --bg: #14241F;
+  --surface: #1E342C;
+  --input: #2B463B;
+  --divider: #35513F;
+  --border-weak: #4C6B5D;
+  --border-strong: #6E8F80;
+
+  --text: #E8ECDF;
+  --text-sub: #A9BDB0;
+  --text-sub-raised: #B4C7BB; /* 올린 면(--surface) 위의 보조 글자 */
+  --error: #FFC2A6;
+
+  --copper: #DE9A78;
+  --on-copper: #16251F;
+  --copper-link: #EFB294;
+  --shelf: #A9694B;
+  --intensity: #8C523A; /* 2단계: 채운 강도 칸 */
+  --patina: #A3CFBE;
+
+  --label: #DDE3D0;
+  --on-label: #16251F;
+  --on-label-sub: #364A41;
+  --label-selected: #1D4A3A;
+  --on-label-selected: #F2F5EA;
+
+  --font-title: 'Hahmlet', 'Noto Serif KR', 'Noto Serif CJK KR', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+
+  --column: 640px; /* 넓은 화면에서 본문 최대 폭 */
+  --gutter: 20px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
