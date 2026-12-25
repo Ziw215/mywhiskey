@@ -54,6 +54,11 @@
     {"id": "nikka-from-the-barrel", "name": "닛카 프롬 더 배럴", "nameEn": "Nikka From the Barrel", "aliases": ["닛카 위스키 프롬 더 배럴", "니카 프롬 더 배럴"], "type": "블렌디드", "region": "일본", "age": null, "abv": 51.4},
     {"id": "nikka-yoichi", "name": "닛카 요이치", "nameEn": "Nikka Yoichi Single Malt", "aliases": ["요이치", "요이치 싱글 몰트", "닛카 싱글 몰트 요이치", "Yoichi", "Nikka Yoichi"], "type": "싱글 몰트", "region": "일본 홋카이도", "age": null, "abv": 45},
     {"id": "kavalan-classic", "name": "카발란 클래식", "nameEn": "Kavalan Classic", "aliases": ["카발란 클래식 싱글 몰트", "카바란 클래식", "Kavalan Classic Single Malt"], "type": "싱글 몰트", "region": "대만", "age": null, "abv": null},
-    {"id": "crown-royal", "name": "크라운 로얄", "nameEn": "Crown Royal", "aliases": ["크라운 로열", "크라운 로얄 디럭스", "크라운 로얄 파인 디럭스", "Crown Royal Deluxe", "Crown Royal Fine De Luxe"], "type": "블렌디드", "region": "캐나다", "age": null, "abv": 40}
+    {"id": "crown-royal", "name": "크라운 로얄", "nameEn": "Crown Royal", "aliases": ["크라운 로열", "크라운 로얄 디럭스", "크라운 로얄 파인 디럭스", "Crown Royal Deluxe", "Crown Royal Fine De Luxe"], "type": "블렌디드", "region": "캐나다", "age": null, "abv": 40},
+    {"id": "weller-special-reserve", "name": "웰러 스페셜 리저브", "nameEn": "Weller Special Reserve", "aliases": ["윌러 스페셜 리저브", "웰러 스페셜리저브", "윌러 스페셜리저브", "웰러 스페셜 리저브 버번", "W.L. Weller Special Reserve", "WL Weller Special Reserve"], "type": "버번", "region": "미국 켄터키", "age": null, "abv": 45},
+    {"id": "weller-antique-107", "name": "웰러 앤티크 107", "nameEn": "Weller Antique 107", "aliases": ["윌러 앤티크 107", "웰러 앤티크", "윌러 앤티크", "웰러 엔티크 107", "웰러 안티크 107", "웰러 107", "윌러 107", "Old Weller Antique 107", "Old Weller Antique", "W.L. Weller Antique 107", "Weller 107"], "type": "버번", "region": "미국 켄터키", "age": null, "abv": 53.5},
+    {"id": "weller-12", "name": "웰러 12년", "nameEn": "Weller 12 Year Old", "aliases": ["윌러 12년", "웰러 12", "윌러 12", "웰러12년", "W.L. Weller 12", "Weller 12", "Weller 12 Year"], "type": "버번", "region": "미국 켄터키", "age": 12, "abv": 45},
+    {"id": "eagle-rare-10", "name": "이글레어 10년", "nameEn": "Eagle Rare 10 Year Old", "aliases": ["이글 레어 10년", "이글래어 10년", "이글 래어 10년", "이글레어 10", "이글레어 버번 10년", "Eagle Rare 10", "Eagle Rare 10 Year"], "type": "버번", "region": "미국 켄터키", "age": 10, "abv": 45},
+    {"id": "eagle-rare-single-barrel-select", "name": "이글레어 싱글배럴", "nameEn": "Eagle Rare Single Barrel Select", "aliases": ["이글레어 싱글 배럴", "이글 레어 싱글배럴", "이글 레어 싱글 배럴", "이글래어 싱글배럴", "이글레어 싱글배럴 셀렉트", "이글레어 싱글 배럴 셀렉트", "이글레어 스토어픽", "Eagle Rare Single Barrel"], "type": "버번", "region": "미국 켄터키", "age": 10, "abv": 45}
   ]
 }

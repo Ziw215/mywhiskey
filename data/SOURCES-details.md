@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~2차 묶음 41종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~3차 묶음 46종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -89,3 +89,30 @@
 | bulleit-bourbon | UB | UB | UB | - | - | 가격과 역사는 이번에 확인하지 못함 |
 | knob-creek-9 | UB | UB | UB | - | - | 가격과 역사는 이번에 확인하지 못함 |
 | ballantines-17 | B17 | B17 | B17 | - | - | 공식 도수 40%(국내 병은 미확인). 가격과 역사는 확인하지 못함 |
+
+## 3차 묶음: 웰러와 이글레어
+
+2026년 12월 25일에 확인했습니다. 일부 페이지는 웹 도구가 저장해 둔 사본이며, 사본 날짜를 가격 기준일로 적었습니다.
+
+| 기호 | 페이지 |
+|---|---|
+| W107 | [데일리샷, 웰러 앤티크 107 750ml](https://dailyshot.co/m/item/15869) (2026-12-19 사본) |
+| W12 | [데일리샷, 웰러 12년 700ml](https://dailyshot.co/m/item/24872) (2026-12-19 사본) |
+| ER | [데일리샷, 이글레어 10년](https://dailyshot.co/m/item/3482?item=31181) (2026-12-15 사본) |
+| BE | [Breaking Bourbon, Eagle Rare 10](https://breakingbourbon.com/review/eagle-rare-10-year-single-barrel) |
+| DE | [Distiller, Eagle Rare Single Barrel Select](https://distiller.com/spirits/eagle-rare-single-barrel-select) |
+| BW | [Breaking Bourbon, Weller Special Reserve](https://breakingbourbon.com/review/weller-special-reserve-2020) |
+| WW | [The Whiskey Wash, 웰러 안내](https://thewhiskeywash.com/whiskey-articles/weller-explained-the-complete-guide-to-all-9-bourbons/) |
+
+| id | 도수·연수 | 향·맛·끝맛 | 역사 | 가격 | 메모 |
+|---|---|---|---|---|---|
+| weller-special-reserve | BW, WW | BW | BW, WW | - | 국내 판매 페이지를 찾지 못함. 국내 유통, 용량, 도수 미확인 |
+| weller-antique-107 | W107, WW | W107 | BW, WW | W107, 1곳 | 표시된 최저가 280,000원. 혜택가 276,000원은 할인이라 제외. 연수 표기 없음(WW) |
+| weller-12 | W12, WW | W12 | BW, WW | W12, 1곳 | 199,000원은 페이지 설명에 적힌 최저가(92곳 비교), 290,000원은 화면에 보인 매장의 할인 전 가격. 혜택가 286,000원 제외 |
+| eagle-rare-10 | ER, BE | ER | BE, DE | - | 정가 76,000원, 매장특가 75,000원을 봤으나 품절이고 용량이 750ml와 700ml로 엇갈려 비움 |
+| eagle-rare-single-barrel-select | DE | - | DE | - | 통마다 맛이 달라 맛을 비움. 국내 판매 페이지를 찾지 못함 |
+
+- **이글레어 두 항목의 차이**: 일반 10년은 현재 라벨에 싱글 배럴 표기가 없습니다(BE). 셀렉트는 매장이 통을 골라 사는 별도 상품입니다(DE). 연수와 도수는 같습니다. 예전 라벨의 일반 10년에도 "싱글 배럴"이 적혀 있어, 그 이름만으로는 어느 쪽인지 알 수 없습니다.
+- **표기 변경 시점**: 출처에 날짜가 없어 적지 않았습니다.
+- **열지 못한 곳**: 키햐의 상품 2개(1000009614, 1000018658)는 접속 규칙(robots.txt)을 확인할 수 없어 열리지 않았고, 다른 경로로 시도하지 않았습니다.
+- **발베니 12년 추가 확인**: 국내에서 43% 병도 750ml, 114,000원에 [따로 팔립니다](https://dailyshot.co/m/item/5931). 사전 항목은 40% 700ml 기준이라 바꾸지 않았습니다.
