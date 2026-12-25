@@ -12,7 +12,7 @@ const MIGRATIONS = [
     const tastings = db.createObjectStore('tastings', { keyPath: 'id' });
     tastings.createIndex('whiskyId', 'whiskyId');
     tastings.createIndex('drankAt', 'drankAt.at');
-    db.createObjectStore('tags', { keyPath: 'id' }); // 2단계
+    db.createObjectStore('tags', { keyPath: 'id' }); // 직접 추가한 태그
     db.createObjectStore('photos', { keyPath: 'id' }); // 3단계 { id, blob, ... }
     db.createObjectStore('places', { keyPath: 'id' }); // 3단계
     db.createObjectStore('settings', { keyPath: 'key' }); // { key, value }
@@ -26,6 +26,8 @@ const MIGRATIONS = [
     };
   },
 ];
+
+export const STORES = ['whiskies', 'tastings', 'tags', 'photos', 'places', 'settings'];
 
 let opening = null;
 

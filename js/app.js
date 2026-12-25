@@ -14,7 +14,10 @@ import { dictScreen } from './screens/dict.js';
 import { dictGroupScreen } from './screens/dict-group.js';
 import { dictInfoScreen } from './screens/dict-info.js';
 import { wishScreen } from './screens/wish.js';
-import { errorScreen, moreScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
+import { backupScreen } from './screens/backup.js';
+import { moreScreen } from './screens/more.js';
+import { tagsScreen } from './screens/tags.js';
+import { errorScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
 
 // 화면 함수는 params를 받아 { title, nodes }를 돌려준다(비동기 가능).
 const ROUTES = [
@@ -29,6 +32,8 @@ const ROUTES = [
   ['/record/:id', againScreen], // 내 위스키 id 또는 사전 id,
   ['/taste', tasteScreen],
   ['/more', moreScreen],
+  ['/tags', tagsScreen],
+  ['/backup', backupScreen],
   ['/whisky/:id', whiskyScreen],
   ['/tasting/:id', tastingScreen],
   ['/tasting/:id/edit', editScreen],

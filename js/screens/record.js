@@ -1,55 +1,44 @@
-// 기록하기와 기록 수정. 2단계에서 태그 강도와 가이드가 여기에 붙는다.
+// 기록하기와 기록 수정.
+//
+// 두 가지 모양이 같은 폼 값을 쓴다.
+//   빠른 방식: 한 화면에 모든 칸. 수정할 때도 이 모양이다.
+//   가이드: 위스키 → 색 → 향 → 맛 → 피니시 → 마무리. 단계는 방문 기록에도 남아 뒤로가기로 돌아간다.
 
 import { h, icon, isComposingKey } from '../dom.js';
-import { dictItem, findByItem, itemByName } from '../dict.js';
-import { drankAtFromWall, joinParts, toWallInput } from '../format.js';
-import { cameFrom, close, finishTo } from '../router.js';
+import { dictItem, findByItem, itemDetails } from '../dict.js';
+import { drankAtFromWall, toWallInput } from '../format.js';
+import { cameFrom, close, currentSub, dropSubs, finishTo, goSub, listenSub } from '../router.js';
 import {
-  deleteDraft, findTarget, getDraft, getTasting, listDrunk, listWhiskies, putDraft, requestPersistence, saveTasting,
+  deleteDraft, findTarget, getDraft, getSetting, getTags, getTasting, listDrunk, listWhiskies, putDraft,
+  requestPersistence, saveTasting, setSetting,
 } from '../store.js';
+import { colorName, PARTS, tagName } from '../tags.js';
 import { toast } from '../toast.js';
-import { actionbar } from '../components/bars.js';
 import { celebrate } from '../components/celebrate.js';
-import { openDictPicker } from '../components/dict-picker.js';
+import { colorPicker } from '../components/color-picker.js';
+import { showError } from '../components/field-error.js';
+import { STEP_NAMES, stepIntro, stepper, STEPS } from '../components/guide.js';
+import { intensityList } from '../components/intensity.js';
 import { preferencePicker } from '../components/preference.js';
-import { whiskyNameField } from '../components/whisky-name.js';
+import { tagAdder } from '../components/tag-adder.js';
+import { tagPicker } from '../components/tag-picker.js';
+import { EMPTY_WHISKY, whiskyFields, whiskyForm } from '../components/whisky-fields.js';
 import { notFoundScreen } from './simple.js';
 
-const TYPES = ['싱글 몰트', '블렌디드 몰트', '블렌디드', '싱글 그레인', '버번', '테네시', '라이', '싱글 팟 스틸', '기타'];
-
-// 폼 값은 화면에 보이는 그대로(문자열)이고, 초안에도 이 모양으로 저장한다.
-// auto는 전에 마신 위스키나 사전에서 자동으로 채운 정보. 이름을 바꾸면 함께 걷어 내려고 기억한다.
-// dictId는 목록에서 고른 사전 항목이거나, 직접 친 이름과 똑같은 사전 항목.
-const NO_INFO = { type: '', region: '', abv: '' };
-const EMPTY = { name: '', dictId: null, ...NO_INFO, auto: NO_INFO, preference: null, oneLiner: '', wall: '', place: '' };
-const INFO_NAMES = { type: '종류', region: '지역', abv: '도수' };
-
-const infoOf = (source) => ({ type: source.type ?? '', region: source.region ?? '', abv: String(source.abv ?? '') });
-
-// 위스키와 사전 항목을 골랐을 때 채울 정보. 이미 사전과 이어진 위스키는 내가 고친 값이 전부이고,
-// 처음 잇는 위스키는 빈칸만 사전으로 채운다.
-function infoFor(whisky, item) {
-  if (!whisky) return item ? infoOf(item) : NO_INFO;
-  const info = infoOf(whisky);
-  if (!item || whisky.dictId !== null) return info;
-  const extra = infoOf(item);
-  return Object.fromEntries(Object.keys(NO_INFO).map((key) => [key, info[key] || extra[key]]));
-}
-
-function formFor(whisky, item) {
-  const info = infoFor(whisky, item);
-  return { ...EMPTY, name: (whisky ?? item).name, dictId: whisky?.dictId ?? item?.id ?? null, ...info, auto: info };
-}
+// 초안에도 이 모양으로 저장한다. step은 가이드에서 보던 단계.
+const EMPTY = {
+  ...EMPTY_WHISKY, color: null, tags: [], preference: null, oneLiner: '', review: '', wall: '', place: '', step: null,
+};
 
 export const newRecordScreen = () => recordScreen({ draftId: 'draft:new', initial: EMPTY });
 
-// 다시 기록하기, 또는 사전 탭에서 고른 위스키 기록하기
+// 다시 기록하기, 또는 사전에서 온 기록하기
 export async function againScreen({ id }) {
   const whiskies = await listWhiskies();
   const item = dictItem(id);
   const whisky = whiskies.find((w) => w.id === id) ?? (item && findByItem(whiskies, item));
   if (!whisky && !item) return notFoundScreen('찾는 위스키가 없어요');
-  return recordScreen({ draftId: `draft:new:${whisky?.id ?? id}`, initial: formFor(whisky, item) });
+  return recordScreen({ draftId: `draft:new:${whisky?.id ?? id}`, initial: { ...EMPTY, ...whiskyForm(whisky, item) } });
 }
 
 export async function editScreen({ id }) {
@@ -60,9 +49,13 @@ export async function editScreen({ id }) {
     draftId: `draft:${id}`,
     editing: tasting,
     initial: {
-      ...formFor(whisky, null),
+      ...EMPTY,
+      ...whiskyForm(whisky, null),
+      color: tasting.color,
+      tags: tasting.tags,
       preference: tasting.preference,
       oneLiner: tasting.oneLiner,
+      review: tasting.review,
       wall: toWallInput(tasting.drankAt),
       place: tasting.place?.name ?? '',
     },
@@ -70,13 +63,19 @@ export async function editScreen({ id }) {
 }
 
 async function recordScreen({ draftId, initial, editing = null }) {
-  const [draft, drunk, whiskies] = await Promise.all([getDraft(draftId), listDrunk(), listWhiskies()]);
+  const [draft, drunk, whiskies, tags, savedGuide] = await Promise.all([
+    getDraft(draftId), listDrunk(), listWhiskies(), getTags(), getSetting('guide', null),
+  ]);
+  let guide = savedGuide;
+  const title = editing ? '기록 수정' : '기록하기';
+  // 화면 틀은 그대로 두고 폼만 다시 만든다(지우고 새로 쓰기, 되돌리기).
+  const frame = { title: h('h1', null, title), corner: h('div', { class: 'topbar__corner' }), bar: h('div', { class: 'actionbar__inner' }) };
   const holder = h('div');
-  const saveButton = h('button', { type: 'submit', form: 'record', class: 'btn btn--main' }, '저장');
-  const errorBox = h('p', { class: 'form-error', role: 'alert', hidden: true });
 
-  const build = (values, restored) => holder.replaceChildren(
-    recordForm({ form: { ...initial, ...values }, restored, drunk, whiskies, editing, draftId, saveButton, errorBox, startOver }));
+  const build = (values, restored) => holder.replaceChildren(recordForm({
+    form: { ...initial, ...values }, restored, guide, onGuide: (on) => { guide = on; },
+    drunk, whiskies, tags, editing, draftId, frame, title, startOver,
+  }));
 
   async function startOver(oldForm) {
     try {
@@ -85,41 +84,49 @@ async function recordScreen({ draftId, initial, editing = null }) {
       toast('쓰던 내용을 지우지 못했어요');
       return;
     }
+    await dropSubs();
     build(initial, false);
     toast('쓰던 내용을 지웠어요', {
       action: '되돌리기',
       onAction: async () => {
         await putDraft(draftId, oldForm).catch(() => {});
-        if (holder.isConnected) build(oldForm, true);
+        if (!holder.isConnected) return;
+        await dropSubs();
+        build(oldForm, true);
       },
     });
   }
 
   build(draft ?? initial, Boolean(draft));
 
-  const title = editing ? '기록 수정' : '기록하기';
   return {
     title,
     nodes: [
       h('header', { class: 'topbar' },
         h('button', { type: 'button', 'aria-label': '닫기', onclick: () => close('#/') }, icon('close')),
-        h('h1', null, title)),
+        frame.title, frame.corner),
       h('main', null, holder),
-      actionbar([errorBox, saveButton]),
+      h('div', { class: 'actionbar' }, frame.bar),
     ],
   };
 }
 
-function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveButton, errorBox, startOver }) {
+function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, editing, draftId, frame, title, startOver }) {
   // 수정 중인 기록이 원래 속한 위스키
   const own = editing && drunk.find((entry) => entry.whisky.id === editing.whiskyId);
+  let guided = guide === true && !editing;
+  let step = null; // 가이드일 때만
+  let focusNext = null; // 단계를 옮긴 뒤 제목 대신 초점을 줄 칸
+  let dirty = restored;
   let saving = false;
+  let saveLabel = '저장';
   let finished = false; // 저장이 끝난 뒤에는 초안을 다시 만들지 않는다
   let draftFailed = false;
 
-  // 글자를 칠 때마다 바로 보관해서, 앱이 갑자기 닫혀도 남는다.
+  // 바꿀 때마다 바로 보관해서, 앱이 갑자기 닫혀도 남는다.
   function change(patch) {
     Object.assign(form, patch);
+    dirty = true;
     if (finished) return;
     putDraft(draftId, { ...form }).then(() => { draftFailed = false; }, () => {
       if (!draftFailed) toast('쓰던 내용을 보관하지 못하고 있어요. 저장을 눌러 주세요.');
@@ -127,114 +134,94 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
     });
   }
 
-  /* 이름 */
-  const nameError = h('p', { class: 'field__error', id: 'name-error', hidden: true });
-  const nameHint = h('p', { class: 'field__hint field__hint--match', id: 'name-hint', 'aria-live': 'polite' });
-  const name = whiskyNameField({ value: form.name, drunk, onInput: onName, onPick });
-  const browse = h('button', {
-    type: 'button', class: 'text-btn',
-    onclick: () => openDictPicker({
-      drunk,
-      onPick: (item) => {
-        onPick({ whisky: findByItem(whiskies, item), item });
-        browse.focus();
-      },
-    }),
-  }, icon('book'), '사전에서 고르기');
+  /* 위스키 */
+  const whisky = whiskyFields({ form, change, drunk, whiskies, editing, own, onWhisky: () => intensity.update() });
 
-  // 자동으로 채웠던 칸과 빈칸만 바꾼다. 직접 적은 값은 두고, 새 정보와 다르면 그 이름을 돌려준다.
-  function fillInfo(patch, info) {
-    const kept = [];
-    for (const key of Object.keys(NO_INFO)) {
-      if (form[key] === form.auto[key] || !form[key].trim()) patch[key] = info[key];
-      else if (info[key] && info[key] !== form[key].trim()) kept.push(INFO_NAMES[key]);
-    }
-    change({ ...patch, auto: info });
-    paintInfo();
-    return kept;
-  }
+  /* 태그와 강도 */
+  const selected = () => new Set(form.tags.map((t) => t.tagId));
 
-  function onName(value) {
-    showError(name.input, nameError, '');
-    const item = itemByName(value);
-    const dictId = item?.id ?? null;
-    // 전에 마신 위스키와 맞으면 정보를 채우고, 벗어나면 채웠던 것만 걷어 낸다.
-    // 기록이 하나뿐인 위스키의 이름을 고치는 중이면(오타 수정) 그 정보를 유지한다.
-    const found = findTarget(whiskies, { name: value, dictId }) ?? (!item && own?.tastings.length === 1 ? own.whisky : null);
-    fillInfo({ name: value, dictId }, infoFor(found, item));
-    paintHint();
-  }
-
-  function onPick({ whisky, item }) {
-    showError(name.input, nameError, '');
-    const picked = formFor(whisky, item);
-    name.input.value = picked.name;
-    const kept = fillInfo({ name: picked.name, dictId: picked.dictId }, picked.auto);
-    paintHint(kept);
-  }
-
-  function paintHint(kept = []) {
-    const item = dictItem(form.dictId);
+  // 같은 위스키의 앞선 기록에서 이 태그에 마지막으로 매긴 강도
+  function lastOf(tagId) {
     const target = findTarget(whiskies, form);
-    const count = drunk.find((entry) => entry.whisky.id === target?.id)?.tastings.length;
-    const lines = [];
-    if (editing && target && target.id !== editing.whiskyId) {
-      lines.push(`이 기록을 위스키 ‘${target.name}’ 쪽으로 옮겨요.`);
-    } else if (editing && !target && form.name.trim() && own?.tastings.length > 1) {
-      lines.push('이 기록만 새 위스키로 나눠요. 다른 기록의 이름은 그대로예요.');
-    } else if (!editing && count) {
-      lines.push(`전에 ${count}번 마신 위스키예요. 같은 위스키로 묶어요.`);
-    }
-    const linking = item && target?.dictId !== item.id;
-    if (linking && target) lines.push('사전과 연결해 빈 정보를 채워요. 지난 기록은 그대로예요.');
-    if (kept.length) lines.push(`직접 적은 값(${kept.join(', ')})은 그대로 뒀어요. 사전과 다르니 병 라벨을 확인해 주세요.`);
-    else if (linking) {
-      lines.push(form.abv.trim()
-        ? '병 라벨의 도수가 다르면 위스키 정보에서 고쳐 주세요.'
-        : '도수는 사전에 없어요. 병 라벨을 보고 위스키 정보에 적어 주세요.');
-    }
-    nameHint.textContent = lines.join(' ');
-    nameHint.hidden = lines.length === 0;
+    const past = drunk.find((entry) => entry.whisky.id === target?.id)?.tastings
+      .filter((t) => !editing || t.drankAt.at < editing.drankAt.at) ?? [];
+    return past.flatMap((t) => t.tags).find((t) => t.tagId === tagId && t.intensity !== null)?.intensity ?? null;
   }
 
-  /* 위스키 정보 */
-  const type = h('select', { class: 'input', id: 'type', onchange: () => { change({ type: type.value }); paintSummary(); } },
-    h('option', { value: '' }, '선택 안 함'), TYPES.map((t) => h('option', { value: t }, t)));
-  const region = h('input', {
-    class: 'input', id: 'region', type: 'text', maxlength: 60, placeholder: '예: 스페이사이드', autocomplete: 'off', enterkeyhint: 'done',
-    oninput: () => { change({ region: region.value }); paintSummary(); },
+  function setTags(next, expand = null) {
+    change({ tags: next });
+    pickers.forEach((picker) => picker.update());
+    if (expand) intensity.expand(expand);
+    else intensity.update();
+    noTags.hidden = next.length > 0;
+    paintBar();
+  }
+
+  function toggleTag(tagId) {
+    // 한 화면에서 고를 때는 바로 강도 칸을 펼쳐 준다
+    if (!selected().has(tagId)) setTags([...form.tags, { tagId, intensity: null }], guided ? null : tagId);
+    else removeTag(tagId);
+  }
+
+  function removeTag(tagId) {
+    const had = form.tags.find((t) => t.tagId === tagId);
+    setTags(form.tags.filter((t) => t !== had));
+    if (had.intensity === null) return;
+    toast(`${tagName(tags, tagId)} 태그를 뺐어요`, {
+      action: '되돌리기',
+      onAction: () => { if (el.isConnected && !selected().has(tagId)) setTags([...form.tags, had]); },
+    });
+  }
+
+  const intensity = intensityList({
+    tags, getTags: () => form.tags, lastOf, onRemove: removeTag,
+    onSet: (tagId, value) => setTags(form.tags.map((t) => (t.tagId === tagId ? { ...t, intensity: value } : t))),
   });
-  const abvError = h('p', { class: 'field__error', id: 'abv-error', hidden: true });
-  const abv = h('input', {
-    class: 'input', id: 'abv', type: 'text', inputmode: 'decimal', maxlength: 6, placeholder: '예: 40', autocomplete: 'off',
-    enterkeyhint: 'done', 'aria-describedby': 'abv-error',
-    oninput: () => { showError(abv, abvError, ''); change({ abv: abv.value }); paintSummary(); },
-  });
-  const infoValue = h('span', { class: 'info__value' });
-  const info = h('details', { class: 'info' },
-    h('summary', null, h('span', null, '위스키 정보 ', h('span', { class: 'field__optional' }, '선택'), infoValue), icon('chevron')),
-    h('div', { class: 'info__fields' },
-      h('div', { class: 'field' }, h('label', { for: 'type' }, '종류'), h('div', { class: 'select' }, type, icon('chevron'))),
-      h('div', { class: 'field' }, h('label', { for: 'abv' }, '도수(%)'), abv, abvError),
-      h('div', { class: 'field' }, h('label', { for: 'region' }, '지역'), region)));
+  const partPickers = Object.fromEntries(PARTS.map(([part]) => [part, tagPicker({ part, tags, selected, onToggle: toggleTag })]));
 
-  function paintInfo() {
-    // 목록에 없는 종류(사전 항목 등)도 잃지 않게 보기에 더한다.
-    if (![...type.options].some((o) => o.value === form.type)) type.append(h('option', { value: form.type }, form.type));
-    type.value = form.type;
-    region.value = form.region;
-    abv.value = form.abv;
-    paintSummary();
-  }
-  function paintSummary() {
-    const abvText = form.abv.trim();
-    infoValue.textContent = joinParts(form.type, form.region.trim(), abvText && `${abvText.replace('%', '')}%`) || '종류, 지역, 도수';
+  // 자주 쓴 태그부터
+  const uses = new Map();
+  for (const { tagId } of drunk.flatMap((entry) => entry.tastings).flatMap((t) => t.tags)) uses.set(tagId, (uses.get(tagId) ?? 0) + 1);
+  const frequent = [...uses].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([tagId]) => tagId);
+  const quickAdder = tagAdder({ id: 'tag-search', tags, selected, onToggle: toggleTag, suggested: frequent, open: true });
+  const guideAdder = tagAdder({ id: 'tag-add', tags, selected, onToggle: toggleTag });
+  const pickers = [...Object.values(partPickers), quickAdder, guideAdder];
+  const noTags = h('p', { class: 'field__hint', hidden: form.tags.length > 0 }, '고른 태그가 없어요. 태그를 고르면 여기서 세기를 남길 수 있어요.');
+
+  // 빠른 방식: 향/맛/피니시 가운데 하나를 골라 펼친다
+  let part = 'nose';
+  const partHolder = h('div');
+  const partTabs = PARTS.map(([key, name]) => h('button', { type: 'button', onclick: () => { part = key; paintPart(); } }, name));
+  function paintPart() {
+    partTabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(PARTS[i][0] === part)));
+    partHolder.replaceChildren(partPickers[part].el);
   }
 
-  /* 나머지 */
+  // 사전의 맛 설명은 먼저 보여 주지 않는다. 있을 때만 접어서 둔다.
+  function dictNote(key) {
+    const holder = h('div');
+    const item = dictItem(form.dictId);
+    if (item) {
+      itemDetails(item.id).then((details) => {
+        if (!details[key]) return;
+        holder.append(h('details', { class: 'dict-note' },
+          h('summary', null, '사전에는 이렇게 적혀 있어요', icon('chevron')),
+          h('p', null, details[key]),
+          h('p', { class: 'field__hint' }, '참고일 뿐이에요. 내가 느낀 대로 남기면 됩니다.')));
+      });
+    }
+    return holder;
+  }
+
+  /* 나머지 칸 */
+  const color = colorPicker(form.color, (value) => { change({ color: value }); paintBar(); });
   const oneLiner = h('input', {
     class: 'input', id: 'one-liner', type: 'text', value: form.oneLiner, maxlength: 140, autocomplete: 'off', enterkeyhint: 'done',
     oninput: () => change({ oneLiner: oneLiner.value }),
+  });
+  const review = h('textarea', {
+    class: 'input input--long', id: 'review', maxlength: 5000, rows: 4, value: form.review,
+    oninput: () => change({ review: review.value }),
   });
   const wallError = h('p', { class: 'field__error', id: 'wall-error', hidden: true });
   const wall = h('input', {
@@ -245,24 +232,166 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
     class: 'input', id: 'place', type: 'text', value: form.place, maxlength: 80, placeholder: '예: 집', autocomplete: 'off', enterkeyhint: 'done',
     oninput: () => change({ place: place.value }),
   });
+  const optional = (id, text, field) => h('div', { class: 'field' },
+    h('label', { for: id }, `${text} `, h('span', { class: 'field__optional' }, '선택')), field);
+  const rest = [
+    preferencePicker(form.preference, (value) => change({ preference: value })),
+    optional('one-liner', '한줄평', oneLiner),
+    optional('review', '후기', review),
+    h('div', { class: 'field' }, h('label', { for: 'wall' }, '마신 시간'), wall, wallError,
+      h('p', { class: 'field__hint', id: 'wall-hint' }, editing ? '비워 두면 원래 시각을 그대로 둬요.' : '비워 두면 저장하는 시각으로 남아요.')),
+    optional('place', '장소', place),
+  ];
+
+  let note = restored && h('div', { class: 'draft-note' },
+    h('span', null, '쓰던 내용을 불러왔어요'),
+    h('button', { type: 'button', class: 'text-btn', onclick: () => startOver({ ...form }) }, editing ? '원래 기록으로' : '지우고 새로 쓰기'));
+
+  // 가이드를 켤지 끌지 정한 적이 없을 때만 권한다
+  let offer = guide === null && !editing && h('div', { class: 'offer' },
+    h('p', { class: 'offer__title' }, '처음이라면 가이드와 함께 해 보세요'),
+    h('p', null, '색, 향, 맛을 한 가지씩 물어볼게요. 언제든 끄거나 건너뛸 수 있어요.'),
+    h('div', { class: 'offer__buttons' },
+      h('button', { type: 'button', class: 'btn', onclick: () => turnGuide(true) }, '가이드 켜기'),
+      h('button', { type: 'button', class: 'text-btn', onclick: () => turnGuide(false) }, '괜찮아요')));
+
+  /* 화면 배치 */
+  const saveButton = h('button', { type: 'submit', form: 'record' });
+  const errorBox = h('p', { class: 'form-error', role: 'alert', hidden: true });
+  const el = h('form', {
+    class: 'form', id: 'record', novalidate: true, onsubmit: save,
+    // 키보드의 완료 키는 저장이 아니라 키보드 닫기. 쓰다 만 기록이 저장되지 않게 한다.
+    onkeydown: (event) => {
+      if (event.key !== 'Enter' || isComposingKey(event) || event.target.tagName !== 'INPUT') return;
+      event.preventDefault();
+      event.target.blur();
+    },
+  });
+
+  function sections() {
+    if (!guided) {
+      paintPart();
+      return [
+        note, whisky.nameEl, whisky.infoEl, offer,
+        h('section', { class: 'field' }, h('h2', null, '색 ', h('span', { class: 'field__optional' }, '선택')), color),
+        h('section', { class: 'field' },
+          h('h2', null, '태그와 강도 ', h('span', { class: 'field__optional' }, '선택')),
+          h('p', { class: 'field__hint' }, '느낀 것을 고르고 얼마나 강했는지 남겨요. 좋고 싫음은 아래 선호도에 따로 적어요.'),
+          quickAdder.el,
+          h('div', { class: 'segments', role: 'group', 'aria-label': '언제 느꼈나요' }, partTabs), partHolder, intensity.el),
+        ...rest,
+      ];
+    }
+    if (step === 'start') return [note, whisky.nameEl, whisky.infoEl];
+    const top = [note, stepper(step, hasPick, goSub), stepIntro(step)];
+    if (step === 'color') return [...top, color];
+    if (step === 'final') return [...top, h('div', null, noTags, intensity.el, guideAdder.el), ...rest];
+    return [...top, partPickers[step].el, guideAdder.el, dictNote(step)];
+  }
+
+  const partTags = (key) => form.tags.filter((t) => tags.get(t.tagId)?.part === key);
+  function hasPick(key) {
+    if (key === 'color') return form.color !== null;
+    return key !== 'final' && partTags(key).length > 0;
+  }
+
+  // 아래 막대. 저장 단추는 어느 단계에서나 하나 있다.
+  function paintBar() {
+    const index = STEPS.indexOf(step);
+    const back = () => h('button', { type: 'button', class: 'btn', onclick: () => goSub(STEPS[index - 1]) }, '이전');
+    const next = (text) => h('button', { type: 'button', class: 'btn btn--main', 'data-key': 'next', onclick: goNext }, text);
+    const pair = (...children) => h('div', { class: 'actionbar__pair' }, children);
+    let content;
+    saveLabel = '저장';
+    saveButton.className = 'btn btn--main';
+    if (!guided) {
+      content = [saveButton];
+    } else if (step === 'start') {
+      saveButton.className = 'btn';
+      content = [pair(saveButton, next(`다음: ${STEP_NAMES[STEPS[index + 1]]}`))];
+    } else if (step === 'final') {
+      content = [pair(back(), saveButton)];
+    } else {
+      saveLabel = '여기까지 저장';
+      saveButton.className = 'text-btn';
+      const picked = step === 'color' ? colorName(form.color) : partTags(step).map((t) => tagName(tags, t.tagId)).join(', ');
+      content = [
+        h('div', { class: 'picked' }, h('p', null, picked && [h('span', null, `고른 ${STEP_NAMES[step]} `), picked]), saveButton),
+        pair(back(), next(picked ? `다음: ${STEP_NAMES[STEPS[index + 1]]}` : '건너뛰기')),
+      ];
+    }
+    if (!saving) saveButton.textContent = saveLabel;
+    frame.bar.replaceChildren(errorBox, ...content);
+  }
+
+  function layout() {
+    el.replaceChildren(...sections().filter(Boolean));
+    paintBar();
+    frame.title.textContent = guided && step !== 'start' ? form.name.trim() : title;
+    frame.corner.replaceChildren(...(editing ? [] : [h('button', {
+      type: 'button', class: 'text-btn', onclick: () => turnGuide(!guided),
+    }, guided ? '가이드 끄기' : '가이드 켜기')]));
+  }
+
+  /* 가이드 단계 */
+  function showStep(next) {
+    if (!guided || !next || next === step) return;
+    step = next;
+    form.step = next;
+    if (dirty) change({}); // 아직 아무것도 안 적었으면 초안을 만들지 않는다
+    note = null;
+    layout();
+    window.scrollTo(0, 0);
+    const target = focusNext ?? el.querySelector('.step-intro__title');
+    focusNext = null;
+    if (target) target.focus({ preventScroll: target.tagName === 'H2' });
+  }
+
+  function goNext() {
+    if (step === 'start') {
+      const { problem } = whisky.read();
+      if (problem) {
+        problem.focus();
+        return;
+      }
+    }
+    goSub(STEPS[STEPS.indexOf(step) + 1]);
+  }
+
+  async function turnGuide(on) {
+    setSetting('guide', on).catch(() => {}); // 못 외워도 이번에는 바뀐다
+    onGuide(on);
+    offer = null;
+    await dropSubs();
+    guided = on;
+    form.step = null;
+    step = null;
+    if (on) startGuide();
+    layout();
+    window.scrollTo(0, 0);
+    frame.corner.firstChild.focus({ preventScroll: true });
+  }
+
+  // 이름을 이미 알면(다시 기록하기 등) 색부터
+  function startGuide() {
+    const saved = currentSub() ?? form.step;
+    if (!form.name.trim()) step = 'start';
+    else step = STEPS.includes(saved) ? saved : 'color';
+    listenSub(step, showStep);
+  }
 
   /* 확인하고 저장 */
+  function reveal(field, where) {
+    if (guided && step !== where) {
+      focusNext = field;
+      goSub(where);
+    } else {
+      field.focus();
+    }
+  }
+
   function readInput() {
-    const problems = [];
-    const check = (field, box, message) => {
-      showError(field, box, message);
-      if (message) problems.push(field);
-    };
-
-    const cleanName = form.name.trim().replace(/\s+/g, ' ');
-    check(name.input, nameError, cleanName ? '' : '위스키 이름을 적어 주세요.');
-
-    const abvText = form.abv.trim().replace('%', '').replace(',', '.');
-    const abvNumber = abvText === '' ? null : Number(abvText);
-    const abvOk = abvNumber === null || (abvNumber > 0 && abvNumber <= 100);
-    check(abv, abvError, abvOk ? '' : '0보다 크고 100 이하인 숫자로 적어 주세요.');
-    if (!abvOk) info.open = true;
-
+    const { problem, value } = whisky.read();
     // 시각을 건드리지 않았으면 원래 값(초와 시간대)을 그대로 둔다. 고쳤으면 원래 시간대로 읽는다.
     let drankAt = null;
     let wallMessage = '';
@@ -272,29 +401,27 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
       drankAt = drankAtFromWall(form.wall, editing?.drankAt.timeZone);
       if (Date.parse(drankAt.at) > Date.now()) wallMessage = '아직 오지 않은 시각이에요.';
     }
-    check(wall, wallError, wallMessage);
+    showError(wall, wallError, wallMessage);
 
-    if (problems.length) {
-      problems[0].focus();
-      return null;
-    }
+    if (problem) reveal(problem, 'start');
+    else if (wallMessage) reveal(wall, 'final');
+    if (problem || wallMessage) return null;
     return {
-      name: cleanName,
-      dictId: form.dictId,
-      type: form.type || null,
-      region: form.region.trim() || null,
-      abv: abvNumber,
+      ...value,
       drankAt,
       placeName: form.place.trim(),
       preference: form.preference,
       oneLiner: form.oneLiner.trim(),
+      review: form.review.trim(),
+      color: form.color,
+      tags: form.tags,
     };
   }
 
   function setSaving(on) {
     saving = on;
     saveButton.disabled = on;
-    saveButton.textContent = on ? '저장하는 중' : '저장';
+    saveButton.textContent = on ? '저장하는 중' : saveLabel;
   }
 
   async function save(event) {
@@ -337,33 +464,7 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
     return `#/whisky/${encodeURIComponent(tasting.whiskyId)}`;
   }
 
-  const el = h('form', {
-    class: 'form', id: 'record', novalidate: true, onsubmit: save,
-    // 키보드의 완료 키는 저장이 아니라 키보드 닫기. 쓰다 만 기록이 저장되지 않게 한다.
-    onkeydown: (event) => {
-      if (event.key !== 'Enter' || isComposingKey(event) || event.target.tagName !== 'INPUT') return;
-      event.preventDefault();
-      event.target.blur();
-    },
-  },
-  restored && h('div', { class: 'draft-note' },
-    h('span', null, '쓰던 내용을 불러왔어요'),
-    h('button', { type: 'button', class: 'text-btn', onclick: () => startOver({ ...form }) }, editing ? '원래 기록으로' : '지우고 새로 쓰기')),
-  h('div', { class: 'field' }, h('label', { for: 'name' }, '위스키 이름'), name.el, nameError, nameHint, browse),
-  info,
-  preferencePicker(form.preference, (preference) => change({ preference })),
-  h('div', { class: 'field' }, h('label', { for: 'one-liner' }, '한줄평 ', h('span', { class: 'field__optional' }, '선택')), oneLiner),
-  h('div', { class: 'field' }, h('label', { for: 'wall' }, '마신 시간'), wall, wallError,
-    h('p', { class: 'field__hint', id: 'wall-hint' }, editing ? '비워 두면 원래 시각을 그대로 둬요.' : '비워 두면 저장하는 시각으로 남아요.')),
-  h('div', { class: 'field' }, h('label', { for: 'place' }, '장소 ', h('span', { class: 'field__optional' }, '선택')), place));
-
-  paintInfo();
-  paintHint();
+  if (guided) startGuide();
+  layout();
   return el;
-}
-
-function showError(field, box, message) {
-  box.textContent = message;
-  box.hidden = !message;
-  field.setAttribute('aria-invalid', String(Boolean(message)));
 }

@@ -300,7 +300,7 @@ def 뒤로가기(page, site):
     for tab in ("사전", "취향", "더보기"):
         page.click(f'.tabbar >> text="{tab}"')
         heading(page, tab)
-        if tab != "사전":  # 사전은 개편으로 내용이 생겼다
+        if tab == "취향":  # 사전과 더보기에는 내용이 생겼다
             expect(page.get_by_text("준비 중이에요")).to_be_visible()
     page.go_back()
     heading(page, "취향")
@@ -431,8 +431,8 @@ def 서버가_꺼져도_열리고_저장된다(page, site):
 def 새_버전을_배포하면_알리고_바꾼다(page, site):
     page.goto(site.url)
     until(page, "navigator.serviceWorker.controller")
-    simple = site.app / "js/screens/simple.js"
-    simple.write_text(simple.read_text().replace("백업은 준비 중이에요", "두 번째 버전"))
+    more = site.app / "js/screens/more.js"
+    more.write_text(more.read_text().replace("기록은 이 기기에만", "두 번째 버전"))
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
     page.goto(site.url + "#/record")
     fill(page, "업데이트 중에 쓰던 것")
@@ -525,8 +525,8 @@ def 키보드와_이름표(page, site):
     unnamed = page.evaluate("""() => [...document.querySelectorAll('#app input, #app select')]
       .filter(e => !e.labels.length && !e.getAttribute('aria-label')).length""")
     assert unnamed == 0
-    page.keyboard.press("Tab")
-    page.keyboard.press("Tab")
+    for _ in range(3):  # 닫기, 가이드 켜기, 이름
+        page.keyboard.press("Tab")
     assert page.evaluate("document.activeElement.id") == "name"
     assert page.evaluate("getComputedStyle(document.activeElement).outlineStyle") == "solid"
     page.emulate_media(reduced_motion="reduce")

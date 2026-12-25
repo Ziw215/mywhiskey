@@ -3,10 +3,12 @@
 import { h } from '../dom.js';
 import { formatDate, formatTime } from '../format.js';
 import { finishTo, go, refresh } from '../router.js';
-import { deleteTasting, getTasting, restoreTasting } from '../store.js';
+import { deleteTasting, getTags, getTasting, restoreTasting } from '../store.js';
+import { colorName } from '../tags.js';
 import { toast } from '../toast.js';
 import { facts } from '../components/facts.js';
 import { preferenceLabel } from '../components/preference.js';
+import { tagFacts } from '../components/tag-list.js';
 import { actionbar, backbar } from '../components/bars.js';
 import { notFoundScreen } from './simple.js';
 
@@ -22,7 +24,7 @@ async function undoDelete(tasting) {
 }
 
 export async function tastingScreen({ id }) {
-  const found = await getTasting(id);
+  const [found, tags] = await Promise.all([getTasting(id), getTags()]);
   if (!found) return notFoundScreen('찾는 기록이 없어요');
   const { tasting, whisky } = found;
   const whiskyHash = `#/whisky/${encodeURIComponent(whisky.id)}`;
@@ -49,7 +51,11 @@ export async function tastingScreen({ id }) {
         h('article', { class: 'tasting' },
           h('div', { class: 'tasting__head' }, h('h1', null, whisky.name), preferenceLabel(tasting.preference)),
           tasting.oneLiner && h('p', { class: 'tasting__quote' }, `“${tasting.oneLiner}”`),
+          tasting.tags.length > 0 && h('section', { class: 'tasting__part' },
+            h('h2', null, '태그 강도'), facts(tagFacts(tasting.tags, tags))),
+          tasting.review && h('section', { class: 'tasting__part' }, h('h2', null, '후기'), h('p', { class: 'tasting__review' }, tasting.review)),
           facts([
+            ['색', colorName(tasting.color)],
             ['마신 때', `${formatDate(tasting.drankAt, { weekday: true })} ${formatTime(tasting.drankAt)}`],
             ['장소', tasting.place?.name],
           ]))),

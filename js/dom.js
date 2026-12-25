@@ -38,11 +38,27 @@ const ICONS = {
   check: line(14, 18, 2.6, '<path d="M3.5 9.5 7.5 13.5 14.5 5"/>'),
   next: line(18, 18, 1.8, '<path d="M7 4.5 11.5 9 7 13.5"/>'),
   bookmark: line(20, 20, 1.7, '<path d="M5 3h10v14l-5-4-5 4z"/>'),
+  fruit: line(28, 28, 1.7, '<path d="M14 9C11 7 5 8 5 15c0 5 3.5 9 6 9 1.5 0 2-.7 3-.7s1.5.7 3 .7c2.5 0 6-4 6-9 0-7-6-8-9-6zM14 9c0-3 1.5-5 4-5.5"/>'),
+  sweet: line(28, 28, 1.7, '<path d="M8 9h12v13a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zM7 5h14v4H7zM8 15c2 2 4-1.5 6 0s4 1.5 6 0"/>'),
+  wood: line(28, 28, 1.7, '<path d="M8 4h12c3 6 3 14 0 20H8C5 18 5 10 8 4zM6.3 10h15.4M6.3 18h15.4M14 4v20"/>'),
+  smoke: line(28, 28, 1.7, '<path d="M9 24c-4-4 3-6 0-10s2-6 1-10M15 24c-4-4 3-6 0-10s2-6 1-10M21 24c-4-4 3-6 0-10s2-6 1-10"/>'),
+  floral: line(28, 28, 1.7, '<circle cx="14" cy="14" r="3"/><circle cx="14" cy="7" r="4"/><circle cx="14" cy="21" r="4"/><circle cx="7" cy="14" r="4"/><circle cx="21" cy="14" r="4"/>'),
+  spice: line(28, 28, 1.7, '<path d="M9 11h10l1 11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zM9 11c0-4 2-7 5-7s5 3 5 7M12.5 7.5v.1M15.5 7.5v.1"/>'),
+  grain: line(28, 28, 1.7, '<path d="M14 25V8M14 8c-2-1.5-2-3.5 0-5 2 1.5 2 3.5 0 5zM14 14c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM14 14c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5zM14 20c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.5zM14 20c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.5z"/>'),
+  sea: line(28, 28, 1.7, '<path d="M4 10c3.3-3 6.7 3 10 0s6.7 3 10 0M4 16c3.3-3 6.7 3 10 0s6.7 3 10 0M4 22c3.3-3 6.7 3 10 0s6.7 3 10 0"/>'),
+  file: line(20, 20, 1.7, '<path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M4 11v5h12v-5"/>'),
   back: line(24, 24, 2, '<path d="M14.5 6 8.5 12l6 6"/>'),
   close: line(24, 24, 2, '<path d="M6 6l12 12M18 6 6 18"/>'),
 };
 
 export const icon = (name) => staticSvg(ICONS[name]);
+
+// root 안을 다시 그려도 초점이 같은 단추(data-key)에 남게 한다.
+export function keepFocus(root, redraw) {
+  const key = root.contains(document.activeElement) && document.activeElement.dataset.key;
+  redraw();
+  if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+}
 
 // 한글 조합을 끝내는 키 입력인지. Safari는 조합이 끝난 직후의 Enter를 keyCode 229로만 알려 준다.
 export const isComposingKey = (event) => event.isComposing || event.keyCode === 229;

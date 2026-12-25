@@ -429,8 +429,8 @@ def 다_모은_기록은_사전이_늘어도_남는다(page, site):
 @test
 def 위시리스트(page, site):
     page.goto(site.url + "#/more")
-    expect(page.locator(".more__link")).to_contain_text("0종")
-    page.click(".more__link")
+    expect(page.locator(".more__link").first).to_contain_text("0종")
+    page.click("text=위시리스트")
     expect(page.get_by_text("아직 담은 위스키가 없어요")).to_be_visible()
     for key in ("bowmore-12", "ardbeg-10"):
         page.goto(site.url + f"#/dict/w/{key}")
@@ -443,9 +443,9 @@ def 위시리스트(page, site):
     page.reload()
     expect(page.locator(".wish")).to_have_attribute("aria-pressed", "true")  # 마셔도 남는다
     page.goto(site.url + "#/more")
-    expect(page.locator(".more__link")).to_contain_text("2종")
+    expect(page.locator(".more__link").first).to_contain_text("2종")
     shot(page, "more", full=False)
-    page.click(".more__link")
+    page.click("text=위시리스트")
     expect(page.locator(".dict-row")).to_have_count(2)
     shot(page, "wish-list", full=False)
     page.locator(".dict-row").first.click()
@@ -454,6 +454,22 @@ def 위시리스트(page, site):
     expect(page.locator(".wish")).to_have_attribute("aria-pressed", "false")
     page.click(".topbar button")
     expect(page.locator(".dict-row")).to_have_count(1)
+
+
+@test
+def 지금_탭을_다시_눌러도_뒤로가기가_맞다(page, site):
+    page.goto(site.url + "#/")
+    page.click('.tabbar >> text="사전"')
+    heading(page, "사전")
+    for _ in range(3):
+        page.click('.tabbar >> text="사전"')
+        page.wait_for_timeout(50)
+    label(page, "싱글 몰트").click()
+    heading(page, "싱글 몰트")
+    page.go_back()
+    heading(page, "사전")
+    page.go_back()
+    heading(page, "마신 위스키")
 
 
 @test

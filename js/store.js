@@ -3,7 +3,8 @@
 
 import { transaction, wait } from './db.js';
 import { dictItem, findByItem, findByName, itemByName } from './dict.js';
-import { drankAtFromMs } from './format.js';
+import { drankAtFromMs, normalize } from './format.js';
+import { DEFAULT_TAGS, findTagByName, tagMap } from './tags.js';
 
 function newId(prefix) {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -64,7 +65,7 @@ export const listWhiskies = () => transaction('whiskies', 'readonly', (s) => wai
 
 /* ---------- 저장 ---------- */
 
-// input = { name, dictId|null, type, region, abv, drankAt|null, placeName, preference, oneLiner }
+// input = { name, dictId|null, type, region, abv, drankAt|null, placeName, preference, oneLiner, review, color|null, tags }
 // tastingId가 있으면 수정, 없으면 새 기록. 저장된 기록을 돌려준다.
 // 위스키, 시음 기록, 초안 삭제를 한 트랜잭션으로 묶어서 일부만 저장되는 일이 없다.
 export function saveTasting(input, { tastingId = null, draftId }) {
@@ -81,7 +82,7 @@ export function saveTasting(input, { tastingId = null, draftId }) {
     }
 
     const tasting = {
-      tags: [], review: '', color: null, photoIds: [], // 뒤 단계에서 채운다
+      photoIds: [], // 3단계
       ...existing,
       id: tastingId ?? newId('tasting'),
       whiskyId: whisky.id,
@@ -89,6 +90,9 @@ export function saveTasting(input, { tastingId = null, draftId }) {
       place,
       preference: input.preference,
       oneLiner: input.oneLiner,
+      review: input.review,
+      color: input.color,
+      tags: input.tags.map(({ tagId, intensity }) => ({ tagId, intensity })), // 강도를 안 골랐으면 null
       draft: false,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
@@ -132,7 +136,7 @@ async function resolveWhisky(s, input, existing, now) {
   const found = findTarget(whiskies, input);
 
   if (found) {
-    const updated = { ...found, ...info };
+    const updated = { ...found, ...info, updatedAt: now };
     if (item && found.dictId === null && !whiskies.some((w) => w.dictId === item.id)) Object.assign(updated, { dictId: item.id, age: found.age ?? item.age });
     // 수정 화면에서 같은 위스키의 표기만 고친 경우
     if (existing?.whiskyId === found.id) updated.name = input.name;
@@ -147,7 +151,7 @@ async function resolveWhisky(s, input, existing, now) {
     const current = await wait(s.whiskies.get(existing.whiskyId));
     const count = await wait(s.tastings.index('whiskyId').count(existing.whiskyId));
     if (current?.source === 'user' && count === 1) {
-      const renamed = { ...current, ...info, ...link, name: input.name };
+      const renamed = { ...current, ...info, ...link, name: input.name, updatedAt: now };
       s.whiskies.put(renamed);
       return renamed;
     }
@@ -155,7 +159,7 @@ async function resolveWhisky(s, input, existing, now) {
 
   const created = {
     id: item?.id ?? newId('user'), name: input.name, aliases: [], ...info, ...link,
-    source: item ? 'dict' : 'user', createdAt: now,
+    source: item ? 'dict' : 'user', createdAt: now, updatedAt: now,
   };
   s.whiskies.put(created);
   return created;
@@ -185,6 +189,31 @@ export const putDraft = (id, form) =>
 
 export const deleteDraft = (id) =>
   transaction('tastings', 'readwrite', (s) => { s.tastings.delete(id); });
+
+/* ---------- 태그 ----------
+   tags 스토어에는 직접 추가한 태그만 있다: { id: 'tag-…', name, hidden, createdAt, updatedAt } */
+
+export const getTags = async () => tagMap(await transaction('tags', 'readonly', (s) => wait(s.tags.getAll())));
+
+// 이름이 같은 태그가 있으면 그것을(숨겼으면 다시 보이게), 없으면 새로 만들어 돌려준다.
+export const createTag = (name) => transaction('tags', 'readwrite', async (s) => {
+  const now = new Date().toISOString();
+  const same = findTagByName([...DEFAULT_TAGS, ...await wait(s.tags.getAll())], name);
+  if (same && !same.hidden) return same;
+  const tag = same ? { ...same, hidden: false, updatedAt: now } : { id: newId('tag'), name, hidden: false, createdAt: now, updatedAt: now };
+  s.tags.put(tag);
+  return tag;
+});
+
+// 이름을 바꾸거나 숨긴다. 기록은 id를 가리키므로 과거 기록에 보이는 이름도 함께 바뀐다.
+// 다른 태그와 이름이 겹치면 바꾸지 않고 false.
+export const updateTag = (id, patch) => transaction('tags', 'readwrite', async (s) => {
+  const rows = await wait(s.tags.getAll());
+  const others = [...DEFAULT_TAGS, ...rows.filter((tag) => tag.id !== id)];
+  if (patch.name && others.some((tag) => normalize(tag.name) === normalize(patch.name))) return false;
+  s.tags.put({ ...rows.find((tag) => tag.id === id), ...patch, updatedAt: new Date().toISOString() });
+  return true;
+});
 
 /* ---------- 설정 ---------- */
 

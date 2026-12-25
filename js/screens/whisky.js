@@ -4,23 +4,25 @@ import { h, icon } from '../dom.js';
 import { dictItem } from '../dict.js';
 import { formatDate, formatTime, joinParts } from '../format.js';
 import { go, visit } from '../router.js';
-import { getWhisky } from '../store.js';
+import { getTags, getWhisky } from '../store.js';
 import { bottle } from '../components/bottle.js';
 import { facts } from '../components/facts.js';
 import { preferenceLabel } from '../components/preference.js';
+import { topTagNames } from '../components/tag-list.js';
 import { actionbar, returnBar } from '../components/bars.js';
 import { notFoundScreen } from './simple.js';
 
-const record = (tasting) => h('li', null,
+const record = (tasting, tags) => h('li', null,
   h('a', { href: `#/tasting/${tasting.id}` },
     h('span', null,
       h('span', { class: 'records__when' },
         joinParts(`${formatDate(tasting.drankAt)} ${formatTime(tasting.drankAt)}`, tasting.place?.name)),
-      tasting.oneLiner),
+      tasting.oneLiner,
+      tasting.tags.length > 0 && h('span', { class: 'records__tags' }, topTagNames([tasting], tags).join(', '))),
     preferenceLabel(tasting.preference, { small: true })));
 
 export async function whiskyScreen({ id }) {
-  const entry = await getWhisky(id);
+  const [entry, tags] = await Promise.all([getWhisky(id), getTags()]);
   if (!entry) return notFoundScreen('찾는 위스키가 없어요');
   const { whisky, tastings, preference } = entry;
   const latest = tastings[0];
@@ -32,7 +34,7 @@ export async function whiskyScreen({ id }) {
       returnBar(['마신 위스키', '#/']),
       h('main', null,
         h('section', { class: 'hero' },
-          bottle(whisky, 'bottle', { color: latest?.color }),
+          bottle(whisky, 'bottle', { color: tastings.find((t) => t.color)?.color }),
           h('div', { class: 'hero__text' },
             h('h1', null, whisky.name),
             facts([['종류', whisky.type], ['지역', whisky.region], ['도수', whisky.abv !== null && `${whisky.abv}%`]]),
@@ -48,7 +50,7 @@ export async function whiskyScreen({ id }) {
         h('section', { class: 'records' },
           h('h2', null, '모든 기록'),
           latest
-            ? h('ul', null, tastings.map(record))
+            ? h('ul', null, tastings.map((t) => record(t, tags)))
             : h('p', { class: 'field__hint' }, '남은 기록이 없어요.'))),
       actionbar(h('button', {
         type: 'button', class: 'btn btn--main', onclick: () => go(`#/record/${encodeURIComponent(whisky.id)}`),

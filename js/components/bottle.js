@@ -3,6 +3,7 @@
 // 없으면 아래 기본 그림을 쓴다. 직접 입력한 위스키는 이어진 사전 항목(dictId)의 병을 쓴다. 목록에 없는 파일은 아예 요청하지 않는다.
 
 import { h, staticSvg } from '../dom.js';
+import { colorHex } from '../tags.js';
 
 const ART = {
   glass: `<svg viewBox="0 0 48 60.5" preserveAspectRatio="xMidYMax meet">
@@ -28,12 +29,12 @@ export async function loadBottleIndex() {
   } catch { /* 목록을 못 읽으면 기본 그림만 쓴다 */ }
 }
 
-// kind: 'glass'(목록) | 'bottle'(상세). color: 기록한 술 색(2단계). 없으면 기본색.
+// kind: 'glass'(목록) | 'bottle'(상세). color: 기록한 술 색 id. 없으면 기본색.
 export function bottle(whisky, kind, { color = null } = {}) {
   const el = h('div', { class: `bottle bottle--${kind}`, 'aria-hidden': 'true' });
   const drawDefault = () => {
     const svg = staticSvg(ART[kind]);
-    if (color) svg.querySelector('.bottle__liquid').style.fill = color;
+    if (colorHex(color)) svg.querySelector('.bottle__liquid').style.fill = colorHex(color);
     el.classList.remove('bottle--photo');
     el.replaceChildren(svg);
   };

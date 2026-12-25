@@ -37,6 +37,7 @@ function placeName(hash) {
   const [, root, kind, key] = hash.split('/');
   if (root === '') return '마신 위스키';
   if (root === 'wish') return '위시리스트';
+  if (root === 'more') return '더보기';
   if (root === 'whisky') return '내 기록';
   if (root === 'dict' && kind === 'g') return findGroup(decodeURIComponent(key))?.label;
   if (root === 'dict' && kind === 'w') return '위스키 정보';
