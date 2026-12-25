@@ -111,7 +111,7 @@ def 빈_사전과_진행도_숫자(page, site):
     seed(page, site, SAMPLE)
     page.goto(site.url + "#/dict")
     expect(page.locator(".dict-home__title .count")).to_have_text(f"9/{len(ITEMS)}")
-    expect(page.locator(".bottle-shelf__row > svg")).to_have_count(9)
+    expect(page.locator(".bottle-shelf__row > :is(svg, img)")).to_have_count(9)
     expect(page.locator(".bottle-shelf__more")).to_have_count(0)
     expect_count(page, "싱글 몰트", 5, total(type="싱글 몰트"))
     expect_count(page, "테네시", 1, 1, ", 다 모음")
@@ -124,7 +124,7 @@ def 빈_사전과_진행도_숫자(page, site):
     shot(page, "D1-type")
     seed(page, site, [("makers-mark", 7, "2026-12-20")])
     page.goto(site.url + "#/dict")
-    expect(page.locator(".bottle-shelf__row > svg")).to_have_count(9)
+    expect(page.locator(".bottle-shelf__row > :is(svg, img)")).to_have_count(9)
     expect(page.locator(".bottle-shelf__more")).to_have_text("+1")
 
 
@@ -508,6 +508,8 @@ def 탭과_검색(page, site):
 @test
 def 병_사진은_칸에_맞게_들어간다(page, site):
     from PIL import Image, ImageDraw
+    for real in (site.app / "bottles").glob("*.webp"):
+        real.unlink()  # 실제 사진이 늘어도 견본 두 장만 센다
     for key, size in (("glenfiddich-12", (300, 900)), ("jameson", (700, 900))):
         image = Image.new("RGBA", size)
         draw = ImageDraw.Draw(image)
@@ -528,6 +530,38 @@ def 병_사진은_칸에_맞게_들어간다(page, site):
     page.goto(site.url + "#/dict/w/glenfiddich-12")
     expect(page.locator(".spot--large img")).to_be_visible()
     shot(page, "photo-info", full=False)
+
+
+@test
+def 병_사진마다_출처가_있다(page, site):
+    images = json.loads((ROOT / "bottles/index.json").read_text())["images"]
+    credits = json.loads((ROOT / "data/bottle-credits.json").read_text())["items"]
+    assert sorted(credits) == images
+    names = {i["id"]: i["name"] for i in ITEMS}
+    from PIL import Image
+    for key, credit in credits.items():
+        assert key in names, key
+        assert all(credit[k] for k in ("title", "author", "source", "license", "licenseUrl", "changes")), key
+        assert credit["source"].startswith("https://") and credit["licenseUrl"].startswith("https://"), key
+        assert not re.search(r"NC|ND", credit["license"]), key  # 수정과 재배포가 되는 것만
+        alpha = Image.open(ROOT / f"bottles/{key}.webp").convert("RGBA").getchannel("A")
+        assert alpha.height == 750 and alpha.getpixel((0, 0)) == 0, key  # 배경이 투명하고
+        assert alpha.crop((0, 748, alpha.width, 750)).getextrema()[1] > 100, key  # 바닥이 맨 아래에 닿는다
+    for width in (360, 390, 768):
+        page.set_viewport_size({"width": width, "height": 844})
+        page.goto(site.url + "#/more")
+        page.click("text=이미지 출처")
+        heading(page, "이미지 출처")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        expect(page.locator(".credit h2")).to_have_text([names[key] for key in credits])
+        for box in page.locator(".credit__links a").evaluate_all("e => e.map(x => x.getBoundingClientRect()).map(r => [r.width, r.height])"):
+            assert min(box) >= 44, box
+    first = page.locator(".credit").first.locator("a").first
+    expect(first).to_have_attribute("href", next(iter(credits.values()))["source"])
+    expect(first).to_have_attribute("rel", "noopener noreferrer")
+    shot(page, "credits", full=False)
+    page.click(".topbar button")
+    heading(page, "더보기")
 
 
 def sample200():

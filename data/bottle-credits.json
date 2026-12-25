@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "items": {
+    "talisker-10": {
+      "title": "Talisker 10 Jahre alt, 2022er Edition, mit Geschenkverpackung.JPG",
+      "author": "Datenralfi",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Datenralfi",
+      "source": "https://commons.wikimedia.org/wiki/File:Talisker_10_Jahre_alt,_2022er_Edition,_mit_Geschenkverpackung.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "ardbeg-10": {
+      "title": "Ardbeg 10 Jahre Flasche.jpg",
+      "author": "DYVER",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:DYVER",
+      "source": "https://commons.wikimedia.org/wiki/File:Ardbeg_10_Jahre_Flasche.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "johnnie-walker-red": {
+      "title": "Johnnie Walker Red Label 2.jpg",
+      "author": "Kimjon12",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Red_Label_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "johnnie-walker-green-15": {
+      "title": "Johnnie Walker Greenlabel15yo.jpg",
+      "author": "Keeezawa",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Keeezawa",
+      "source": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Greenlabel15yo.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "makers-mark": {
+      "title": "Maker's Mark.jpg",
+      "author": "Céréales Killer",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:C%C3%A9r%C3%A9ales_Killer",
+      "source": "https://commons.wikimedia.org/wiki/File:Maker%27s_Mark.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "hibiki-harmony": {
+      "title": "Hibiki Harmony Whisky 01.tif",
+      "author": "Indrajit Das",
+      "authorUrl": "https://commons.wikimedia.org/wiki/Creator:Indrajit_Das",
+      "source": "https://commons.wikimedia.org/wiki/File:Hibiki_Harmony_Whisky_01.tif",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임. 푸른 기를 덜고 조금 밝게 함"
+    }
+  }
+}

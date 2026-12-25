@@ -575,7 +575,7 @@ def 기록이_열_건_쌓이면_조용히_권한다(page, site):
     export_file(page)
     for n in range(10):
         page.goto(site.url + "#/more")
-        expect(page.locator(".more__link")).to_have_count(3)
+        expect(page.locator(".more__link")).to_have_count(4)
         expect(page.locator(".more__nudge")).to_have_count(0)
         add(page, site, f"위스키 {n}")
     page.goto(site.url + "#/more")

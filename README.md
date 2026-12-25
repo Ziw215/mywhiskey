@@ -49,7 +49,7 @@ js/format.js          시각, 이름 비교
 js/dom.js             h() 요소 만들기, 아이콘
 js/components/        화면 조각(병, 태그 고르기, 강도, 가이드 단계, 위스키 이름과 정보 등)
 js/screens/           화면별 파일
-data/                 사전(whiskies.json), 맛·역사·가격(details.json), 출처(SOURCES.md)
+data/                 사전(whiskies.json), 맛·역사·가격(details.json), 병 이미지 출처(bottle-credits.json), 출처(SOURCES.md)
 bottles/              실제 병 이미지와 목록
 tools/                update_sw.py, make_icons.py
 ```
@@ -139,7 +139,14 @@ tools/                update_sw.py, make_icons.py
 2. 병 바닥이 이미지 맨 아래에 닿도록 여백을 잘라 냅니다. 높이 750px 정도면 충분합니다.
 3. `python3 tools/update_sw.py`를 실행합니다. `bottles/index.json`도 함께 갱신됩니다.
 
+4. `data/bottle-credits.json`에 촬영자, 원본 주소, 라이선스, 고친 점을 적습니다. "더보기 > 이미지 출처"에 그대로 나오고, 빠뜨리면 `tests/test_dict.py`가 실패합니다.
+5. 쓰지 않기로 한 사진과 까닭은 `bottles/SOURCES.md`에 적습니다.
+
 목록에 없는 병은 기본 그림으로 보입니다.
+
+- 수정과 재배포가 허용된 사진만 씁니다. 파일마다 라이선스 페이지를 직접 확인합니다.
+- 제품명과 연수가 사전과 정확히 같고 지금 파는 라벨이어야 합니다. 병이나 라벨을 그려 넣지 않습니다.
+- CC BY-SA 사진을 고친 이미지는 같은 라이선스로 배포됩니다.
 
 ## 단계 계획
 

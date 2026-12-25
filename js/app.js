@@ -18,6 +18,7 @@ import { dictInfoScreen } from './screens/dict-info.js';
 import { wishScreen } from './screens/wish.js';
 import { backupScreen } from './screens/backup.js';
 import { moreScreen } from './screens/more.js';
+import { creditsScreen } from './screens/credits.js';
 import { tagsScreen } from './screens/tags.js';
 import { tasteScreen } from './screens/taste.js';
 import { tasteTagScreen } from './screens/taste-tag.js';
@@ -39,6 +40,7 @@ const ROUTES = [
   ['/taste/next', tasteNextScreen],
   ['/taste/tag/:id', tasteTagScreen],
   ['/more', moreScreen],
+  ['/credits', creditsScreen],
   ['/tags', tagsScreen],
   ['/backup', backupScreen],
   ['/whisky/:id', whiskyScreen],

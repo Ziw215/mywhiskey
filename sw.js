@@ -4,23 +4,24 @@
 // FILES는 { 파일: 내용의 SHA-256 앞부분 }.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = '5feb3c4f8633';
+const VERSION = '2e4d92ea4f21';
 const FILES = {
   "index.html": "e69ce10714e1a809",
   "manifest.webmanifest": "f7480668200c31a4",
-  "bottles/index.json": "f9cf52bb037434a9",
+  "bottles/index.json": "1448e729b83200dc",
+  "data/bottle-credits.json": "840f0d74b823139d",
   "data/details.json": "f1c91e955b5f0e81",
   "data/whiskies.json": "a050c30ab1b4cf01",
   "css/base.css": "b29044fc196a0401",
   "css/compare.css": "e7e3215722cffbc6",
   "css/components.css": "5b409ac315aefe71",
-  "css/dict.css": "ba296d53bb38343a",
+  "css/dict.css": "77e702403e3d9dbf",
   "css/photo.css": "b79496add870abe6",
   "css/record.css": "e57c25cf53db049f",
   "css/screens.css": "e6eb3d4cd329f3c6",
   "css/taste.css": "3b3e0ee0de3cfa43",
   "css/tokens.css": "0f8f7806600967d0",
-  "js/app.js": "0a62d024dccedf9b",
+  "js/app.js": "b4067be7e738636b",
   "js/backup.js": "84d48485bb6b5cb4",
   "js/compare.js": "1a2ed0a83dcbfa20",
   "js/components/bars.js": "26f2778f093b304c",
@@ -62,11 +63,12 @@ const FILES = {
   "js/router.js": "284d53ca067eb34f",
   "js/screens/backup.js": "8abcc2889df35469",
   "js/screens/compare.js": "b7acbb1f621047b9",
+  "js/screens/credits.js": "d5cdbb0b549279b3",
   "js/screens/dict-group.js": "b429373d109968f1",
   "js/screens/dict-info.js": "f290d1e2e01219c0",
   "js/screens/dict.js": "1b8b52169e48cb6c",
   "js/screens/home.js": "a7173a554eda67d1",
-  "js/screens/more.js": "2cf28b8a4ce4c46c",
+  "js/screens/more.js": "0ef272c7722e6fcf",
   "js/screens/record.js": "e185c75045012795",
   "js/screens/simple.js": "a91220a09b183ccd",
   "js/screens/tags.js": "b11257e09020422b",
