@@ -2,7 +2,7 @@
 // 데이터 구조 설명은 README.md 참고.
 
 import { transaction, wait } from './db.js';
-import { dictItem, findByItem, findByName } from './dict.js';
+import { dictItem, findByItem, findByName, itemByName } from './dict.js';
 import { drankAtFromMs } from './format.js';
 
 function newId(prefix) {
@@ -102,18 +102,38 @@ export function saveTasting(input, { tastingId = null, draftId }) {
 // 저장할 때 기록이 붙을 위스키. 폼의 안내 문구도 이 함수로 미리 알아본다.
 export function findTarget(whiskies, { name, dictId }) {
   const item = dictItem(dictId);
-  return (item && findByItem(whiskies, item)) ?? findByName(whiskies, name);
+  if (item) return findByItem(whiskies, item) ?? findByName(whiskies, name);
+  const typed = itemByName(name);
+  return findByName(whiskies, name) ?? (typed && findByItem(whiskies, typed));
+}
+
+// 앱에 이미 있는 직접 입력 위스키 가운데 이름이 사전과 똑같은 것을 잇는다. 앱을 열 때마다 부르므로
+// 사전에 새 항목이 생겨도 이어진다. dictId만 채우고 id, 이름, 정보, 시음 기록은 건드리지 않는다.
+export function linkWhiskies() {
+  return transaction('whiskies', 'readwrite', async (s) => {
+    const whiskies = await wait(s.whiskies.getAll());
+    const taken = new Set(whiskies.map((w) => w.dictId));
+    whiskies.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    for (const whisky of whiskies.filter((w) => w.dictId === null)) {
+      const item = itemByName(whisky.name);
+      if (!item || taken.has(item.id)) continue; // 한 사전 항목에는 위스키 하나만
+      taken.add(item.id);
+      s.whiskies.put({ ...whisky, dictId: item.id });
+    }
+  });
 }
 
 // 위스키의 id는 한번 정해지면 바꾸지 않는다. 사전과 잇는 일은 dictId만 채운다.
 async function resolveWhisky(s, input, existing, now) {
   const info = { type: input.type, region: input.region, abv: input.abv };
-  const item = dictItem(input.dictId);
-  const found = findTarget(await wait(s.whiskies.getAll()), input);
+  // 목록에서 고르지 않고 직접 쳤어도 이름이 사전과 똑같으면 잇는다.
+  const item = dictItem(input.dictId) ?? itemByName(input.name);
+  const whiskies = await wait(s.whiskies.getAll());
+  const found = findTarget(whiskies, input);
 
   if (found) {
     const updated = { ...found, ...info };
-    if (item && found.dictId === null) Object.assign(updated, { dictId: item.id, age: found.age ?? item.age });
+    if (item && found.dictId === null && !whiskies.some((w) => w.dictId === item.id)) Object.assign(updated, { dictId: item.id, age: found.age ?? item.age });
     // 수정 화면에서 같은 위스키의 표기만 고친 경우
     if (existing?.whiskyId === found.id) updated.name = input.name;
     s.whiskies.put(updated);
@@ -173,6 +193,16 @@ export const getSetting = async (key, fallback) =>
 
 export const setSetting = (key, value) =>
   transaction('settings', 'readwrite', (s) => { s.settings.put({ key, value }); });
+
+// 위시리스트: { <사전 id>: 담은 시각 }. 마셨다고 지우지 않는다.
+export const getWishlist = () => getSetting('wishlist', {});
+
+// 담겨 있으면 빼고 없으면 담는다. 담겼는지를 돌려준다.
+export const toggleWish = (id) => transaction('settings', 'readwrite', async (s) => {
+  const { [id]: had, ...rest } = (await wait(s.settings.get('wishlist')))?.value ?? {};
+  s.settings.put({ key: 'wishlist', value: had ? rest : { ...rest, [id]: new Date().toISOString() } });
+  return !had;
+});
 
 // 저장 공간이 모자랄 때 브라우저가 기록을 지우지 않도록 요청한다. 거절해도 저장은 된다.
 export async function requestPersistence() {

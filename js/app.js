@@ -1,6 +1,8 @@
 // 시작점: 화면 목록, 화면 바꾸기, 글꼴, 서비스 워커.
 
 import { startRouter } from './router.js';
+import { rememberCompleted } from './progress.js';
+import { linkWhiskies, listDrunk } from './store.js';
 import { toast } from './toast.js';
 import { loadDict } from './dict.js';
 import { loadBottleIndex } from './components/bottle.js';
@@ -9,12 +11,20 @@ import { whiskyScreen } from './screens/whisky.js';
 import { tastingScreen } from './screens/tasting.js';
 import { againScreen, editScreen, newRecordScreen } from './screens/record.js';
 import { dictScreen } from './screens/dict.js';
+import { dictGroupScreen } from './screens/dict-group.js';
+import { dictInfoScreen } from './screens/dict-info.js';
+import { wishScreen } from './screens/wish.js';
 import { errorScreen, moreScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
 
 // 화면 함수는 params를 받아 { title, nodes }를 돌려준다(비동기 가능).
 const ROUTES = [
   ['/', homeScreen],
-  ['/dict', dictScreen],
+  ['/dict', () => dictScreen('type')],
+  ['/dict/name', () => dictScreen('name')],
+  ['/dict/region', () => dictScreen('region')],
+  ['/dict/g/:key', dictGroupScreen],
+  ['/dict/w/:id', dictInfoScreen],
+  ['/wish', wishScreen],
   ['/record', newRecordScreen],
   ['/record/:id', againScreen], // 내 위스키 id 또는 사전 id,
   ['/taste', tasteScreen],
@@ -80,6 +90,9 @@ async function startServiceWorker() {
 }
 
 await Promise.all([loadBottleIndex(), loadDict()]);
+// 이름이 사전과 같은 위스키를 잇는다. 실패해도 앱은 열린다.
+await linkWhiskies().catch((error) => console.warn('사전 연결 실패', error));
 await startRouter(ROUTES, show);
 loadFonts();
+listDrunk().then(rememberCompleted).catch(() => {}); // 조용히. 축하는 저장할 때만
 startServiceWorker().catch((error) => console.warn('오프라인 준비 실패', error));

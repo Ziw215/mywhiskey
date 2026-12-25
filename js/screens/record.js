@@ -3,12 +3,13 @@
 import { h, icon, isComposingKey } from '../dom.js';
 import { dictItem, findByItem, itemByName } from '../dict.js';
 import { drankAtFromWall, joinParts, toWallInput } from '../format.js';
-import { close, finishTo } from '../router.js';
+import { cameFrom, close, finishTo } from '../router.js';
 import {
   deleteDraft, findTarget, getDraft, getTasting, listDrunk, listWhiskies, putDraft, requestPersistence, saveTasting,
 } from '../store.js';
 import { toast } from '../toast.js';
 import { actionbar } from '../components/bars.js';
+import { celebrate } from '../components/celebrate.js';
 import { openDictPicker } from '../components/dict-picker.js';
 import { preferencePicker } from '../components/preference.js';
 import { whiskyNameField } from '../components/whisky-name.js';
@@ -18,7 +19,7 @@ const TYPES = ['싱글 몰트', '블렌디드 몰트', '블렌디드', '싱글 �
 
 // 폼 값은 화면에 보이는 그대로(문자열)이고, 초안에도 이 모양으로 저장한다.
 // auto는 전에 마신 위스키나 사전에서 자동으로 채운 정보. 이름을 바꾸면 함께 걷어 내려고 기억한다.
-// dictId는 목록에서 고른 사전 항목. 이름을 쳐서 우연히 같아진 것만으로는 채우지 않는다.
+// dictId는 목록에서 고른 사전 항목이거나, 직접 친 이름과 똑같은 사전 항목.
 const NO_INFO = { type: '', region: '', abv: '' };
 const EMPTY = { name: '', dictId: null, ...NO_INFO, auto: NO_INFO, preference: null, oneLiner: '', wall: '', place: '' };
 const INFO_NAMES = { type: '종류', region: '지역', abv: '도수' };
@@ -155,12 +156,12 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
 
   function onName(value) {
     showError(name.input, nameError, '');
-    // 골랐던 사전 항목의 다른 표기로 고친 것이면 연결을 유지한다.
-    const dictId = itemByName(value)?.id === form.dictId ? form.dictId : null;
+    const item = itemByName(value);
+    const dictId = item?.id ?? null;
     // 전에 마신 위스키와 맞으면 정보를 채우고, 벗어나면 채웠던 것만 걷어 낸다.
     // 기록이 하나뿐인 위스키의 이름을 고치는 중이면(오타 수정) 그 정보를 유지한다.
-    const found = findTarget(whiskies, { name: value, dictId }) ?? (own?.tastings.length === 1 ? own.whisky : null);
-    fillInfo({ name: value, dictId }, infoFor(found, dictItem(dictId)));
+    const found = findTarget(whiskies, { name: value, dictId }) ?? (!item && own?.tastings.length === 1 ? own.whisky : null);
+    fillInfo({ name: value, dictId }, infoFor(found, item));
     paintHint();
   }
 
@@ -305,6 +306,7 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
 
     setSaving(true);
     let tasting;
+    const before = await listDrunk().catch(() => null);
     try {
       tasting = await saveTasting(input, { tastingId: editing?.id, draftId });
     } catch (error) {
@@ -317,9 +319,22 @@ function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveBut
     }
     finished = true;
     requestPersistence();
-    toast(editing ? '기록을 고쳤어요' : '기록을 저장했어요');
     // 저장하는 사이 뒤로 나갔으면 화면을 옮기지 않는다.
-    if (el.isConnected) finishTo(editing ? `#/tasting/${tasting.id}` : `#/whisky/${encodeURIComponent(tasting.whiskyId)}`);
+    const target = await nextHash(tasting);
+    if (el.isConnected) await finishTo(target);
+    const celebrated = before && await celebrate(before).catch(() => false);
+    if (!celebrated) toast(editing ? '기록을 고쳤어요' : '기록을 저장했어요');
+  }
+
+  // 저장한 뒤 갈 곳. 사전의 위스키 정보에서 왔으면 그리로 돌아가고, 아니면 위스키 상세로.
+  async function nextHash(tasting) {
+    if (editing) return `#/tasting/${tasting.id}`;
+    const from = cameFrom();
+    if (from?.startsWith('#/dict/w/')) {
+      const saved = (await listWhiskies().catch(() => [])).find((w) => w.id === tasting.whiskyId);
+      if (from === `#/dict/w/${saved?.dictId}`) return from;
+    }
+    return `#/whisky/${encodeURIComponent(tasting.whiskyId)}`;
   }
 
   const el = h('form', {

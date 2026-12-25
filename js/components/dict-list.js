@@ -1,4 +1,4 @@
-// 사전 목록: 검색, 종류 필터, 결과. 하단 "사전" 탭과 기록 화면의 "사전에서 고르기"가 함께 쓴다.
+// 사전 목록: 검색, 종류 필터, 결과. 기록 화면의 "사전에서 고르기"가 쓴다. 사전 탭은 screens/dict.js.
 
 import { h, icon, isComposingKey } from '../dom.js';
 import { dictItems, findByItem, itemNames, nameMatcher } from '../dict.js';

@@ -34,6 +34,10 @@ const ICONS = {
   more: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="currentColor"><circle cx="6" cy="13" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="20" cy="13" r="2"/></svg>',
   search: line(20, 20, 1.8, '<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17.5 17.5"/>'),
   chevron: line(14, 14, 1.8, '<path d="M3 5l4 4 4-4"/>'),
+  bottle: '<svg aria-hidden="true" width="8" height="17" viewBox="0 0 8 17" fill="currentColor"><path d="M2.5 0H5.5V5C5.5 6.5 8 7 8 9V17H0V9C0 7 2.5 6.5 2.5 5Z"/></svg>',
+  check: line(14, 18, 2.6, '<path d="M3.5 9.5 7.5 13.5 14.5 5"/>'),
+  next: line(18, 18, 1.8, '<path d="M7 4.5 11.5 9 7 13.5"/>'),
+  bookmark: line(20, 20, 1.7, '<path d="M5 3h10v14l-5-4-5 4z"/>'),
   back: line(24, 24, 2, '<path d="M14.5 6 8.5 12l6 6"/>'),
   close: line(24, 24, 2, '<path d="M6 6l12 12M18 6 6 18"/>'),
 };

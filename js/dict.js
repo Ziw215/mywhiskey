@@ -2,12 +2,14 @@
 //
 // 사전 항목: { id, name, nameEn, aliases[], type, region, age, abv }
 // 내 위스키(whiskies 행)는 dictId로 사전 항목과 이어진다. 이어지지 않았으면 null.
+// 맛·역사·가격은 data/details.json에 따로 있고 위스키 정보 화면을 처음 열 때 읽는다.
 
 import { nameKey, normalize } from './format.js';
 
 let items = [];
 let byId = new Map();
-let byKey = new Map(); // 이름·영문 이름·별칭 → 항목
+let byKey = new Map(); // 이름·영문 이름·별칭 → 항목. 둘 이상이 같은 이름을 쓰면 null
+let details = null;
 
 export async function loadDict() {
   try {
@@ -15,14 +17,30 @@ export async function loadDict() {
     if (response.ok) items = (await response.json()).whiskies;
   } catch { /* 사전을 못 읽어도 직접 입력은 된다 */ }
   byId = new Map(items.map((item) => [item.id, item]));
-  byKey = new Map(items.flatMap((item) => itemNames(item).map((name) => [nameKey(name), item])));
+  byKey = new Map();
+  for (const item of items) {
+    for (const key of itemNames(item).map(nameKey)) {
+      byKey.set(key, byKey.has(key) && byKey.get(key) !== item ? null : item);
+    }
+  }
+}
+
+// { nose, palate, finish, history, price }. 값은 저마다 null일 수 있고, 정리하지 않은 항목은 {}.
+export async function itemDetails(id) {
+  if (!details) {
+    try {
+      const response = await fetch('data/details.json');
+      if (response.ok) details = (await response.json()).items;
+    } catch { /* 다음에 열 때 다시 읽는다 */ }
+  }
+  return details?.[id] ?? {};
 }
 
 export const dictItems = () => items;
 export const dictItem = (id) => byId.get(id) ?? null;
 export const itemNames = (item) => [item.name, item.nameEn, ...item.aliases];
 
-// 이름이나 별칭이 정확히 같은 사전 항목. 연수가 다르면 다른 이름이므로 걸리지 않는다.
+// 이름이나 별칭이 정확히 같은 단 하나의 사전 항목. 연수가 다르면 다른 이름이므로 걸리지 않는다.
 export const itemByName = (name) => byKey.get(nameKey(name)) ?? null;
 
 // 검색에 쓸 이름 전부. 이어진 사전 항목의 영문 이름과 별칭도 넣는다.
@@ -60,6 +78,16 @@ const CHOSEONG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 // 음절 번호. 한글 음절이 아니면 음수이거나 11172 이상.
 const syllable = (char) => char.charCodeAt(0) - 0xac00;
 const isSyllable = (n) => n >= 0 && n < 11172;
+
+// 이름 첫 글자의 초성. ㄲ은 ㄱ에 넣는다. 한글이 아니면 '기타'.
+const PLAIN = { ㄲ: 'ㄱ', ㄸ: 'ㄷ', ㅃ: 'ㅂ', ㅆ: 'ㅅ', ㅉ: 'ㅈ' };
+export const INITIALS = [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'];
+export function initialOf(name) {
+  const n = syllable(name);
+  if (!isSyllable(n)) return '기타';
+  const initial = CHOSEONG[Math.floor(n / 588)];
+  return PLAIN[initial] ?? initial;
+}
 
 function sameChar(queryChar, char, isLast) {
   if (queryChar === char) return true;

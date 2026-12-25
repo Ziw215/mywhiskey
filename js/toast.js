@@ -7,10 +7,14 @@ export function toast(message, { action, onAction, sticky = false } = {}) {
   const el = h('div', { class: 'toast' },
     h('p', null, message),
     action && h('button', { type: 'button', class: 'text-btn', onclick: () => { el.remove(); onAction(); } }, action));
-  if (!sticky) {
-    last?.remove();
-    last = el;
-    setTimeout(() => el.remove(), action ? 8000 : 3500);
-  }
+  if (sticky) document.getElementById('toasts').append(el);
+  else showBriefly(el, action ? 8000 : 3500);
+}
+
+// 직접 만든 알림을 잠깐 띄운다.
+export function showBriefly(el, ms) {
+  last?.remove();
+  last = el;
+  setTimeout(() => el.remove(), ms);
   document.getElementById('toasts').append(el);
 }

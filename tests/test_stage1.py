@@ -133,6 +133,7 @@ def shot(page, name, full=True):
 
 @test
 def 빈_상태에서_이름만으로_저장하고_새로고침해도_남는다(page, site):
+    # 사전에 없는 이름으로 확인한다. 사전과 같은 이름은 이제 자동으로 이어져 정보가 채워진다.
     page.goto(site.url)
     expect(page.get_by_text("아직 남긴 기록이 없어요")).to_be_visible()
     shot(page, "01-empty")
@@ -141,11 +142,11 @@ def 빈_상태에서_이름만으로_저장하고_새로고침해도_남는다(p
     save(page)
     expect(page.locator("#name-error")).to_have_text("위스키 이름을 적어 주세요.")
     assert not rows(page, "tastings")
-    fill(page, "글렌피딕 12년")
+    fill(page, "동네 위스키")
     save(page)
-    heading(page, "글렌피딕 12년")
+    heading(page, "동네 위스키")
     page.reload()
-    heading(page, "글렌피딕 12년")
+    heading(page, "동네 위스키")
     page.goto(site.url)
     expect(page.locator(".shelf__count")).to_have_text("1번 마심")
     [t] = rows(page, "tastings")
@@ -299,7 +300,8 @@ def 뒤로가기(page, site):
     for tab in ("사전", "취향", "더보기"):
         page.click(f'.tabbar >> text="{tab}"')
         heading(page, tab)
-        expect(page.get_by_text("준비 중이에요")).to_be_visible()
+        if tab != "사전":  # 사전은 개편으로 내용이 생겼다
+            expect(page.get_by_text("준비 중이에요")).to_be_visible()
     page.go_back()
     heading(page, "취향")
     page.goto(site.url + "#/whisky/none")

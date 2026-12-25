@@ -12,8 +12,8 @@ const ART = {
   bottle: `<svg viewBox="0 0 104 248" preserveAspectRatio="xMidYMax meet">
 <path d="M39 26H65V70C65 84 94 88 94 114V240Q94 248 86 248H18Q10 248 10 240V114C10 88 39 84 39 70Z" fill="#2C5142"/>
 <path class="bottle__liquid" d="M10.5 118H93.5V240Q93.5 248 86 248H18Q10.5 248 10.5 240Z"/>
-<path d="M36 4H68V30H36Z" fill="#C98462"/><path d="M36 24H68" stroke="#8A5139" stroke-width="2"/>
-<path d="M39 32V70C39 84 10 88 10 114V240Q10 248 18 248H86Q94 248 94 240V114C94 88 65 84 65 70V32" fill="none" stroke="#86BFA9" stroke-width="1.5"/>
+<path class="bottle__cap" d="M36 4H68V30H36Z"/><path d="M36 24H68" stroke="#8A5139" stroke-width="2"/>
+<path d="M39 32V70C39 84 10 88 10 114V240Q10 248 18 248H86Q94 248 94 240V114C94 88 65 84 65 70V32" class="bottle__edge" stroke-width="1.5"/>
 <path d="M20 146H84V216H20Z" fill="#DDE3D0"/>
 <path d="M34 164H70M28 178H76M40 200H64" stroke="#5D7468" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M19 122V236" stroke="#F1DFB8" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>`,
@@ -46,3 +46,41 @@ export function bottle(whisky, kind, { color = null } = {}) {
   }
   return el;
 }
+
+/* ---------- 사전의 병 ---------- */
+
+// 작은 기본 병. 모양과 술 색은 id로 정해 늘 같다. 실제 색을 뜻하지는 않는다.
+// [너비, 높이, 윤곽, 마개 x, 술 윗면, 라벨 y]
+const SHAPES = [
+  [28, 100, 'M10 12H18V34C18 42 27 44 27 54V96Q27 99 23 99H5Q1 99 1 96V54C1 44 10 42 10 34Z', 9, 56, 68],
+  [34, 94, 'M13 12H21V34H29Q33 34 33 39V90Q33 93 29 93H5Q1 93 1 90V39Q1 34 5 34H13Z', 12, 46, 58],
+  [38, 88, 'M15 12H23V30C23 36 37 40 37 54V84Q37 87 33 87H5Q1 87 1 84V54C1 40 15 36 15 30Z', 14, 50, 62],
+  [24, 104, 'M8 12H16V40C16 46 23 50 23 58V100Q23 103 19 103H5Q1 103 1 100V58C1 50 8 46 8 40Z', 7, 60, 72],
+];
+const LIQUIDS = ['#DDB45F', '#E6D08C', '#B9722F', '#C98A3E'];
+let clipCount = 0;
+
+function smallBottle(id) {
+  let hash = 0;
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  const [w, height, outline, cap, liquid, label] = SHAPES[hash % 4];
+  clipCount += 1;
+  const clip = `bottle-clip-${clipCount}`;
+  return staticSvg(`<svg viewBox="0 0 ${w} ${height}" preserveAspectRatio="xMidYMax meet">
+<clipPath id="${clip}"><path d="${outline}"/></clipPath><path d="${outline}" fill="#2C5142"/>
+<rect y="${liquid}" width="${w}" height="${height - liquid}" fill="${LIQUIDS[(hash >>> 4) % 4]}" clip-path="url(#${clip})"/>
+<rect class="bottle__cap" x="${cap}" y="2" width="10" height="11"/><rect x="4" y="${label}" width="${w - 8}" height="20" fill="#DDE3D0"/>
+<path class="bottle__edge" d="${outline}" stroke-width="2"/></svg>`);
+}
+
+// 사전 항목의 병. size: 'small'(목록, 선반) | 'large'(정보). 크기는 감싸는 칸의 CSS가 정한다.
+export function dictBottle(id, size) {
+  const draw = () => (size === 'large' ? staticSvg(ART.bottle) : smallBottle(id));
+  if (!images.has(id)) return draw();
+  const img = h('img', { src: `bottles/${encodeURIComponent(id)}.webp`, alt: '', onerror: () => img.replaceWith(draw()) });
+  return img;
+}
+
+// 병 자리. 마신 술은 자리 전체가 구리색으로 찬다.
+export const bottleSpot = (id, tasted, size) =>
+  h('span', { class: `spot spot--${size}${tasted ? ' spot--tasted' : ''}`, 'aria-hidden': 'true' }, dictBottle(id, size));

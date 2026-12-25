@@ -37,7 +37,7 @@ export async function tastingScreen({ id }) {
       toast('지우지 못했어요. 기록은 그대로 있어요.');
       return;
     }
-    finishTo(whiskyHash);
+    if (button.isConnected) finishTo(whiskyHash); // 지우는 사이 다른 화면으로 갔으면 그대로 둔다
     toast('기록을 지웠어요', { action: '되돌리기', onAction: () => undoDelete(tasting) });
   };
 

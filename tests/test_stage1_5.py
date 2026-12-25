@@ -87,12 +87,12 @@ def 연수가_다르면_섞이지_않는다(page, site):
     page.goto(site.url + "#/record")
     assert search(page, "글렌피딕 15") == ["글렌피딕 15년"]
     assert search(page, "글렌피딕 12") == ["글렌피딕 12년"]
-    add(page, site, "글렌피딕 12년")  # 직접 입력
+    add(page, site, "글렌피딕 12년")  # 직접 쳐도 사전과 이어진다(사전 개편에서 바뀜)
     page.goto(site.url + "#/record")
     pick(page, "글렌피딕 15", "글렌피딕 15년")
     save(page)
     heading(page, "글렌피딕 15년")
-    assert {(w["name"], w["dictId"]) for w in rows(page, "whiskies")} == {("글렌피딕 12년", None), ("글렌피딕 15년", "glenfiddich-15")}
+    assert {(w["name"], w["dictId"]) for w in rows(page, "whiskies")} == {("글렌피딕 12년", "glenfiddich-12"), ("글렌피딕 15년", "glenfiddich-15")}
     # 고른 뒤 이름의 연수를 고치면 연결이 풀리고 새 위스키가 된다
     page.goto(site.url + "#/record")
     pick(page, "글렌피딕 18", "글렌피딕 18년")
@@ -147,29 +147,38 @@ def 고르면_채워지고_직접_적은_값은_지킨다(page, site):
     expect(page.locator("#abv")).to_have_value("46")
 
 
+def add_unlinked(page, site, name, **fields):
+    """자동 연결이 없던 때처럼, 사전과 이름은 같지만 이어지지 않은 직접 입력 위스키를 만든다."""
+    add(page, site, "임시 이름", **fields)
+    page.evaluate("""(name) => new Promise((resolve) => {
+      const open = indexedDB.open('whisky-note');
+      open.onsuccess = () => {
+        const tx = open.result.transaction('whiskies', 'readwrite');
+        const all = tx.objectStore('whiskies').getAll();
+        all.onsuccess = () => tx.objectStore('whiskies').put({ ...all.result.find(w => w.name === '임시 이름'), name });
+        tx.oncomplete = () => { open.result.close(); resolve(); };
+      };
+    })""", name)
+
+
+# 사전 개편에서 바뀜: 이제 목록에서 고르지 않아도 앱을 열 때 이어진다. 기록과 적은 값이 그대로인지는 똑같이 본다.
 @test
 def 직접_입력해_둔_위스키에_연결한다(page, site):
-    page.goto(site.url + "#/record")
-    fill(page, "글렌모렌지 12년", pref=7, line="첫 잔", place="집", wall="2026-11-01T20:00")
-    page.click(".info summary")
-    page.fill("#abv", "43")
-    save(page)
-    heading(page, "글렌모렌지 12년")
+    add_unlinked(page, site, "글렌모렌지 12년", pref=7, line="첫 잔", place="집", wall="2026-11-01T20:00")
     [before], [old] = rows(page, "tastings"), rows(page, "whiskies")
     assert old["dictId"] is None
+    page.reload()
+    heading(page, "글렌모렌지 12년")
+    assert rows(page, "whiskies") == [{**old, "dictId": "glenmorangie-original-12"}]
     page.goto(site.url + "#/record")
     assert search(page, "glenmorangie") == ["글렌모렌지 12년"]  # 사전 쪽에 또 나오지 않는다
     page.locator(".combo__option").click()
-    expect(page.locator("#name-hint")).to_contain_text("사전과 연결해")
-    expect(page.locator(".info__value")).to_have_text("싱글 몰트, 스코틀랜드 하이랜드, 43%")  # 내 도수는 그대로, 빈칸만
-    shot(page, "04-linking", full=False)
     save(page)
     expect(page.locator(".summary h2")).to_have_text("2번 마심")
     [w] = rows(page, "whiskies")
     assert w["id"] == old["id"] and w["name"] == old["name"] and w["source"] == "user", w
-    assert w["dictId"] == "glenmorangie-original-12" and w["abv"] == 43 and w["age"] == 12, w
     assert before in rows(page, "tastings")
-    # 이어진 뒤에는 사전의 다른 이름을 직접 쳐도 같은 위스키로 묶인다
+    # 사전의 다른 이름을 직접 쳐도 같은 위스키로 묶인다
     page.goto(site.url + "#/record")
     fill(page, "Glenmorangie Original 12")
     save(page)
@@ -185,11 +194,8 @@ def 이어진_위스키는_사전의_병_이미지를_쓴다(page, site):
     from PIL import Image
     Image.new("RGBA", (30, 90), "#532").save(site.app / "bottles/ardbeg-10.webp")
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
-    add(page, site, "아드벡 10년")
-    assert page.locator(".bottle--photo").count() == 0
-    page.goto(site.url + "#/record")
-    pick(page, "아드벡", "아드벡 10년")
-    save(page)
+    add_unlinked(page, site, "아드벡 10년")
+    page.reload()
     expect(page.locator('.hero .bottle--photo img')).to_have_attribute("src", "bottles/ardbeg-10.webp")
     assert rows(page, "whiskies")[0]["id"].startswith("user-")
 
@@ -233,34 +239,6 @@ def 사전에서_고르기_창(page, site):
     heading(page, "야마자키 12년")
     page.go_back()
     heading(page, "마신 위스키")
-
-
-@test
-def 사전_탭에서_골라_기록한다(page, site):
-    add(page, site, "제임슨")
-    page.goto(site.url + "#/")
-    page.click('.tabbar >> text="사전"')
-    heading(page, "사전")
-    expect(page.locator(".dict__intro")).to_contain_text("준비 중")
-    shot(page, "06-dict-tab", full=False)
-    page.fill('input[type="search"]', "jameson")
-    expect(page.locator(".dict__list li")).to_have_count(1)
-    expect(page.locator(".dict__list li")).to_contain_text("1번 마심")
-    page.click(".dict__list button")
-    heading(page, "기록하기")
-    expect(page.locator("#name-hint")).to_contain_text("전에 1번 마신")
-    save(page)
-    expect(page.locator(".summary h2")).to_have_text("2번 마심")
-    [w] = rows(page, "whiskies")
-    assert w["dictId"] == "jameson" and w["source"] == "user"
-    page.go_back()
-    heading(page, "사전")
-    page.fill('input[type="search"]', "없는 위스키")
-    expect(page.locator(".dict__status")).to_contain_text("사전에 없는 위스키")
-    page.fill('input[type="search"]', "불렛")
-    page.click(".dict__list button")
-    save(page)
-    heading(page, "불렛 버번")
 
 
 @test
@@ -329,7 +307,8 @@ def 일단계_데이터가_그대로_올라온다(page, site):
     expect(page.get_by_text("사전에서 고르기")).to_be_visible()
     expect(page.locator("#name")).to_have_value("쓰다 만 것")  # 1단계 초안도 열린다
     assert rows(page, "tastings") == tastings
-    assert rows(page, "whiskies") == [{**w, "dictId": None} for w in whiskies]
+    assert rows(page, "whiskies") == [
+        {**w, "dictId": "glenfiddich-12" if w["name"] == "글렌피딕12년" else None} for w in whiskies]  # 이름이 같으면 자동 연결
     fill(page, "")
     pick(page, "ㄱㄹㅍㄷ", "글렌피딕12년")
     save(page)
@@ -347,8 +326,7 @@ def 오프라인에서도_사전을_쓴다(page, site):
     try:
         page.goto("about:blank")
         page.goto(site.url + "#/dict")
-        expect(page.locator(".dict__list li").first).to_be_visible()
-        assert page.locator(".dict__list li").count() >= 45
+        expect(page.locator(".type-card").first).to_be_visible()
         page.goto(site.url + "#/record")
         pick(page, "ㅂㅁㅇ", "보모어 12년")
         save(page)
@@ -377,7 +355,6 @@ def 새_화면이_폭마다_넘치지_않는다(page, site):
         heading(page, "사전")
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert page.evaluate(small, "#app") == []
-        shot(page, f"07-dict-{width}", full=False)
         page.goto(site.url + "#/record")
         heading(page, "기록하기")
         search(page, "글렌")

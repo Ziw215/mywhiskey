@@ -6,6 +6,8 @@ let show = null;
 let current = { idx: 0, hash: '' };
 let shownKey = null;
 const scrolls = new Map(); // idx → 스크롤 위치
+const views = new Map(); // idx → 화면이 기억해 둘 상태(거르기, 검색어 등)
+let afterRender = []; // 다음 화면이 그려지면 부를 함수
 let overlay = null; // 화면 위에 띄운 창 { hide, done }
 
 const hashNow = () => (location.hash.length > 1 ? location.hash : '#/');
@@ -32,7 +34,11 @@ async function render({ scroll = 0, moveFocus = true } = {}) {
   shownKey = key;
   const isStale = () => keyNow() !== key;
   await show(match(hashNow()), { isStale, moveFocus });
-  if (!isStale()) window.scrollTo(0, scroll);
+  if (isStale()) return;
+  window.scrollTo(0, scroll);
+  const waiting = afterRender;
+  afterRender = [];
+  waiting.forEach((resolve) => resolve());
 }
 
 function onNavigate() {
@@ -46,6 +52,7 @@ function onNavigate() {
   let scroll = 0;
   if (history.state?.idx === undefined) {
     history.replaceState({ idx: current.idx + 1, from: current.hash }, '');
+    views.delete(history.state.idx);
   } else {
     scroll = scrolls.get(history.state.idx) ?? 0;
   }
@@ -82,16 +89,37 @@ export function closeOverlay() {
 
 export const go = (hash) => { location.hash = hash; };
 
+// 이 화면이 기억해 둘 상태. 돌려받은 객체를 고치면 뒤로 왔을 때 그대로 남아 있다.
+export function viewState() {
+  if (!views.has(current.idx)) views.set(current.idx, {});
+  return views.get(current.idx);
+}
+
+export const cameFrom = () => history.state?.from ?? null;
+
+// 화면은 그대로 두고 주소만 바꾼다(한 화면 안의 탭).
+export function rename(hash) {
+  history.replaceState(history.state, '', hash);
+  current.hash = hash;
+  shownKey = keyNow();
+}
+
+// 바로 앞이 그 화면이면 뒤로, 아니면 새로 연다. 두 화면을 오갈 때 방문 기록이 쌓이지 않는다.
+export const visit = (hash) => (cameFrom() === hash ? history.back() : go(hash));
+
 // 지금 화면을 마치고 target으로. 바로 앞이 target이면 뒤로 가고, 아니면 지금 자리를 바꾼다.
-// 그래서 저장한 폼이나 지운 기록이 뒤로가기 목록에 남지 않는다.
+// 그래서 저장한 폼이나 지운 기록이 뒤로가기 목록에 남지 않는다. target이 그려지면 이어진다.
 export function finishTo(target) {
-  if (history.state?.from === target) {
+  const shown = new Promise((resolve) => { afterRender.push(resolve); });
+  if (cameFrom() === target) {
     history.back();
-    return;
+  } else {
+    history.replaceState({ idx: current.idx, from: cameFrom() }, '', target);
+    views.delete(current.idx);
+    current.hash = target;
+    render();
   }
-  history.replaceState(history.state, '', target);
-  current.hash = target;
-  render();
+  return shown;
 }
 
 // 폼 닫기: 온 곳으로. 주소로 바로 들어왔으면 fallback으로.
