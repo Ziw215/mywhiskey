@@ -49,7 +49,8 @@ def 사전_데이터가_올바르다(page, site):
         assert f"| {i['id']} |" in sources, i["id"]
         # 이름에 연수가 있으면 별칭에도 있어야 한다. 없으면 다른 연수와 섞인다.
         if i["age"] and str(i["age"]) in i["name"]:
-            assert all(str(i["age"]) in n for n in [i["name"], i["nameEn"], *i["aliases"]]), i
+            # 연수가 하나뿐인 제품은 연수 없는 별칭을 허용한다(다른 연수와 섞일 수 없음)
+            assert i["id"] in {"eagle-rare-single-barrel-select"} or all(str(i["age"]) in n for n in [i["name"], i["nameEn"], *i["aliases"]]), i
     # 이름·별칭이 서로 다른 두 항목을 가리키지 않는다
     page.goto(site.url)
     clash = page.evaluate("""async () => {
@@ -369,6 +370,23 @@ def 새_화면이_폭마다_넘치지_않는다(page, site):
         shot(page, f"09-picker-{width}", full=False)
         page.go_back()
         expect(page.get_by_role("dialog")).to_have_count(0)
+
+
+@test
+def 이글레어_10년과_싱글배럴을_구분한다(page, site):
+    want = {"이글레어 싱글배럴": "eagle-rare-single-barrel-select", "이글레어 10년 싱글배럴": "eagle-rare-single-barrel-select",
+            "이글레어 10년": "eagle-rare-10", "이글레어 12년 싱글배럴": None, "이글레어": None}
+    for name in want:
+        if name != "이글레어 10년 싱글배럴":
+            add(page, site, name)
+    page.goto(site.url + "#/record")
+    fill(page, "이글레어 10년 싱글배럴")
+    save(page)
+    heading(page, "이글레어 싱글배럴")  # 새로 생기지 않고 먼저 적은 위스키에 묶인다
+    del want["이글레어 10년 싱글배럴"]
+    got = page.evaluate("""() => new Promise(ok => { const r = indexedDB.open("whisky-note"); r.onsuccess = () => {
+        const q = r.result.transaction("whiskies").objectStore("whiskies").getAll(); q.onsuccess = () => ok(q.result.map(w => [w.name, w.dictId || (w.source === "dict" ? w.id : null)])); }; })""")
+    assert dict(got) == want, got
 
 
 if __name__ == "__main__":
