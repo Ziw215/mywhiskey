@@ -2,7 +2,7 @@
 
 `whiskies.json` 버전 1, 54종. 2026년 12월 25일에 대조했습니다.
 
-- **도수**: 국내 판매처에서 확인 17종, 제조사에서 확인 1종, 해외 판매처 등에서만 확인 29종, 비워 둠(null) 7종.
+- **도수**: 국내 판매처에서 확인 19종, 제조사에서 확인 1종, 해외 자료에서만 확인 30종, 비워 둠(null) 4종.
 - 해외에서만 확인한 도수는 국내 병과 다를 수 있습니다. 확인하지 못했거나 출처끼리 엇갈리면 비웠습니다.
 - **연수**: 출처가 있는 항목은 제품 이름으로 확인했습니다. 연수 표기가 없으면 null입니다.
 - **지역과 한글 표기, 별칭**: 일반적으로 알려진 분류와 표기를 따랐고 항목별로 대조하지는 않았습니다.
@@ -53,7 +53,7 @@
 | talisker-10 | 45.8% | 영국만 | TWE-M2 |  |
 | arran-10 | 46% | 영국만 | TWE-M1 |  |
 | ardbeg-10 | 46% | 해외 확인 | [The Whisky Shop](https://www.whiskyshop.com/ardbeg-10-year-old-whisky) | 검수 때 추가 확인 |
-| laphroaig-10 | - | 미확인 | TWE-M1 | 영국 40%. 시장별로 다르게 유통되는 것으로 알려져 비움 |
+| laphroaig-10 | 43% | 국내 확인 | 데일리샷(SOURCES-details.md 참고) | 2차 조사 |
 | lagavulin-16 | 43% | 영국만 | TWE-M1 |  |
 | bowmore-12 | - | 미확인 | 없음 |  |
 | johnnie-walker-red | 40% | 영국만 | TWE-B1 |  |
@@ -62,14 +62,14 @@
 | johnnie-walker-green-15 | 43% | 해외 확인 | [Whiskybase](https://www.whiskybase.com/de/profile/mak1/lists/ratings) | 검수 때 추가 확인 |
 | johnnie-walker-gold-reserve | 40% | 영국만 | TWE-B1 |  |
 | johnnie-walker-blue | 40% | 국내 | DS-G, TWE-B1 |  |
-| ballantines-17 | - | 미확인 | 없음 |  |
+| ballantines-17 | 40% | 해외만 확인 | 제조사 글로벌 페이지(SOURCES-details.md 참고) | 2차 조사 |
 | ballantines-21 | 40% | 국내 | DS-G |  |
 | chivas-regal-12 | 40% | 영국만 | TWE-B1 |  |
 | chivas-regal-18 | 40% | 영국만 | TWE-B1 |  |
 | royal-salute-21 | 40% | 영국만 | DS-G, TWE-B1 | 국내 판매처에는 도수 표기 없음 |
 | famous-grouse | 40% | 영국만 | TWE-B2 |  |
 | monkey-shoulder | 40% | 해외 확인 | [Fentimans](https://www.fentimans.com/blogs/pairing-guide/monkey-shoulder-blended-malt-scotch-whisky) | 검수 때 추가 확인 |
-| buffalo-trace | - | 미확인 | DS-B, TWE-A1 | 국내 45%, 영국 40%로 엇갈림 |
+| buffalo-trace | 45% | 국내 확인 | 데일리샷(SOURCES-details.md 참고) | 2차 조사 |
 | makers-mark | 45% | 국내 | DS-B |  |
 | wild-turkey-101 | 50.5% | 국내 | DS-B, DS-V | 101 8년은 다른 제품으로 봄 |
 | jim-beam-white | 40% | 국내 | DS-B |  |

@@ -1,1 +1,502 @@
-{ "version": 1, "items": {} }
+{
+  "version": 1,
+  "items": {
+    "glenfiddich-12": {
+      "nose": "배와 꽃 향에 은은한 나무 향이 더해져요.",
+      "palate": "과일과 맥아의 단맛에 버터스카치가 느껴져요.",
+      "finish": "달콤하고 부드러우며 살짝 매콤해요.",
+      "history": "윌리엄 그랜트가 더프타운에 세운 스페이사이드 증류소입니다. 이름은 게일어로 사슴 계곡을 뜻하고, 병의 사슴 그림도 여기서 나왔습니다. 지금도 창업자 집안이 운영합니다.",
+      "price": {
+        "min": 62000,
+        "max": 62000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "glenfiddich-15": {
+      "nose": "꿀과 바닐라에 구운 사과, 오렌지 향이 나요.",
+      "palate": "셰리와 건포도 맛 사이로 향신료가 느껴져요.",
+      "finish": "설탕에 절인 과일과 나무 느낌이 남아요.",
+      "history": "윌리엄 그랜트가 더프타운에 세운 스페이사이드 증류소입니다. 이름은 게일어로 사슴 계곡을 뜻하고, 병의 사슴 그림도 여기서 나왔습니다. 지금도 창업자 집안이 운영합니다.",
+      "price": {
+        "min": 91000,
+        "max": 91000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "glenfiddich-18": {
+      "nose": "잘 익은 과일과 구운 사과, 나무 향이 나요.",
+      "palate": "말린 과일과 대추야자의 진한 단맛이 나요.",
+      "finish": "달콤하고 진한 끝맛에 계피가 스쳐요.",
+      "history": "윌리엄 그랜트가 더프타운에 세운 스페이사이드 증류소입니다. 이름은 게일어로 사슴 계곡을 뜻하고, 병의 사슴 그림도 여기서 나왔습니다. 지금도 창업자 집안이 운영합니다.",
+      "price": {
+        "min": 157000,
+        "max": 157000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "balvenie-12-doublewood": {
+      "nose": "꽃꿀과 바닐라에 붉은 베리 향이 나요.",
+      "palate": "아몬드 과자와 자두 맛에 계피가 더해져요.",
+      "finish": "매콤한 계피와 꿀 느낌이 남아요.",
+      "history": "글렌피딕과 함께 윌리엄 그랜트 앤 선즈가 소유한 스페이사이드 증류소입니다. 더블우드는 전통 오크통에서 숙성한 뒤 셰리 캐스크로 옮겨 마무리합니다.",
+      "price": {
+        "min": 89900,
+        "max": 89900,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "balvenie-14-caribbean-cask": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": null,
+      "price": {
+        "min": 141000,
+        "max": 141000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "macallan-12-sherry-oak": {
+      "nose": "말린 과일과 나무, 향신료 향이 어우러져요.",
+      "palate": null,
+      "finish": "따뜻한 생강 느낌이 길게 이어져요.",
+      "history": null,
+      "price": {
+        "min": 118000,
+        "max": 118000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "macallan-12-double-cask": {
+      "nose": "바닐라와 퍼지처럼 달콤한 향이 나요.",
+      "palate": "토피의 단맛에 오렌지 껍질이 더해져요.",
+      "finish": "셰리와 말린 과일의 단맛에 향신료가 남아요.",
+      "history": null,
+      "price": {
+        "min": 94900,
+        "max": 94900,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "glenlivet-12": {
+      "nose": null,
+      "palate": null,
+      "finish": "고소한 헤이즐넛 느낌이 끝에 남아요.",
+      "history": "조지 스미스가 세운 스페이사이드 증류소입니다. 1824년에 정식 증류 면허를 받아 합법적으로 위스키를 만들기 시작했습니다.",
+      "price": {
+        "min": 57000,
+        "max": 57000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "lagavulin-16": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": "스코틀랜드 아일라섬 남쪽 해안에 있는 증류소입니다. 1816년부터 이곳에서 위스키를 만들어 왔습니다.",
+      "price": {
+        "min": 134000,
+        "max": 134000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "laphroaig-10": {
+      "nose": null,
+      "palate": null,
+      "finish": "후추와 나무 느낌이 길게 이어져요.",
+      "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 맥아를 피트 연기로 말려 소독약을 닮은 훈연 향이 나고, 바닷가 숙성고가 짭짤한 느낌을 보탭니다.",
+      "price": {
+        "min": 64100,
+        "max": 64100,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "ardbeg-10": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 피트로 훈연한 맥아를 쓰며, 제품 대부분은 냉각 여과를 거치지 않습니다.",
+      "price": {
+        "min": 82000,
+        "max": 82000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-red": {
+      "nose": "사과와 배 향에 매콤한 기운이 섞여 있어요.",
+      "palate": "계피와 후추가 톡 쏘고 바닐라가 받쳐줘요.",
+      "finish": "연기 같은 느낌이 끝에 남아요.",
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 레드 라벨이라는 이름은 1909년에 붙었고, 주로 섞어 마시는 용도로 쓰입니다.",
+      "price": {
+        "min": 21900,
+        "max": 21900,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-black": {
+      "nose": "사과와 감귤에 나무 향이 어우러져요.",
+      "palate": "바닐라와 말린 과일의 단맛이 느껴져요.",
+      "finish": null,
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 블랙 라벨이라는 이름은 1909년에 붙었고, 12년 이상 숙성한 원액을 씁니다.",
+      "price": {
+        "min": 39900,
+        "max": 39900,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-double-black": {
+      "nose": "사과와 배, 감귤 향이 산뜻하게 나요.",
+      "palate": "연기 맛 뒤로 바닐라와 말린 과일이 느껴져요.",
+      "finish": null,
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 블랙 라벨을 바탕으로 피트 향이 강한 몰트를 늘리고, 속을 강하게 태운 통에서 숙성합니다.",
+      "price": {
+        "min": 46900,
+        "max": 46900,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-green-15": {
+      "nose": "풀과 나무 향에 옅은 연기가 섞여 있어요.",
+      "palate": "과일 맛에 바닐라의 단맛이 더해져요.",
+      "finish": null,
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 1997년 '퓨어 몰트 15년'으로 나와 2004년에 그린 라벨이 되었습니다. 15년 이상 숙성한 몰트만 섞습니다.",
+      "price": {
+        "min": 71000,
+        "max": 71000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-gold-reserve": {
+      "nose": "달콤한 향에 연기 느낌이 살짝 돌아요.",
+      "palate": "과일과 꿀맛이 크림처럼 부드러워요.",
+      "finish": null,
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 골드 라벨 리저브는 예전의 18년 골드 라벨을 대신해 나온 제품으로, 연수를 표기하지 않습니다.",
+      "price": {
+        "min": 59900,
+        "max": 59900,
+        "volumeMl": 750,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "johnnie-walker-blue": {
+      "nose": "건포도와 백단향, 다크초콜릿 향이 나요.",
+      "palate": "헤이즐넛과 꿀에 셰리의 단맛이 겹쳐요.",
+      "finish": "향신료와 연기 느낌이 오래 남아요.",
+      "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 블루 라벨은 처음에 '올디스트'라는 이름으로 나왔다가 지금 이름으로 바뀌었습니다.",
+      "price": {
+        "min": 239000,
+        "max": 245000,
+        "volumeMl": 750,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "ballantines-21": {
+      "nose": "사과와 꽃 향이 은은하게 어우러져요.",
+      "palate": "달콤한 맛 사이로 향신료가 느껴져요.",
+      "finish": null,
+      "history": null,
+      "price": {
+        "min": 159000,
+        "max": 159000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "chivas-regal-12": {
+      "nose": "과일과 꽃 향에 캐러멜 향이 더해져요.",
+      "palate": null,
+      "finish": "부드럽고 은은하게 마무리돼요.",
+      "history": "애버딘에서 1801년 문을 연 식료품점이 브랜드의 출발점입니다. 스페이사이드 몰트를 바탕으로 만드는 블렌디드 스카치입니다.",
+      "price": {
+        "min": 39000,
+        "max": 39000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "chivas-regal-18": {
+      "nose": null,
+      "palate": null,
+      "finish": "부드러운 느낌이 길게 이어져요.",
+      "history": "애버딘에서 1801년 문을 연 식료품점이 브랜드의 출발점입니다. 스페이사이드 몰트를 바탕으로 만드는 블렌디드 스카치입니다.",
+      "price": {
+        "min": 95000,
+        "max": 95000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "makers-mark": {
+      "nose": "캐러멜과 바닐라에 체리와 풀 향이 나요.",
+      "palate": "캐러멜 사과 맛에 꽃 느낌이 감돌아요.",
+      "finish": "군더더기 없이 깔끔하게 끝나요.",
+      "history": "1953년 켄터키에서 시작해 1958년에 첫 제품을 내놓았습니다. 병목을 덮은 빨간 밀랍은 사람이 손으로 입힙니다.",
+      "price": {
+        "min": 29900,
+        "max": 29900,
+        "volumeMl": 750,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "wild-turkey-101": {
+      "nose": "바닐라와 캐러멜에 오렌지, 나무 향이 나요.",
+      "palate": "향신료의 매콤함이 강하게 느껴져요.",
+      "finish": "겨울 향신료와 오렌지, 초콜릿이 남아요.",
+      "history": "호밀 비율을 높여 매콤한 개성을 살린 켄터키 버번입니다. 지미 러셀이 60년 넘게, 아들 에디 러셀이 40년 넘게 위스키를 만들어 왔습니다.",
+      "price": {
+        "min": 36900,
+        "max": 36900,
+        "volumeMl": 750,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "jack-daniels-old-no-7": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": "재스퍼 뉴턴 '잭' 다니엘이 테네시에서 시작한 브랜드입니다. 증류한 술을 사탕단풍나무 숯에 천천히 거른 뒤 오크통에 넣어 테네시 위스키로 분류합니다.",
+      "price": {
+        "min": 33000,
+        "max": 33000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "buffalo-trace": {
+      "nose": "바닐라와 메이플 시럽에 민트 향이 스쳐요.",
+      "palate": "정향과 계피에 다크초콜릿 맛이 더해져요.",
+      "finish": "감귤과 베리에 향신료가 산뜻하게 남아요.",
+      "history": "조지 T. 스태그 증류소가 사제락에 인수된 뒤 지금의 이름을 얻었습니다. 은퇴했던 마스터 디스틸러 엘머 T. 리가 돌아와 만든 버번으로, 1999년에 나왔습니다.",
+      "price": {
+        "min": 30000,
+        "max": 30000,
+        "volumeMl": 750,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "evan-williams-black": {
+      "nose": "사과 사탕과 옥수수, 바닐라 향이 나요.",
+      "palate": "갈색 향신료와 나무 맛이 느껴져요.",
+      "finish": "바닐라와 나무, 체리 느낌이 남아요.",
+      "history": null,
+      "price": {
+        "min": 24000,
+        "max": 24000,
+        "volumeMl": 750,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "jim-beam-white": {
+      "nose": "캐러멜과 땅콩 과자, 바닐라 향이 나요.",
+      "palate": "체리와 바닐라에 옥수수 단맛이 나요.",
+      "finish": "견과와 꿀 느낌이 가볍게 남아요.",
+      "history": null,
+      "price": {
+        "min": 19400,
+        "max": 19400,
+        "volumeMl": 750,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "woodford-reserve": {
+      "nose": "사과와 바닐라에 다크초콜릿 향이 나요.",
+      "palate": "말린 사과와 계피에 민트가 스쳐요.",
+      "finish": "견과와 과일 느낌이 은은하게 남아요.",
+      "history": null,
+      "price": {
+        "min": 57000,
+        "max": 57000,
+        "volumeMl": 750,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "suntory-kakubin": {
+      "nose": "바닐라와 꿀처럼 달콤한 향이 나요.",
+      "palate": "자몽과 귤 같은 상큼한 맛이 나요.",
+      "finish": null,
+      "history": "1937년에 나온 산토리의 블렌디드 위스키입니다. 야마자키, 하쿠슈, 지타 세 증류소의 원액을 섞어 만듭니다.",
+      "price": {
+        "min": 28900,
+        "max": 28900,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "hibiki-harmony": {
+      "nose": "장미꽃과 과일 향이 화사하게 나요.",
+      "palate": "꿀의 단맛에 오렌지가 상큼하게 더해져요.",
+      "finish": null,
+      "history": "몰트 위스키와 그레인 위스키를 함께 섞은 블렌디드입니다. 원액은 야마자키, 하쿠슈, 지타 증류소에서 옵니다.",
+      "price": {
+        "min": 148000,
+        "max": 148000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "nikka-from-the-barrel": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": "닛카가 1985년에 내놓은 블렌디드 위스키입니다. 원액을 섞은 다음 다시 오크통에 넣어 한 번 더 숙성합니다.",
+      "price": {
+        "min": 54900,
+        "max": 54900,
+        "volumeMl": 500,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "yamazaki-12": {
+      "nose": "복숭아와 오렌지 같은 과일 향이 나요.",
+      "palate": null,
+      "finish": "달콤한 느낌이 끝까지 이어져요.",
+      "history": "야마자키 증류소는 1923년에 세워졌습니다. 일본에서 처음 생긴 위스키 증류소로 소개됩니다.",
+      "price": {
+        "min": 340000,
+        "max": 340000,
+        "volumeMl": 700,
+        "checkedAt": "2026-11",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "talisker-10": {
+      "nose": "진한 피트 향에 바닷바람과 감귤이 섞여요.",
+      "palate": null,
+      "finish": "후추의 매콤함과 연기 느낌이 남아요.",
+      "history": "스카이섬 바닷가에 있는 증류소입니다. 1928년까지는 세 번 증류했고, 그 뒤로는 두 번 증류하는 방식으로 바꿨습니다.",
+      "price": {
+        "min": 67000,
+        "max": 67000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "redbreast-12": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": null,
+      "price": {
+        "min": 75000,
+        "max": 75000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "nikka-yoichi": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": null,
+      "price": {
+        "min": 99000,
+        "max": 99000,
+        "volumeMl": 700,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "crown-royal": {
+      "nose": null,
+      "palate": null,
+      "finish": null,
+      "history": null,
+      "price": {
+        "min": 51000,
+        "max": 51000,
+        "volumeMl": 750,
+        "checkedAt": "2026-12",
+        "basis": "데일리샷 최저가"
+      }
+    },
+    "arran-10": {
+      "nose": "바닐라와 계피에 사과, 오렌지 향이 나요.",
+      "palate": "캐러멜과 사과 사탕 맛에 매콤함이 돌아요.",
+      "finish": "사과와 계피, 바닐라의 단맛이 남아요.",
+      "history": null,
+      "price": null
+    },
+    "glendronach-12": {
+      "nose": "베리와 새콤한 사과, 다크초콜릿 향이 나요.",
+      "palate": "꿀과 바닐라에 자두, 향신료 맛이 나요.",
+      "finish": "건포도와 나무, 향신료 느낌이 남아요.",
+      "history": null,
+      "price": null
+    },
+    "four-roses-small-batch": {
+      "nose": "사과와 체리에 정향과 육두구 향이 나요.",
+      "palate": "짭짤한 캐러멜과 베리, 향신료 맛이 나요.",
+      "finish": "블랙베리 잼과 바닐라 느낌이 남아요.",
+      "history": null,
+      "price": null
+    },
+    "bulleit-bourbon": {
+      "nose": "바닐라와 나무, 향신료 향이 나요.",
+      "palate": "계피와 부드러운 바닐라, 과일 맛이 나요.",
+      "finish": "나무와 흑설탕, 옥수수 단맛이 남아요.",
+      "history": null,
+      "price": null
+    },
+    "knob-creek-9": {
+      "nose": "바닐라와 계피, 체리 시럽 향이 나요.",
+      "palate": "아몬드와 오렌지에 계피빵 맛이 나요.",
+      "finish": "체리와 가죽, 계피 느낌이 남아요.",
+      "history": null,
+      "price": null
+    },
+    "ballantines-17": {
+      "nose": "바닐라와 나무 향에 옅은 연기가 감돌아요.",
+      "palate": "꿀과 크림 같은 바닐라에 감초가 스쳐요.",
+      "finish": "달콤하고 부드럽게 이어지다 살짝 매콤해요.",
+      "history": null,
+      "price": null
+    }
+  }
+}
