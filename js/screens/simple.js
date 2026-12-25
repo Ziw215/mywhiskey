@@ -12,9 +12,6 @@ const page = (title, active, ...body) => ({
   ],
 });
 
-export const dictScreen = () => page('사전', '#/dict',
-  h('h2', null, '준비 중이에요'), h('p', null, '위스키의 종류, 역사, 맛, 가격대를 찾아보는 곳이 될 거예요.'));
-
 export const tasteScreen = () => page('취향', '#/taste',
   h('h2', null, '준비 중이에요'), h('p', null, '쌓인 기록으로 내 취향을 정리해 보여 줄 거예요.'));
 

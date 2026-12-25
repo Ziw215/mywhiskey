@@ -1,6 +1,6 @@
 // 병과 잔 그림.
 // bottles/index.json에 위스키 id가 있으면 bottles/<id>.webp(배경을 지운 실제 병)를,
-// 없으면 아래 기본 그림을 쓴다. 목록에 없는 파일은 아예 요청하지 않는다.
+// 없으면 아래 기본 그림을 쓴다. 직접 입력한 위스키는 이어진 사전 항목(dictId)의 병을 쓴다. 목록에 없는 파일은 아예 요청하지 않는다.
 
 import { h, staticSvg } from '../dom.js';
 
@@ -29,7 +29,7 @@ export async function loadBottleIndex() {
 }
 
 // kind: 'glass'(목록) | 'bottle'(상세). color: 기록한 술 색(2단계). 없으면 기본색.
-export function bottle(whiskyId, kind, { color = null } = {}) {
+export function bottle(whisky, kind, { color = null } = {}) {
   const el = h('div', { class: `bottle bottle--${kind}`, 'aria-hidden': 'true' });
   const drawDefault = () => {
     const svg = staticSvg(ART[kind]);
@@ -37,9 +37,10 @@ export function bottle(whiskyId, kind, { color = null } = {}) {
     el.classList.remove('bottle--photo');
     el.replaceChildren(svg);
   };
-  if (images.has(whiskyId)) {
+  const imageId = [whisky?.id, whisky?.dictId].find((id) => images.has(id));
+  if (imageId) {
     el.classList.add('bottle--photo');
-    el.append(h('img', { src: `bottles/${encodeURIComponent(whiskyId)}.webp`, alt: '', onerror: drawDefault }));
+    el.append(h('img', { src: `bottles/${encodeURIComponent(imageId)}.webp`, alt: '', onerror: drawDefault }));
   } else {
     drawDefault();
   }

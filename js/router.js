@@ -6,6 +6,7 @@ let show = null;
 let current = { idx: 0, hash: '' };
 let shownKey = null;
 const scrolls = new Map(); // idx → 스크롤 위치
+let overlay = null; // 화면 위에 띄운 창 { hide, done }
 
 const hashNow = () => (location.hash.length > 1 ? location.hash : '#/');
 const keyNow = () => `${history.state?.idx}|${hashNow()}`;
@@ -35,6 +36,11 @@ async function render({ scroll = 0, moveFocus = true } = {}) {
 }
 
 function onNavigate() {
+  if (overlay) {
+    overlay.hide();
+    overlay.done();
+    overlay = null;
+  }
   if (keyNow() === shownKey) return; // popstate와 hashchange가 겹쳐 온다
   scrolls.set(current.idx, window.scrollY);
   let scroll = 0;
@@ -55,7 +61,23 @@ export function startRouter(routeList, showScreen) {
   current = { idx: history.state.idx, hash: hashNow() };
   window.addEventListener('popstate', onNavigate);
   window.addEventListener('hashchange', onNavigate);
+  if (history.state.overlay) history.back(); // 창을 띄운 채 새로 고침했다
   return render({ moveFocus: false });
+}
+
+// 화면 위에 창을 띄울 때. 뒤로가기를 누르면 화면은 그대로 두고 hide()로 창만 닫는다.
+export function openOverlay(hide) {
+  const opened = { hide };
+  opened.closed = new Promise((resolve) => { opened.done = resolve; });
+  overlay = opened;
+  history.pushState({ idx: current.idx + 1, from: current.hash, overlay: true }, '');
+}
+
+// 창을 닫고, 다 닫히면 이어진다.
+export function closeOverlay() {
+  const closed = overlay?.closed;
+  if (closed) history.back();
+  return closed;
 }
 
 export const go = (hash) => { location.hash = hash; };

@@ -39,3 +39,6 @@ const ICONS = {
 };
 
 export const icon = (name) => staticSvg(ICONS[name]);
+
+// 한글 조합을 끝내는 키 입력인지. Safari는 조합이 끝난 직후의 Enter를 keyCode 229로만 알려 준다.
+export const isComposingKey = (event) => event.isComposing || event.keyCode === 229;

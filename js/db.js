@@ -17,6 +17,14 @@ const MIGRATIONS = [
     db.createObjectStore('places', { keyPath: 'id' }); // 3단계
     db.createObjectStore('settings', { keyPath: 'key' }); // { key, value }
   },
+  // v2: 위스키를 사전 항목과 잇는 dictId. 1단계에서 만든 위스키는 아직 이어지지 않았다.
+  (db, tx) => {
+    tx.objectStore('whiskies').openCursor().onsuccess = ({ target: { result: cursor } }) => {
+      if (!cursor) return;
+      cursor.update({ ...cursor.value, dictId: null });
+      cursor.continue();
+    };
+  },
 ];
 
 let opening = null;

@@ -31,7 +31,7 @@ export async function whiskyScreen({ id }) {
       backbar('마신 위스키', () => finishTo('#/')),
       h('main', null,
         h('section', { class: 'hero' },
-          bottle(whisky.id, 'bottle', { color: latest?.color }),
+          bottle(whisky, 'bottle', { color: latest?.color }),
           h('div', { class: 'hero__text' },
             h('h1', null, whisky.name),
             facts([['종류', whisky.type], ['지역', whisky.region], ['도수', whisky.abv !== null && `${whisky.abv}%`]]))),

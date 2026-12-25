@@ -1,33 +1,54 @@
 // 기록하기와 기록 수정. 2단계에서 태그 강도와 가이드가 여기에 붙는다.
 
-import { h, icon } from '../dom.js';
+import { h, icon, isComposingKey } from '../dom.js';
+import { dictItem, findByItem, itemByName } from '../dict.js';
 import { drankAtFromWall, joinParts, toWallInput } from '../format.js';
 import { close, finishTo } from '../router.js';
 import {
-  deleteDraft, findByName, getDraft, getTasting, getWhisky, listDrunk, putDraft, requestPersistence, saveTasting,
+  deleteDraft, findTarget, getDraft, getTasting, listDrunk, listWhiskies, putDraft, requestPersistence, saveTasting,
 } from '../store.js';
 import { toast } from '../toast.js';
 import { actionbar } from '../components/bars.js';
+import { openDictPicker } from '../components/dict-picker.js';
 import { preferencePicker } from '../components/preference.js';
 import { whiskyNameField } from '../components/whisky-name.js';
 import { notFoundScreen } from './simple.js';
 
-const TYPES = ['싱글 몰트', '블렌디드 몰트', '블렌디드', '싱글 그레인', '버번', '테네시', '라이', '기타'];
+const TYPES = ['싱글 몰트', '블렌디드 몰트', '블렌디드', '싱글 그레인', '버번', '테네시', '라이', '싱글 팟 스틸', '기타'];
 
 // 폼 값은 화면에 보이는 그대로(문자열)이고, 초안에도 이 모양으로 저장한다.
-// auto는 전에 마신 위스키에서 자동으로 채운 정보. 이름을 바꾸면 함께 걷어 내려고 기억한다.
+// auto는 전에 마신 위스키나 사전에서 자동으로 채운 정보. 이름을 바꾸면 함께 걷어 내려고 기억한다.
+// dictId는 목록에서 고른 사전 항목. 이름을 쳐서 우연히 같아진 것만으로는 채우지 않는다.
 const NO_INFO = { type: '', region: '', abv: '' };
-const EMPTY = { name: '', ...NO_INFO, auto: NO_INFO, preference: null, oneLiner: '', wall: '', place: '' };
+const EMPTY = { name: '', dictId: null, ...NO_INFO, auto: NO_INFO, preference: null, oneLiner: '', wall: '', place: '' };
+const INFO_NAMES = { type: '종류', region: '지역', abv: '도수' };
 
-const infoOf = (whisky) => ({ type: whisky.type ?? '', region: whisky.region ?? '', abv: String(whisky.abv ?? '') });
-const formFor = (whisky) => ({ ...EMPTY, name: whisky.name, ...infoOf(whisky), auto: infoOf(whisky) });
+const infoOf = (source) => ({ type: source.type ?? '', region: source.region ?? '', abv: String(source.abv ?? '') });
+
+// 위스키와 사전 항목을 골랐을 때 채울 정보. 이미 사전과 이어진 위스키는 내가 고친 값이 전부이고,
+// 처음 잇는 위스키는 빈칸만 사전으로 채운다.
+function infoFor(whisky, item) {
+  if (!whisky) return item ? infoOf(item) : NO_INFO;
+  const info = infoOf(whisky);
+  if (!item || whisky.dictId !== null) return info;
+  const extra = infoOf(item);
+  return Object.fromEntries(Object.keys(NO_INFO).map((key) => [key, info[key] || extra[key]]));
+}
+
+function formFor(whisky, item) {
+  const info = infoFor(whisky, item);
+  return { ...EMPTY, name: (whisky ?? item).name, dictId: whisky?.dictId ?? item?.id ?? null, ...info, auto: info };
+}
 
 export const newRecordScreen = () => recordScreen({ draftId: 'draft:new', initial: EMPTY });
 
-export async function againScreen({ whiskyId }) {
-  const entry = await getWhisky(whiskyId);
-  if (!entry) return notFoundScreen('찾는 위스키가 없어요');
-  return recordScreen({ draftId: `draft:new:${whiskyId}`, initial: formFor(entry.whisky) });
+// 다시 기록하기, 또는 사전 탭에서 고른 위스키 기록하기
+export async function againScreen({ id }) {
+  const whiskies = await listWhiskies();
+  const item = dictItem(id);
+  const whisky = whiskies.find((w) => w.id === id) ?? (item && findByItem(whiskies, item));
+  if (!whisky && !item) return notFoundScreen('찾는 위스키가 없어요');
+  return recordScreen({ draftId: `draft:new:${whisky?.id ?? id}`, initial: formFor(whisky, item) });
 }
 
 export async function editScreen({ id }) {
@@ -38,7 +59,7 @@ export async function editScreen({ id }) {
     draftId: `draft:${id}`,
     editing: tasting,
     initial: {
-      ...formFor(whisky),
+      ...formFor(whisky, null),
       preference: tasting.preference,
       oneLiner: tasting.oneLiner,
       wall: toWallInput(tasting.drankAt),
@@ -48,13 +69,13 @@ export async function editScreen({ id }) {
 }
 
 async function recordScreen({ draftId, initial, editing = null }) {
-  const [draft, drunk] = await Promise.all([getDraft(draftId), listDrunk()]);
+  const [draft, drunk, whiskies] = await Promise.all([getDraft(draftId), listDrunk(), listWhiskies()]);
   const holder = h('div');
   const saveButton = h('button', { type: 'submit', form: 'record', class: 'btn btn--main' }, '저장');
   const errorBox = h('p', { class: 'form-error', role: 'alert', hidden: true });
 
   const build = (values, restored) => holder.replaceChildren(
-    recordForm({ form: { ...initial, ...values }, restored, drunk, editing, draftId, saveButton, errorBox, startOver }));
+    recordForm({ form: { ...initial, ...values }, restored, drunk, whiskies, editing, draftId, saveButton, errorBox, startOver }));
 
   async function startOver(oldForm) {
     try {
@@ -88,8 +109,7 @@ async function recordScreen({ draftId, initial, editing = null }) {
   };
 }
 
-function recordForm({ form, restored, drunk, editing, draftId, saveButton, errorBox, startOver }) {
-  const whiskies = drunk.map((entry) => entry.whisky);
+function recordForm({ form, restored, drunk, whiskies, editing, draftId, saveButton, errorBox, startOver }) {
   // 수정 중인 기록이 원래 속한 위스키
   const own = editing && drunk.find((entry) => entry.whisky.id === editing.whiskyId);
   let saving = false;
@@ -109,35 +129,71 @@ function recordForm({ form, restored, drunk, editing, draftId, saveButton, error
   /* 이름 */
   const nameError = h('p', { class: 'field__error', id: 'name-error', hidden: true });
   const nameHint = h('p', { class: 'field__hint field__hint--match', id: 'name-hint', 'aria-live': 'polite' });
-  const name = whiskyNameField({ value: form.name, drunk, onInput: onName });
+  const name = whiskyNameField({ value: form.name, drunk, onInput: onName, onPick });
+  const browse = h('button', {
+    type: 'button', class: 'text-btn',
+    onclick: () => openDictPicker({
+      drunk,
+      onPick: (item) => {
+        onPick({ whisky: findByItem(whiskies, item), item });
+        browse.focus();
+      },
+    }),
+  }, icon('book'), '사전에서 고르기');
+
+  // 자동으로 채웠던 칸과 빈칸만 바꾼다. 직접 적은 값은 두고, 새 정보와 다르면 그 이름을 돌려준다.
+  function fillInfo(patch, info) {
+    const kept = [];
+    for (const key of Object.keys(NO_INFO)) {
+      if (form[key] === form.auto[key] || !form[key].trim()) patch[key] = info[key];
+      else if (info[key] && info[key] !== form[key].trim()) kept.push(INFO_NAMES[key]);
+    }
+    change({ ...patch, auto: info });
+    paintInfo();
+    return kept;
+  }
 
   function onName(value) {
     showError(name.input, nameError, '');
+    // 골랐던 사전 항목의 다른 표기로 고친 것이면 연결을 유지한다.
+    const dictId = itemByName(value)?.id === form.dictId ? form.dictId : null;
     // 전에 마신 위스키와 맞으면 정보를 채우고, 벗어나면 채웠던 것만 걷어 낸다.
     // 기록이 하나뿐인 위스키의 이름을 고치는 중이면(오타 수정) 그 정보를 유지한다.
-    const found = findByName(whiskies, value) ?? (own?.tastings.length === 1 ? own.whisky : null);
-    const auto = found ? infoOf(found) : NO_INFO;
-    const patch = { name: value, auto };
-    for (const key of Object.keys(NO_INFO)) {
-      if (form[key] === form.auto[key]) patch[key] = auto[key];
-    }
-    change(patch);
-    paintInfo();
+    const found = findTarget(whiskies, { name: value, dictId }) ?? (own?.tastings.length === 1 ? own.whisky : null);
+    fillInfo({ name: value, dictId }, infoFor(found, dictItem(dictId)));
     paintHint();
   }
 
-  function paintHint() {
-    const found = drunk.find((entry) => entry.whisky === findByName(whiskies, form.name));
-    let text = '';
-    if (!editing && found) {
-      text = `전에 ${found.tastings.length}번 마신 위스키예요. 같은 위스키로 묶어요.`;
-    } else if (editing && found && found !== own) {
-      text = `이 기록을 전에 마신 위스키 ‘${found.whisky.name}’ 쪽으로 옮겨요.`;
-    } else if (editing && !found && form.name.trim() && own?.tastings.length > 1) {
-      text = '이 기록만 새 위스키로 나눠요. 다른 기록의 이름은 그대로예요.';
+  function onPick({ whisky, item }) {
+    showError(name.input, nameError, '');
+    const picked = formFor(whisky, item);
+    name.input.value = picked.name;
+    const kept = fillInfo({ name: picked.name, dictId: picked.dictId }, picked.auto);
+    paintHint(kept);
+  }
+
+  function paintHint(kept = []) {
+    const item = dictItem(form.dictId);
+    const target = findTarget(whiskies, form);
+    const count = drunk.find((entry) => entry.whisky.id === target?.id)?.tastings.length;
+    const lines = [];
+    if (editing && target && target.id !== editing.whiskyId) {
+      lines.push(`이 기록을 위스키 ‘${target.name}’ 쪽으로 옮겨요.`);
+    } else if (editing && !target && form.name.trim() && own?.tastings.length > 1) {
+      lines.push('이 기록만 새 위스키로 나눠요. 다른 기록의 이름은 그대로예요.');
+    } else if (!editing && count) {
+      lines.push(`전에 ${count}번 마신 위스키예요. 같은 위스키로 묶어요.`);
     }
-    nameHint.textContent = text;
-    nameHint.hidden = !text;
+    const linking = item && target?.dictId !== item.id;
+    if (linking && target) lines.push('사전과 연결해 빈 정보를 채워요. 지난 기록은 그대로예요.');
+    if (kept.length) lines.push(`직접 적은 값(${kept.join(', ')})은 그대로 뒀어요. 사전과 다르니 병 라벨을 확인해 주세요.`);
+    else if (linking) {
+      lines.push(form.abv.trim()
+        ? '병 라벨의 도수가 다르면 위스키 정보에서 고쳐 주세요.'
+        : '도수는 사전에 없어요. 병 라벨을 보고 위스키 정보에 적어 주세요.');
+    }
+    nameHint.textContent = lines.join(' ');
+    nameHint.hidden = lines.length === 0;
   }
 
   /* 위스키 정보 */
@@ -223,6 +279,7 @@ function recordForm({ form, restored, drunk, editing, draftId, saveButton, error
     }
     return {
       name: cleanName,
+      dictId: form.dictId,
       type: form.type || null,
       region: form.region.trim() || null,
       abv: abvNumber,
@@ -269,7 +326,7 @@ function recordForm({ form, restored, drunk, editing, draftId, saveButton, error
     class: 'form', id: 'record', novalidate: true, onsubmit: save,
     // 키보드의 완료 키는 저장이 아니라 키보드 닫기. 쓰다 만 기록이 저장되지 않게 한다.
     onkeydown: (event) => {
-      if (event.key !== 'Enter' || event.isComposing || event.target.tagName !== 'INPUT') return;
+      if (event.key !== 'Enter' || isComposingKey(event) || event.target.tagName !== 'INPUT') return;
       event.preventDefault();
       event.target.blur();
     },
@@ -277,7 +334,7 @@ function recordForm({ form, restored, drunk, editing, draftId, saveButton, error
   restored && h('div', { class: 'draft-note' },
     h('span', null, '쓰던 내용을 불러왔어요'),
     h('button', { type: 'button', class: 'text-btn', onclick: () => startOver({ ...form }) }, editing ? '원래 기록으로' : '지우고 새로 쓰기')),
-  h('div', { class: 'field' }, h('label', { for: 'name' }, '위스키 이름'), name.el, nameError, nameHint),
+  h('div', { class: 'field' }, h('label', { for: 'name' }, '위스키 이름'), name.el, nameError, nameHint, browse),
   info,
   preferencePicker(form.preference, (preference) => change({ preference })),
   h('div', { class: 'field' }, h('label', { for: 'one-liner' }, '한줄평 ', h('span', { class: 'field__optional' }, '선택')), oneLiner),

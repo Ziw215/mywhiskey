@@ -16,7 +16,7 @@ images = sorted((ROOT / "bottles").glob("*.webp"))
 index_path = ROOT / "bottles/index.json"
 index_text = json.dumps({"images": [p.stem for p in images]}, ensure_ascii=False, indent=2) + "\n"
 
-files = [ROOT / "index.html", ROOT / "manifest.webmanifest", index_path]
+files = [ROOT / "index.html", ROOT / "manifest.webmanifest", ROOT / "data/whiskies.json", index_path]
 for folder, pattern in (("css", "*.css"), ("js", "*.js"), ("icons", "*.png")):
     files += sorted((ROOT / folder).rglob(pattern))
 names = [p.relative_to(ROOT).as_posix() for p in files]

@@ -2,19 +2,21 @@
 
 import { startRouter } from './router.js';
 import { toast } from './toast.js';
+import { loadDict } from './dict.js';
 import { loadBottleIndex } from './components/bottle.js';
 import { homeScreen } from './screens/home.js';
 import { whiskyScreen } from './screens/whisky.js';
 import { tastingScreen } from './screens/tasting.js';
 import { againScreen, editScreen, newRecordScreen } from './screens/record.js';
-import { dictScreen, errorScreen, moreScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
+import { dictScreen } from './screens/dict.js';
+import { errorScreen, moreScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
 
 // 화면 함수는 params를 받아 { title, nodes }를 돌려준다(비동기 가능).
 const ROUTES = [
   ['/', homeScreen],
   ['/dict', dictScreen],
   ['/record', newRecordScreen],
-  ['/record/:whiskyId', againScreen],
+  ['/record/:id', againScreen], // 내 위스키 id 또는 사전 id,
   ['/taste', tasteScreen],
   ['/more', moreScreen],
   ['/whisky/:id', whiskyScreen],
@@ -77,7 +79,7 @@ async function startServiceWorker() {
   });
 }
 
-await loadBottleIndex();
+await Promise.all([loadBottleIndex(), loadDict()]);
 await startRouter(ROUTES, show);
 loadFonts();
 startServiceWorker().catch((error) => console.warn('오프라인 준비 실패', error));

@@ -2,7 +2,8 @@
 // 데이터 구조 설명은 README.md 참고.
 
 import { transaction, wait } from './db.js';
-import { drankAtFromMs, normalize } from './format.js';
+import { dictItem, findByItem, findByName } from './dict.js';
+import { drankAtFromMs } from './format.js';
 
 function newId(prefix) {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -58,18 +59,12 @@ export function getTasting(id) {
   });
 }
 
-// 이름이나 별칭이 같은 위스키. 띄어쓰기와 대소문자는 따지지 않는다.
-export function findByName(whiskies, name) {
-  const key = normalize(name);
-  if (!key) return null;
-  return whiskies.find((w) => normalize(w.name) === key)
-    ?? whiskies.find((w) => w.aliases.some((alias) => normalize(alias) === key))
-    ?? null;
-}
+// 기록이 없는 것까지 포함한 위스키 전체
+export const listWhiskies = () => transaction('whiskies', 'readonly', (s) => wait(s.whiskies.getAll()));
 
 /* ---------- 저장 ---------- */
 
-// input = { name, type, region, abv, drankAt|null, placeName, preference, oneLiner }
+// input = { name, dictId|null, type, region, abv, drankAt|null, placeName, preference, oneLiner }
 // tastingId가 있으면 수정, 없으면 새 기록. 저장된 기록을 돌려준다.
 // 위스키, 시음 기록, 초안 삭제를 한 트랜잭션으로 묶어서 일부만 저장되는 일이 없다.
 export function saveTasting(input, { tastingId = null, draftId }) {
@@ -104,32 +99,43 @@ export function saveTasting(input, { tastingId = null, draftId }) {
   });
 }
 
+// 저장할 때 기록이 붙을 위스키. 폼의 안내 문구도 이 함수로 미리 알아본다.
+export function findTarget(whiskies, { name, dictId }) {
+  const item = dictItem(dictId);
+  return (item && findByItem(whiskies, item)) ?? findByName(whiskies, name);
+}
+
+// 위스키의 id는 한번 정해지면 바꾸지 않는다. 사전과 잇는 일은 dictId만 채운다.
 async function resolveWhisky(s, input, existing, now) {
   const info = { type: input.type, region: input.region, abv: input.abv };
-  const found = findByName(await wait(s.whiskies.getAll()), input.name);
+  const item = dictItem(input.dictId);
+  const found = findTarget(await wait(s.whiskies.getAll()), input);
 
   if (found) {
-    if (found.source === 'dict') return found; // 사전 항목은 기록 화면에서 바꾸지 않는다
     const updated = { ...found, ...info };
-    // 수정 화면에서 띄어쓰기만 고친 경우 이름 표기를 바꾼다.
-    if (existing?.whiskyId === found.id && normalize(found.name) === normalize(input.name)) updated.name = input.name;
+    if (item && found.dictId === null) Object.assign(updated, { dictId: item.id, age: found.age ?? item.age });
+    // 수정 화면에서 같은 위스키의 표기만 고친 경우
+    if (existing?.whiskyId === found.id) updated.name = input.name;
     s.whiskies.put(updated);
     return updated;
   }
+
+  const link = { dictId: item?.id ?? null, age: item?.age ?? null };
 
   if (existing) {
     // 기록이 하나뿐인 위스키의 이름을 고치면 새로 만들지 않고 이름을 바꾼다(오타 수정).
     const current = await wait(s.whiskies.get(existing.whiskyId));
     const count = await wait(s.tastings.index('whiskyId').count(existing.whiskyId));
     if (current?.source === 'user' && count === 1) {
-      const renamed = { ...current, ...info, name: input.name };
+      const renamed = { ...current, ...info, ...link, name: input.name };
       s.whiskies.put(renamed);
       return renamed;
     }
   }
 
   const created = {
-    id: newId('user'), name: input.name, aliases: [], ...info, age: null, source: 'user', createdAt: now,
+    id: item?.id ?? newId('user'), name: input.name, aliases: [], ...info, ...link,
+    source: item ? 'dict' : 'user', createdAt: now,
   };
   s.whiskies.put(created);
   return created;

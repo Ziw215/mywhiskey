@@ -48,5 +48,13 @@ export function formatTime(drankAt) {
 
 export const joinParts = (...parts) => parts.filter(Boolean).join(', ');
 
-// 이름 비교와 검색용. 띄어쓰기, 대소문자, 전각/반각 차이를 없앤다.
+// 종류, 지역, 도수를 한 줄로. 위스키 행과 사전 항목 모두에 쓴다.
+export const formatInfo = ({ type, region, abv }) => joinParts(type, region, abv !== null && `${abv}%`);
+
+// 띄어쓰기, 대소문자, 전각/반각 차이를 없앤다.
 export const normalize = (text) => (text ?? '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+
+// 같은 이름인지 볼 때 쓰는 열쇠. '12', '12년', '12yo', '12 Year Old'와 따옴표·붙임표 차이까지 없앤다.
+export const nameKey = (text) => normalize(text)
+  .replace(/(\d)(?:년(?!산)|years?old|years?|y\.?o\.?(?![a-z])|yrs?(?![a-z]))/g, '$1')
+  .replace(/['’‘`´·-]|\.(?!\d)/g, '');

@@ -1,6 +1,7 @@
 // 마신 위스키: 위스키별로 묶은 선반.
 
-import { h, icon } from '../dom.js';
+import { h, icon, isComposingKey } from '../dom.js';
+import { namesOf } from '../dict.js';
 import { formatDate, joinParts, normalize } from '../format.js';
 import { getSetting, listDrunk, setSetting } from '../store.js';
 import { bottle } from '../components/bottle.js';
@@ -18,7 +19,7 @@ let query = ''; // 상세에 다녀와도 검색어가 남는다
 function matches(entry) {
   const terms = query.split(/\s+/).map(normalize).filter(Boolean);
   const fields = [
-    entry.whisky.name, ...entry.whisky.aliases,
+    ...namesOf(entry.whisky),
     ...entry.tastings.flatMap((t) => [t.place?.name, t.oneLiner]),
   ].map(normalize);
   return terms.every((term) => fields.some((field) => field.includes(term)));
@@ -27,7 +28,7 @@ function matches(entry) {
 function row({ whisky, tastings, preference }) {
   const latest = tastings[0];
   return h('li', { class: 'shelf__item' },
-    bottle(whisky.id, 'glass', { color: latest.color }),
+    bottle(whisky, 'glass', { color: latest.color }),
     h('div', { class: 'shelf__text' },
       h('h2', null, h('a', { href: `#/whisky/${encodeURIComponent(whisky.id)}` }, whisky.name)),
       h('p', { class: 'shelf__count' }, `${tastings.length}번 마심`),
@@ -65,7 +66,7 @@ export async function homeScreen() {
         type: 'search', value: query, placeholder: '이름, 장소, 한줄평', 'aria-label': '마신 위스키 검색',
         autocomplete: 'off', enterkeyhint: 'search',
         oninput: (event) => { query = event.target.value; draw(); },
-        onkeydown: (event) => { if (event.key === 'Enter' && !event.isComposing) event.target.blur(); },
+        onkeydown: (event) => { if (event.key === 'Enter' && !isComposingKey(event)) event.target.blur(); },
       })),
     h('div', { class: 'select' },
       h('select', {

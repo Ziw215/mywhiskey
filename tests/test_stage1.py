@@ -171,7 +171,7 @@ def 같은_위스키는_자동완성과_표기_차이에도_묶인다(page, site
     heading(page, "글렌피딕 12년")
     page.goto(site.url + "#/record")
     page.locator("#name").press_sequentially("글렌")
-    expect(page.locator(".combo__list li")).to_have_count(1)
+    expect(page.locator(".combo__list ul").first.locator("[role=option]")).to_have_count(1)  # 마신 위스키가 먼저
     shot(page, "03-autocomplete", full=False)
     page.locator("#name").press("ArrowDown")
     page.locator("#name").press("Enter")
@@ -400,7 +400,7 @@ def HTML이_섞인_입력은_글자로만_보인다(page, site):
     assert names(page) == [XSS]
     page.goto(site.url + "#/record")
     page.click("#name")
-    expect(page.locator(".combo__list li")).to_contain_text("<b>")
+    expect(page.locator(".combo__option")).to_contain_text("<b>")
     assert page.evaluate("window.hacked") is None
     assert page.locator("#app b, #app img").count() == 0
 
@@ -542,12 +542,12 @@ def 하위_경로_밖을_요청하지_않는다(page, site):
         assert page.evaluate("src => fetch(src).then(r => r.ok)", item["src"])
 
 
-def main():
+def main(tests=TESTS):
     check = subprocess.run([sys.executable, ROOT / "tools/update_sw.py", "--check"], capture_output=True, text=True)
     failed = [] if check.returncode == 0 else ["sw.js 최신 여부: " + check.stderr.strip()]
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for fn in TESTS:
+        for fn in tests:
             site = Site()
             context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                           locale="ko-KR", timezone_id="Asia/Seoul", has_touch=True)
@@ -569,7 +569,7 @@ def main():
                 context.close()
                 site.close()
         browser.close()
-    print(f"\n{len(TESTS)}개 중 실패 {len(failed)}개", *failed, sep="\n  ")
+    print(f"\n{len(tests)}개 중 실패 {len(failed)}개", *failed, sep="\n  ")
     sys.exit(bool(failed))
 
 

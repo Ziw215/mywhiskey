@@ -8,9 +8,10 @@
 ```sh
 python3 -m http.server 8000          # http://localhost:8000
 python3 tests/test_stage1.py         # Playwright, Pillow 필요. 뒤에 폴더를 적으면 스크린샷 저장
+python3 tests/test_stage1_5.py       # 1단계 커밋을 꺼내 업그레이드도 확인하므로 git 기록이 필요
 ```
 
-**앱 파일(css, js, icons, bottles, index.html)을 고치면 커밋 전에 꼭 실행하세요.**
+**앱 파일(css, js, icons, bottles, data/whiskies.json, index.html)을 고치면 커밋 전에 꼭 실행하세요.**
 
 ```sh
 python3 tools/update_sw.py
@@ -28,11 +29,13 @@ css/                  tokens(색·글꼴) → base → components → screens
 js/app.js             시작점, 화면 목록, 서비스 워커 등록
 js/router.js          해시 라우팅, 뒤로가기
 js/db.js              IndexedDB 스키마와 마이그레이션
+js/dict.js            사전 읽기, 이름·초성 검색, 같은 위스키 찾기
 js/store.js           데이터 읽기·쓰기 규칙. 화면은 이것만 통해 데이터에 접근
 js/format.js          시각, 이름 비교
 js/dom.js             h() 요소 만들기, 아이콘
-js/components/        병 그림, 선호도, 막대, 이름 자동완성
+js/components/        병 그림, 선호도, 막대, 이름 자동완성, 사전 목록
 js/screens/           화면별 파일
+data/                 사전(whiskies.json)과 출처(SOURCES.md)
 bottles/              실제 병 이미지와 목록
 tools/                update_sw.py, make_icons.py
 ```
@@ -41,11 +44,11 @@ tools/                update_sw.py, make_icons.py
 - 사용자 입력은 `h()`의 자식(텍스트)으로만 넣습니다. `innerHTML`은 쓰지 않습니다.
 - 외부 주소에 접속하려면 `index.html`의 CSP를 고쳐야 합니다.
 
-## 데이터 모델 (`whisky-note` DB, v1)
+## 데이터 모델 (`whisky-note` DB, v2)
 
 | 스토어 | 내용 |
 |---|---|
-| whiskies | `id, name, aliases[], type, region, age, abv, source('user'\|'dict'), createdAt` |
+| whiskies | `id, name, aliases[], type, region, age, abv, source('user'\|'dict'), dictId, createdAt` |
 | tastings | `id, whiskyId, drankAt, place, tags[{tagId,intensity}], preference, oneLiner, review, color, photoIds[], draft, createdAt, updatedAt` |
 | tags, photos, places | 정의만 있음(2, 3단계) |
 | settings | `key, value` |
@@ -59,6 +62,14 @@ tools/                update_sw.py, make_icons.py
 - 마지막 기록을 지워도 위스키 행은 남습니다. "마신 위스키"는 기록이 있는 것만 뜻합니다.
 - 구조 변경은 `js/db.js`의 `MIGRATIONS` 끝에 함수를 추가합니다. 기존 항목은 고치지 않습니다.
 
+## 사전
+
+- `data/whiskies.json`의 id는 병 이미지 이름이자 기록이 가리키는 값이라 **바꾸거나 지우지 않습니다**. 항목을 고치면 `version`을 올리고 `SOURCES.md`도 고칩니다.
+- 연수가 있는 제품은 별칭에도 연수를 적습니다(`발베니` ✕, `발베니 12년` ○). 연수가 다르면 다른 위스키입니다.
+- 목록에서 고르면 `whiskies`에 slug id, `source: 'dict'`로 복사합니다. 복사본의 도수 등은 사용자가 고칠 수 있고 사전 파일이 바뀌어도 그대로입니다.
+- 이름이 같은 직접 입력 위스키가 이미 있으면 새로 만들지 않고 그 행의 `dictId`만 채웁니다. id와 시음 기록은 바뀌지 않습니다.
+- 이름을 직접 쳐서 저장하면 사전과 똑같아도 자동으로 잇지 않습니다.
+
 ## 병 이미지 넣기
 
 1. 배경을 지운 병을 `bottles/<위스키 id>.webp`로 저장합니다. 예: `bottles/glenfiddich-12.webp`
@@ -69,8 +80,9 @@ tools/                update_sw.py, make_icons.py
 
 ## 단계 계획
 
-1. **뼈대, 기록 저장, 마신 위스키** (현재)
+1. **뼈대, 기록 저장, 마신 위스키**
+   - 1.5단계: **사전에서 이름 가져오기** (현재)
 2. 태그별 강도, 색, 단계별 가이드
 3. 사진, 시간·위치 추천
-4. 사전, 위시리스트
+4. 사전 상세(역사, 맛, 가격대), 위시리스트
 5. 기록 비교, 취향 요약, 백업·복원
