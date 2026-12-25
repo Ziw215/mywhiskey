@@ -1,6 +1,24 @@
 {
   "version": 1,
   "items": {
+    "balvenie-12-doublewood": {
+      "title": "The Balvenie DoubleWood.jpg",
+      "author": "JIP",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:The_Balvenie_DoubleWood.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤"
+    },
+    "dalmore-12": {
+      "title": "Dalmore 12yo.jpg",
+      "author": "Keeezawa",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Keeezawa",
+      "source": "https://commons.wikimedia.org/wiki/File:Dalmore_12yo.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤"
+    },
     "talisker-10": {
       "title": "Talisker 10 Jahre alt, 2022er Edition, mit Geschenkverpackung.JPG",
       "author": "Datenralfi",

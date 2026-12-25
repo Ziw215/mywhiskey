@@ -12,6 +12,8 @@
 | johnnie-walker-green-15 | 2023-02-08 | The Whisky Exchange에서 파는 병과 같은 라벨. 아래 라벨의 수상 표시는 다름. 마신 병이라 술이 절반쯤 남음 |
 | makers-mark | 2020-12-22 | 2026년 11월 브랜드 개편 때 병 디자인은 그대로라고 발표 |
 | hibiki-harmony | 2024-11-05 | The Whisky Exchange에서 파는 병과 같은 라벨. 마신 병 |
+| balvenie-12-doublewood | 2020-09-01 | The Whisky Exchange에서 파는 병과 같은 라벨 |
+| dalmore-12 | 2023-01-10 | The Whisky Exchange에서 파는 병과 같은 라벨. 마신 병 |
 
 ## 쓰지 않은 사진
 
@@ -49,10 +51,8 @@
 
 | id | 위키미디어 공용 파일 | 남은 일 |
 |---|---|---|
-| balvenie-12-doublewood | The Balvenie DoubleWood.jpg | 라벨은 지금 것과 같음. 라이선스 페이지 확인 |
-| dalmore-12 | Dalmore 12yo.jpg | 라벨은 지금 것과 같음. 라이선스 페이지 확인 |
-| chivas-regal-12 | Chivas regal 12yo.jpg | 라벨은 지금 것과 같음. 원본 받기, 라이선스 페이지 확인 |
-| jim-beam-white | Jim Bean Kentucky Straight Bourbon (2025-12-19).jpg | 2025년 12월 사진. 원본 받기, 라이선스 페이지 확인 |
+| chivas-regal-12 | Chivas regal 12yo.jpg | 라벨은 지금 것과 같음. 라이선스 페이지 확인함. 원본 받기 |
+| jim-beam-white | Jim Bean Kentucky Straight Bourbon (2025-12-19).jpg | 2025년 12월 사진. 라이선스 페이지 확인함. 원본 받기 |
 | balvenie-14-caribbean-cask | Balvenie 14.jpg | 크기가 작음(548×1280). 화질 확인 |
 | johnnie-walker-black | Red and Black label.jpg | 지금 라벨인지 확인 |
 | famous-grouse | TFG 0.5L new HR.jpg | 지금 라벨인지, 올린 사람의 권리인지 확인 |
