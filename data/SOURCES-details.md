@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~3차 묶음 46종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~4차 묶음 57종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -38,7 +38,7 @@
 | WC | [Whisky.com, 발렌타인 21년(이용자 6명 평균)](https://www.whisky.com/whisky-database/details/ballantines-6.html) | - |
 | WJ | [위키백과(영어), Johnnie Walker](https://en.wikipedia.org/wiki/Johnnie_Walker) | - |
 
-2차에서 확인했지만 넣지 못한 항목: 제임슨([UPROXX](https://uproxx.com/?p=403662651)에서 레몬 사탕·바닐라·견과·나무를 확인했으나 향/맛/끝맛 구분을 확정하지 못함).
+2차에서 넣지 못했다가 4차에서 넣은 항목: 제임슨([UPROXX](https://uproxx.com/?p=403662651)에서 레몬 사탕·바닐라·견과·나무를 확인했으나 향/맛/끝맛 구분을 확정하지 못함).
 
 조니워커 역사에서 뺀 연도: 더블 블랙 출시, 골드 라벨 리저브 출시, 그린 라벨 단종은 같은 글 안에서도 시기가 어긋나거나 분명하지 않습니다. 블루 라벨의 연도는 한 곳에서만 확인해 뺐습니다.
 
@@ -56,9 +56,9 @@
 | macallan-12-sherry-oak | MC | - | MC | - | MC, 1곳 (2026-11-19) | 역사: 셰리 캐스크를 쓴다는 특징 외에 확인한 것이 없어 비움 |
 | macallan-12-double-cask | MC | MC | US | - | MC, 1곳 (2026-11-19) | 역사: 위와 같음. 끝맛: 해외 시음은 미국판 43% 기준(국내 40%) |
 | glenlivet-12 | - | - | GL | GL | GL, 1곳 (2026-11-24) | 맛: 파인애플·바닐라·꿀·사과·바나나이나 향/맛 구분 없음. 가성비 글의 '더 글렌리벳' 16,500원은 연수 표기가 없고 블렌디드로 적혀 있어 제외 |
-| lagavulin-16 | - | - | - | LG | LG, 1곳 (2026-12-18) | 맛: 피트·홍차·셰리·베이컨·해초·말린 과일이나 향/맛 구분 없음. 잔 세트 139,900원은 제외 |
+| lagavulin-16 | 4차 | 4차 | 4차 | LG | LG, 1곳 (2026-12-18) | 맛: 피트·홍차·셰리·베이컨·해초·말린 과일이나 향/맛 구분 없음. 잔 세트 139,900원은 제외 |
 | laphroaig-10 | - | - | LP | LP | LP, 1곳 (2026-11-26) | 맛: 피트·해초·레몬·바닐라·바닷바람이나 향/맛 구분 없음. 750ml 69,000원은 용량이 달라 제외. 국내 도수 43% |
-| ardbeg-10 | - | - | - | AB | AB, 1곳 (2026-11-23) | 맛: 연기·레몬·곡물 단맛이나 향/맛 구분 없음 |
+| ardbeg-10 | 4차 | 4차 | 4차 | AB | AB, 1곳 (2026-11-23) | 맛: 연기·레몬·곡물 단맛이나 향/맛 구분 없음 |
 | johnnie-walker-red | JW | JW | JW | WJ | JW, 1곳 (2026-12-07) |  |
 | johnnie-walker-black | JW | JW | - | WJ | JW, 1곳 (2026-12-07) | 2026-11-19에는 38,900원. 더 최근 값을 씀 |
 | johnnie-walker-double-black | JW | JW | - | WJ | JW, 1곳 (2026-12-07) |  |
@@ -70,7 +70,7 @@
 | chivas-regal-18 | - | - | CH | CH | CH, 1곳 (2026-11-25) | 맛: 말린 과일·토피·다크초콜릿·연기이나 구분 없음 |
 | makers-mark | UB | UB | MM | MM | MM, 1곳 (2026-12-17) | 데일리샷 맛 설명: 바닐라·캐러멜·과일(데일리샷, 구분 없음). 빈칸은 다른 출처로 보완. 700ml는 30,000원, 1L는 63,000원 |
 | wild-turkey-101 | WT | WT | UB | WT | WT, 1곳 (2026-12-07) | 끝맛은 데일리샷에 풍미 요소가 없어 UPROXX로 보완. 1L 34,000원과 8년 제품은 제외 |
-| jack-daniels-old-no-7 | - | - | - | JD | JD, 1곳 (2026-12-09) | 맛: 바닐라·과일·캐러멜·토피·향신료·오크·커피. 향/맛 구분이 일부 추정이라 비움. 설립 연도 1866년은 이견이 있는 것으로 알려져 뺌(이번에 대조하지 않음) |
+| jack-daniels-old-no-7 | 4차 | 4차 | 4차 | JD | JD, 1곳 (2026-12-09) | 맛: 바닐라·과일·캐러멜·토피·향신료·오크·커피. 향/맛 구분이 일부 추정이라 비움. 설립 연도 1866년은 이견이 있는 것으로 알려져 뺌(이번에 대조하지 않음) |
 | buffalo-trace | UB | UB | UB | UB | BB, 1곳 (2026-11-23) | 데일리샷 맛 설명: 바닐라·민트·오크·토피(데일리샷, 구분 없음). 빈칸은 다른 출처로 보완. 국내 도수 45% |
 | evan-williams-black | UB | UB | UB | - | BB, 1곳 (2026-11-23) | 데일리샷 맛 설명: 바닐라·오렌지 껍질·흑설탕·캐러멜(데일리샷, 구분 없음). 빈칸은 다른 출처로 보완. 도수가 40~43%와 43%로 엇갈림. 해외 시음은 43% 기준 |
 | jim-beam-white | UB | UB | BB | - | BB, 1곳 (2026-11-23) | 데일리샷 맛 설명: 바닐라·캐러멜(데일리샷, 구분 없음). 빈칸은 다른 출처로 보완 |
@@ -80,7 +80,7 @@
 | nikka-from-the-barrel | - | - | - | JP | JP, 1곳 (2026-11-24) | 맛: 묵직하고 달콤한 향신료이나 구분 없음. 500ml |
 | yamazaki-12 | JP | - | JP | JP | JP, 1곳 (2026-11-24) |  |
 | talisker-10 | TK | - | TK | TK | TK, 1곳 (2026-12-10) | 맛은 출처에 따로 나뉘어 있지 않음 |
-| redbreast-12 | - | - | - | - | TY, 1곳 (2026-12-10) | 제품 고유의 맛 설명 없음 |
+| redbreast-12 | 4차 | 4차 | 4차 | - | TY, 1곳 (2026-12-10) | 제품 고유의 맛 설명 없음 |
 | nikka-yoichi | - | - | - | - | TY, 1곳 (2026-12-10) | 맛: 은은한 피트와 단맛이나 구분 없음 |
 | crown-royal | - | - | - | - | TY, 1곳 (2026-12-10) | 파인 디럭스. 제품 고유의 맛 설명 없음 |
 | arran-10 | US | US | US | - | - | 가격과 역사는 이번에 확인하지 못함 |
@@ -108,7 +108,7 @@
 |---|---|---|---|---|---|
 | weller-special-reserve | BW, WW | BW | BW, WW | - | 국내 판매 페이지를 찾지 못함. 국내 유통, 용량, 도수 미확인 |
 | weller-antique-107 | W107, WW | W107 | BW, WW | W107, 1곳 | 표시된 최저가 280,000원. 혜택가 276,000원은 할인이라 제외. 연수 표기 없음(WW) |
-| weller-12 | W12, WW | W12 | BW, WW | W12, 1곳 | 199,000원은 페이지 설명에 적힌 최저가(92곳 비교), 290,000원은 화면에 보인 매장의 할인 전 가격. 혜택가 286,000원 제외 |
+| weller-12 | W12, WW | W12 | BW, WW | W12, 1곳 | 199,000원은 페이지 설명에 적힌 최저가(92곳 비교), 이 값만 씀. 화면에 보인 매장의 할인 전 가격 290,000원은 최저가가 아니라 제외. 혜택가 286,000원 제외 |
 | eagle-rare-10 | ER, BE | ER | BE, DE | - | 정가 76,000원, 매장특가 75,000원을 봤으나 품절이고 용량이 750ml와 700ml로 엇갈려 비움 |
 | eagle-rare-single-barrel-select | DE | - | DE | - | 통마다 맛이 달라 맛을 비움. 국내 판매 페이지를 찾지 못함 |
 
@@ -116,3 +116,45 @@
 - **표기 변경 시점**: 출처에 날짜가 없어 적지 않았습니다.
 - **열지 못한 곳**: 키햐의 상품 2개(1000009614, 1000018658)는 접속 규칙(robots.txt)을 확인할 수 없어 열리지 않았고, 다른 경로로 시도하지 않았습니다.
 - **발베니 12년 추가 확인**: 국내에서 43% 병도 750ml, 114,000원에 [따로 팔립니다](https://dailyshot.co/m/item/5931). 사전 항목은 40% 700ml 기준이라 바꾸지 않았습니다.
+
+## 4차 묶음
+
+2026년 12월 25일에 확인했습니다. 앞 표에 "4차"로 적힌 칸과 앞 메모의 "비움"은 이 표를 따릅니다.
+
+| 기호 | 페이지 | 가격 기준일 |
+|---|---|---|
+| BO | [데일리샷, 보모어](https://dailyshot.co/blog/bowmore-lineup-price-guide-58cb2f29) | 2026-11-27 |
+| KV | [데일리샷, 카발란](https://dailyshot.co/blog/kavalan-lineup-price-guide-db1d6ea0) | 2026-11-20 |
+| DM | [데일리샷, 달모어](https://dailyshot.co/blog/dalmore-lineup-price-guide-9cd067dd) | 2026-11-24 |
+| GM | [데일리샷, 글렌모렌지](https://dailyshot.co/blog/glenmorangie-lineup-price-guide-1a889de8) | 2026-12-04 |
+| AL | [데일리샷, 아벨라워](https://dailyshot.co/blog/aberlour-lineup-price-guide-520ed3fb) | 2026-11-26 |
+| GA | [데일리샷, 글렌알라키](https://dailyshot.co/blog/glenallachie-lineup-price-guide-f90eb2ad) | 2026-12-17 |
+| RS | [데일리샷, 로얄 살루트](https://dailyshot.co/blog/royal-salute-21-price-eb47f629) | 2026-12-02 |
+| UI | [UPROXX, 아이리시 20종 시음](https://uproxx.com/?p=403662651) | - |
+| WM | [Whisky Magazine, 몽키 숄더](https://whiskymag.com/tastings/monkey-shoulder-the-original/) | - |
+| ML | [Master of Malt, 라가불린 16](https://www.masterofmalt.com/whiskies/lagavulin/lagavulin-16-year-old-whisky/) | - |
+| MA | [Master of Malt, 아드벡 10](https://www.masterofmalt.com/whiskies/ardbeg/ardbeg-10-year-old-whisky/) | - |
+| MR | [Master of Malt, 레드브레스트 12](https://www.masterofmalt.com/whiskies/redbreast/redbreast-12-year-old-whiskey/) | - |
+| TH | [The Whisky Exchange, 하이랜드 파크 12](https://www.thewhiskyexchange.com/p/6941/highland-park-12-year-old-viking-honour) | - |
+| TS | [The Whisky Exchange, 싱글톤 12](https://www.thewhiskyexchange.com/p/6722/singleton-of-dufftown-12-year-old) | - |
+| BJ | [Breaking Bourbon, 잭 다니엘스](https://www.breakingbourbon.com/review/jack-daniels-tennessee-whiskey) | - |
+
+| id | 향 | 맛 | 끝맛 | 역사 | 가격 | 메모 |
+|---|---|---|---|---|---|---|
+| jameson | UI | UI | UI | UI | - | 2차에서 불분명했던 향/맛/끝맛 표시를 다시 확인함 |
+| bowmore-12 | BO | - | BO | BO | BO, 1곳 | 맛: 다크초콜릿·피트·흙내음이나 맛으로 표시되지 않아 비움. 국내 도수 40% |
+| kavalan-classic | - | - | - | KV | KV, 1곳 | 맛: 망고·코코넛·초콜릿이나 구분 없음. 국내 도수 40% |
+| glenmorangie-original-12 | - | - | - | GM | GM, 1곳 | 맛: 복숭아·감귤·바닐라·꽃·아몬드·코코넛이나 구분이 추정이라 비움 |
+| dalmore-12 | - | - | DM | DM | DM, 1곳 | 맛: 감귤·오렌지·바닐라·초콜릿이나 구분 없음. 전설은 전해지는 이야기로만 적음 |
+| monkey-shoulder | WM | WM | WM | WM | - | 국내 가격 미확인 |
+| glenallachie-12 | - | - | GA | GA | GA, 1곳 | 맛: 다크초콜릿·헤더 꿀·마지팬·모카·버터스카치이나 구분이 추정이라 비움 |
+| aberlour-12-double-cask | - | - | - | AL | AL, 1곳 | 맛: 사과·셰리·초콜릿·토피·계피·생강이나 구분이 추정이라 비움 |
+| singleton-dufftown-12 | TS | TS | TS | - | - | 제조사 시음 노트(판매처에 실린 것) |
+| highland-park-12 | TH | TH | TH | - | - | 영국 바이킹 아너 40% 기준. 국내 도수 미확인 |
+| royal-salute-21 | RS | - | - | RS | RS, 1곳 | 시그니처 블렌드 700ml. 500ml 135,000원은 제외. 맛: 마멀레이드·멜론·연기·헤이즐넛이나 구분 없음 |
+| lagavulin-16 | ML | ML | ML | 앞 표 | 앞 표 | |
+| ardbeg-10 | MA | MA | MA | 앞 표 | 앞 표 | |
+| jack-daniels-old-no-7 | BJ | BJ | BJ | 앞 표 | 앞 표 | 설립 연도가 1866년(데일리샷)과 1886년(BJ)으로 엇갈려 쓰지 않음 |
+| redbreast-12 | MR | MR | MR | - | 앞 표 | |
+
+페이머스 그라우스와 부시밀스 오리지널은 이번에 확인하지 못했습니다.

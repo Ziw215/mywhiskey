@@ -514,6 +514,7 @@ def 이상한_파일은_거절하고_아무것도_바꾸지_않는다(page, site
     expect(page.get_by_text("에 복원했어요.")).to_be_visible()
     assert all("evil" not in w for w in rows(page, "whiskies"))
     page.goto(site.url + "#/")
+    heading(page, "마신 위스키")
     assert XSS in names(page) and page.evaluate("window.hacked") is None
 
 

@@ -4,13 +4,13 @@
 // FILES는 { 파일: 내용의 SHA-256 앞부분 }.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = '7a8e7d516090';
+const VERSION = 'ad2aa3c60b8a';
 const FILES = {
   "index.html": "d0b73511168f35c9",
   "manifest.webmanifest": "f7480668200c31a4",
   "bottles/index.json": "f9cf52bb037434a9",
-  "data/details.json": "d7870fca6f27dc35",
-  "data/whiskies.json": "66b32fae85b718f9",
+  "data/details.json": "f1c91e955b5f0e81",
+  "data/whiskies.json": "a050c30ab1b4cf01",
   "css/base.css": "b29044fc196a0401",
   "css/compare.css": "e7e3215722cffbc6",
   "css/components.css": "5b409ac315aefe71",

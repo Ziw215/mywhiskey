@@ -106,9 +106,9 @@
    }
   },
   "lagavulin-16": {
-   "nose": null,
-   "palate": null,
-   "finish": null,
+   "nose": "소독약 같은 연기 향에 셰리와 바닐라가 나요.",
+   "palate": "진한 맥아와 셰리, 피트에 과일 단맛이 나요.",
+   "finish": "무화과와 대추, 연기가 길게 남아요.",
    "history": "스코틀랜드 아일라섬 남쪽 해안에 있는 증류소입니다. 1816년부터 이곳에서 위스키를 만들어 왔습니다.",
    "price": {
     "min": 134000,
@@ -132,9 +132,9 @@
    }
   },
   "ardbeg-10": {
-   "nose": null,
-   "palate": null,
-   "finish": null,
+   "nose": "피트와 바닐라, 감귤에 바다 향이 나요.",
+   "palate": "레몬과 라임, 바닐라 뒤로 연기가 느껴져요.",
+   "finish": "짭짤한 캐러멜과 모닥불 연기가 남아요.",
    "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 피트로 훈연한 맥아를 쓰며, 제품 대부분은 냉각 여과를 거치지 않습니다.",
    "price": {
     "min": 82000,
@@ -288,9 +288,9 @@
    }
   },
   "jack-daniels-old-no-7": {
-   "nose": null,
-   "palate": null,
-   "finish": null,
+   "nose": "바나나와 살구, 바닐라에 나무 향이 나요.",
+   "palate": "옥수수와 바나나, 메이플에 계피가 스쳐요.",
+   "finish": "나무 느낌이 드라이하고 살짝 쌉쌀해요.",
    "history": "재스퍼 뉴턴 '잭' 다니엘이 테네시에서 시작한 브랜드입니다. 증류한 술을 사탕단풍나무 숯에 천천히 거른 뒤 오크통에 넣어 테네시 위스키로 분류합니다.",
    "price": {
     "min": 33000,
@@ -418,9 +418,9 @@
    }
   },
   "redbreast-12": {
-   "nose": null,
-   "palate": null,
-   "finish": null,
+   "nose": "견과와 생강, 말린 껍질에 멜론 향이 나요.",
+   "palate": "말린 과일과 마지팬에 향신료가 진해요.",
+   "finish": "커스터드처럼 부드럽고 매콤하게 이어져요.",
    "history": null,
    "price": {
     "min": 75000,
@@ -544,6 +544,125 @@
    "finish": null,
    "history": "버팔로 트레이스가 매장에 통째로 파는 이글레어입니다. 매장이 고른 한 통의 술만 담고 병에 매장 이름을 적습니다. 숙성은 10년이며, 통마다 맛이 조금씩 다릅니다.",
    "price": null
+  },
+  "jameson": {
+   "nose": "레몬 사탕과 맥아, 옅은 꿀 향이 나요.",
+   "palate": "바닐라와 견과 맛에 향신료가 살짝 돌아요.",
+   "finish": "짧고 달콤하게, 산뜻하게 끝나요.",
+   "history": "팟 스틸 위스키와 그레인 위스키를 섞은 아이리시 블렌디드입니다. 버번을 담았던 통과 셰리를 담았던 통에서 숙성합니다.",
+   "price": null
+  },
+  "bowmore-12": {
+   "nose": "꿀과 레몬, 바닐라 향이 나요.",
+   "palate": null,
+   "finish": "부드러운 연기 느낌이 길게 이어져요.",
+   "history": "1779년 아일라섬에 세워진 증류소입니다. 바닷가의 전통 창고에서 술을 숙성하며, 피트의 세기는 중간 정도입니다.",
+   "price": {
+    "min": 69000,
+    "max": 69000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "kavalan-classic": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "2005년 대만에 세워진 증류소입니다. 덥고 습한 기후 때문에 숙성이 빠르고, 그만큼 통에서 증발하는 양도 많습니다.",
+   "price": {
+    "min": 129000,
+    "max": 129000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "glenmorangie-original-12": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1843년에 문을 연 하이랜드 증류소입니다. 높이가 약 5.14m인 긴 증류기를 써서 가볍고 깨끗한 술을 뽑아냅니다.",
+   "price": {
+    "min": 66500,
+    "max": 66500,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "dalmore-12": {
+   "nose": null,
+   "palate": null,
+   "finish": "볶은 커피와 다크초콜릿 느낌이 남아요.",
+   "history": "하이랜드의 증류소로, 병에는 뿔이 열두 갈래인 사슴이 있습니다. 매켄지 가문이 사슴에게서 왕을 구했다는 전설에서 따온 문양입니다.",
+   "price": {
+    "min": 99000,
+    "max": 99000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "monkey-shoulder": {
+   "nose": "파인애플과 복숭아, 바닐라 향이 나요.",
+   "palate": "바나나빵과 오렌지 껍질, 계피 맛이 나요.",
+   "finish": "캐러멜과 헤이즐넛의 고소함이 남아요.",
+   "history": "윌리엄 그랜트 앤 선즈가 만드는 블렌디드 몰트입니다. 몰트 위스키만 섞으며 연수는 표기하지 않습니다.",
+   "price": null
+  },
+  "glenallachie-12": {
+   "nose": null,
+   "palate": null,
+   "finish": "에스프레소와 건포도 느낌이 남아요.",
+   "history": "스페이사이드 벤 리네스산 기슭의 증류소입니다. 경력 50년이 넘는 빌리 워커가 이끌며, 색소를 넣지 않고 냉각 여과도 하지 않습니다.",
+   "price": {
+    "min": 92900,
+    "max": 92900,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "aberlour-12-double-cask": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "제임스 플레밍이 1879년 스페이사이드의 아벨라워 마을에 세웠습니다. 버번 통과 셰리 통을 함께 쓰는 숙성이 특징입니다.",
+   "price": {
+    "min": 69000,
+    "max": 69000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "singleton-dufftown-12": {
+   "nose": "헤이즐넛과 구운 사과, 흑설탕 향이 나요.",
+   "palate": "고소한 단맛에 블랙커런트와 커피가 스쳐요.",
+   "finish": "깔끔하게 마르며 고소한 온기가 남아요.",
+   "history": null,
+   "price": null
+  },
+  "highland-park-12": {
+   "nose": "레몬과 풋사과, 꿀에 숯 연기 향이 나요.",
+   "palate": "시럽의 단맛에 파인애플과 훈연 오렌지가 나요.",
+   "finish": "연기 밴 나무와 맥아의 단맛이 남아요.",
+   "history": null,
+   "price": null
+  },
+  "royal-salute-21": {
+   "nose": "감귤과 꽃, 바닐라, 배 향이 나요.",
+   "palate": null,
+   "finish": null,
+   "history": "엘리자베스 2세의 대관식에 헌정된 블렌디드 스카치입니다. 21년 이상 숙성한 원액만 섞어 만듭니다.",
+   "price": {
+    "min": 185000,
+    "max": 185000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
   }
  }
 }

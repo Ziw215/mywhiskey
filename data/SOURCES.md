@@ -2,7 +2,7 @@
 
 `whiskies.json` 버전 1, 59종. 2026년 12월 25일에 대조했습니다.
 
-- **도수**: 국내 판매처에서 확인 22종, 제조사에서 확인 1종, 해외 자료에서만 확인 32종, 비워 둠(null) 4종.
+- **도수**: 국내 판매처에서 확인 24종, 제조사에서 확인 1종, 해외 자료에서만 확인 32종, 비워 둠(null) 2종.
 - 해외에서만 확인한 도수는 국내 병과 다를 수 있습니다. 확인하지 못했거나 출처끼리 엇갈리면 비웠습니다.
 - **연수**: 출처가 있는 항목은 제품 이름으로 확인했습니다. 연수 표기가 없으면 null입니다.
 - **지역과 한글 표기, 별칭**: 일반적으로 알려진 분류와 표기를 따랐고 항목별로 대조하지는 않았습니다.
@@ -55,7 +55,7 @@
 | ardbeg-10 | 46% | 해외 확인 | [The Whisky Shop](https://www.whiskyshop.com/ardbeg-10-year-old-whisky) | 검수 때 추가 확인 |
 | laphroaig-10 | 43% | 국내 확인 | 데일리샷(SOURCES-details.md 참고) | 2차 조사 |
 | lagavulin-16 | 43% | 영국만 | TWE-M1 |  |
-| bowmore-12 | - | 미확인 | 없음 |  |
+| bowmore-12 | 40% | 국내 확인 | 데일리샷(SOURCES-details.md 4차 묶음) | |
 | johnnie-walker-red | 40% | 영국만 | TWE-B1 |  |
 | johnnie-walker-black | 40% | 국내 | DS-T, DS-V, TWE-B1 |  |
 | johnnie-walker-double-black | 40% | 영국만 | TWE-B1 |  |
@@ -87,7 +87,7 @@
 | yamazaki-12 | 43% | 국내 | DS-J, TWE-J1 | TWE에는 같은 도수의 100주년 병으로 표시 |
 | nikka-from-the-barrel | 51.4% | 국내 | DS-J |  |
 | nikka-yoichi | 45% | 국내 | DS-T |  |
-| kavalan-classic | - | 미확인 | 없음 |  |
+| kavalan-classic | 40% | 국내 확인 | 데일리샷(SOURCES-details.md 4차 묶음) | |
 | crown-royal | 40% | 국내 | DS-T |  |
 | weller-special-reserve | 45% | 해외만 확인 | SOURCES-details.md 3차 묶음 | 사용자 요청으로 추가 |
 | weller-antique-107 | 53.5% | 국내 확인 | SOURCES-details.md 3차 묶음 | 사용자 요청으로 추가 |
