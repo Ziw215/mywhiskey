@@ -31,6 +31,8 @@ function review(entry, tags) {
       h('p', { class: 'summary__sub' }, `${tastings.length}번 마심, 최근 ${formatDate(tastings[0].drankAt)}`),
       quoted && h('p', { class: 'summary__quote' }, `“${quoted.oneLiner}”`),
       tagged && [h('p', { class: 'summary__caption' }, '태그 강도'), tagList(tagged.tags, tags)],
+      tastings.length > 1 && h('div', null,
+        h('a', { class: 'text-btn', href: `#/compare/${encodeURIComponent(whisky.id)}` }, '지난 기록 비교하기', icon('next'))),
       h('button', {
         type: 'button', class: 'text-btn', onclick: () => visit(`#/whisky/${encodeURIComponent(whisky.id)}`),
       }, '지난 기록 모두 보기', icon('next'))),

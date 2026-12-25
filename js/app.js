@@ -10,6 +10,8 @@ import { homeScreen } from './screens/home.js';
 import { whiskyScreen } from './screens/whisky.js';
 import { tastingScreen } from './screens/tasting.js';
 import { againScreen, editScreen, newRecordScreen } from './screens/record.js';
+import { compareScreen } from './screens/compare.js';
+import { versusPickScreen, versusScreen } from './screens/versus.js';
 import { dictScreen } from './screens/dict.js';
 import { dictGroupScreen } from './screens/dict-group.js';
 import { dictInfoScreen } from './screens/dict-info.js';
@@ -35,6 +37,10 @@ const ROUTES = [
   ['/tags', tagsScreen],
   ['/backup', backupScreen],
   ['/whisky/:id', whiskyScreen],
+  ['/compare/:id', compareScreen],
+  ['/compare/:id/:before/:after', compareScreen],
+  ['/versus', versusPickScreen],
+  ['/versus/:ids', versusScreen],
   ['/tasting/:id', tastingScreen],
   ['/tasting/:id/edit', editScreen],
 ];

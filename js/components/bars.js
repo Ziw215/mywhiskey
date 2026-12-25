@@ -39,6 +39,8 @@ function placeName(hash) {
   if (root === 'wish') return '위시리스트';
   if (root === 'more') return '더보기';
   if (root === 'whisky') return '내 기록';
+  if (root === 'compare') return '지난 기록 비교';
+  if (root === 'versus') return kind ? '위스키 비교' : '비교할 위스키';
   if (root === 'dict' && kind === 'g') return findGroup(decodeURIComponent(key))?.label;
   if (root === 'dict' && kind === 'w') return '위스키 정보';
   if (root === 'dict') return '사전';

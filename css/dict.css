@@ -130,7 +130,7 @@
 .facts .unknown { color: var(--text-sub-raised); }
 .invite { padding: 14px var(--gutter); background: var(--surface); display: flex; align-items: center; gap: 14px; }
 .invite p { font-size: 15px; color: var(--text-sub-raised); }
-.info-page .text-btn { margin-left: -4px; }
+.summary .text-btn { margin-left: -4px; }
 .info-page__body { padding: 26px var(--gutter) 0; display: flex; flex-direction: column; gap: 28px; }
 .info-page__body h2 { margin-bottom: 8px; font: 600 21px/1.35 var(--font-title); }
 .info-page__empty { color: var(--text-sub-raised); }
