@@ -122,7 +122,7 @@ def 고르면_채워지고_직접_적은_값은_지킨다(page, site):
     expect(page.locator("#name-hint")).to_contain_text("병 라벨의 도수가 다르면")
     shot(page, "02-picked", full=False)
     # 도수를 모르는 항목은 비워 두고 알려 준다
-    pick(page, "ardbeg", "아드벡 10년")
+    pick(page, "laphroaig", "라프로익 10년")
     expect(page.locator("#abv")).to_have_value("")
     expect(page.locator("#name-hint")).to_contain_text("도수는 사전에 없어요")
     # 직접 적은 도수는 그대로, 나머지는 채운다
