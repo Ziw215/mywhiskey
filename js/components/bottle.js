@@ -61,9 +61,14 @@ const SHAPES = [
 const LIQUIDS = ['#DDB45F', '#E6D08C', '#B9722F', '#C98A3E'];
 let clipCount = 0;
 
-function smallBottle(id) {
+function hashOf(id) {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return hash;
+}
+
+function smallBottle(id) {
+  const hash = hashOf(id);
   const [w, height, outline, cap, liquid, label] = SHAPES[hash % 4];
   clipCount += 1;
   const clip = `bottle-clip-${clipCount}`;
@@ -72,6 +77,12 @@ function smallBottle(id) {
 <rect y="${liquid}" width="${w}" height="${height - liquid}" fill="${LIQUIDS[(hash >>> 4) % 4]}" clip-path="url(#${clip})"/>
 <rect class="bottle__cap" x="${cap}" y="2" width="10" height="11"/><rect x="4" y="${label}" width="${w - 8}" height="20" fill="#DDE3D0"/>
 <path class="bottle__edge" d="${outline}" stroke-width="2"/></svg>`);
+}
+
+// 한 색으로 칠한 병. 가장 큰 병(104)에 맞춘 비율이라 키가 저마다 다르다. 취향의 선호도 선반에 쓴다.
+export function bottleShape(id) {
+  const [w, height, outline, cap] = SHAPES[hashOf(id) % 4];
+  return staticSvg(`<svg class="silhouette" viewBox="0 ${height - 104} ${w} 104"><path d="${outline}M${cap} 2H${cap + 10}V9H${cap}Z"/></svg>`);
 }
 
 // 사전 항목의 병. size: 'small'(목록, 선반) | 'large'(정보). 크기는 감싸는 칸의 CSS가 정한다.

@@ -307,8 +307,6 @@ def 뒤로가기(page, site):
     for tab in ("사전", "취향", "더보기"):
         page.click(f'.tabbar >> text="{tab}"')
         heading(page, tab)
-        if tab == "취향":  # 사전과 더보기에는 내용이 생겼다
-            expect(page.get_by_text("준비 중이에요")).to_be_visible()
     page.go_back()
     heading(page, "취향")
     page.goto(site.url + "#/whisky/none")

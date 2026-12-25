@@ -13,6 +13,7 @@ python3 tests/test_dict.py           # 사전 (위와 같음)
 python3 tests/test_stage2.py         # 태그, 가이드, 백업 (위와 같음)
 python3 tests/test_stage3.py         # 사진, 시간, 장소, 새 버전 설치
 python3 tests/test_compare.py        # 기록 비교, 위스키끼리 비교
+python3 tests/test_taste.py          # 취향 계산, 다음 한 잔, 낱말 표
 ```
 
 **앱 파일(css, js, icons, bottles, data/*.json, index.html)을 고치면 커밋 전에 꼭 실행하세요.**
@@ -29,7 +30,7 @@ python3 tools/update_sw.py
 ```
 index.html            껍데기, 보안 정책(CSP)
 sw.js                 오프라인 캐시와 업데이트
-css/                  tokens(색·글꼴) → base → components → screens, dict(사전), record(기록 폼, 백업), photo(사진, 시간, 장소), compare(비교)
+css/                  tokens(색·글꼴) → base → components → screens, dict(사전), record(기록 폼, 백업), photo(사진, 시간, 장소), compare(비교), taste(취향)
 js/app.js             시작점, 화면 목록, 서비스 워커 등록
 js/router.js          해시 라우팅, 뒤로가기
 js/db.js              IndexedDB 스키마와 마이그레이션
@@ -41,6 +42,8 @@ js/zip.js             압축하지 않는 ZIP 쓰기와 읽기
 js/photo.js           사진 줄이기, 촬영 시각 읽기
 js/places.js          전에 쓴 장소 추천
 js/compare.js         두 기록의 태그 강도 차이, 여러 위스키의 태그 모으기
+js/taste.js           취향 계산과 추천
+js/flavor-words.js    태그와 사전 설명의 낱말 잇기
 js/store.js           데이터 읽기·쓰기 규칙. 화면은 이것만 통해 데이터에 접근
 js/format.js          시각, 이름 비교
 js/dom.js             h() 요소 만들기, 아이콘
@@ -90,6 +93,16 @@ tools/                update_sw.py, make_icons.py
 - 안 고른 태그와 세기를 안 적은 태그는 0으로 계산하지 않고 말로 적습니다. 차이는 양쪽에 숫자가 있을 때만 냅니다.
 - 바뀐 까닭(산화, 실력 등)은 화면에서 짐작하지 않습니다.
 
+## 취향
+
+`js/taste.js`가 화면을 열 때마다 새로 계산하고 결과는 저장하지 않습니다. 규칙을 고치면 `js/screens/taste-next.js`의 "어떻게 골랐나요"도 맞춰 고칩니다.
+
+- 세는 단위는 위스키 한 종, 값은 가장 최근에 매긴 선호도 하나입니다. 선호도가 있는 술 5종부터 정리합니다. **태그 강도는 쓰지 않습니다.**
+- 태그는 3종 이상에서 느낀 것만 위에서부터 판정합니다: 내 평균보다 0.5 이상 높으면 마음에 듦, 최고와 최저가 3 이상 벌어지면 갈림, 0.5 이상 낮으면 덜 맞음, 나머지는 아직 이른 것.
+- 추천 점수는 맛 설명에 나온 마음에 든 태그마다 (태그 평균 - 내 평균), 3종 이상이고 평균이 더 높은 종류의 차이, 덜 맞은 태그의 차이(빼기)를 더한 값입니다. 0보다 커야 하고 같은 종류 2종, 모두 3종까지입니다.
+- 마신 술, 맛 설명이 없는 술, 마신 술 중 최고가를 넘는 술(100ml 값), 화끈함이 덜 맞았으면 50도 이상을 뺍니다.
+- 기본 태그를 더하거나 사전의 맛 설명을 새로 쓰면 `js/flavor-words.js`의 표를 살펴봅니다. 넓은 말(향신료, 과일, 셰리)은 잇지 않습니다. 직접 추가한 태그는 추천에 쓰지 않습니다.
+
 ## 백업 파일
 
 내용은 `{ app: "whisky-note", format: 2, createdAt, data: { whiskies, tastings, tags, places, photos, settings } }` 모양의 JSON입니다. 초안은 넣지 않습니다.
@@ -136,5 +149,5 @@ tools/                update_sw.py, make_icons.py
 2. **태그별 강도, 색, 단계별 가이드, 후기, 백업·복원**
 3. **사진, 마신 시간, 전에 쓴 장소 추천, 사진 백업**. 위치 권한과 GPS는 쓰지 않기로 했습니다.
 4. 사전 내용 채우기(역사, 맛, 가격대)
-5. **지난 기록 비교, 위스키끼리 비교** (현재)
-6. 취향 요약
+5. **지난 기록 비교, 위스키끼리 비교**
+6. **취향, 다음 한 잔** (현재)

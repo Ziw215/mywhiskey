@@ -48,6 +48,13 @@ export function formatTime(drankAt) {
 
 export const joinParts = (...parts) => parts.filter(Boolean).join(', ');
 
+// 받침에 맞는 조사를 붙인다. josa('꿀향', '은', '는') → '꿀향은'. 한글로 끝나지 않으면 '은(는)'처럼 둘 다 적는다.
+export function josa(word, closed, open) {
+  const n = word.charCodeAt(word.length - 1) - 0xac00;
+  if (!(n >= 0 && n < 11172)) return `${word}${closed}(${open})`;
+  return word + (n % 28 ? closed : open);
+}
+
 // 종류, 지역, 도수를 한 줄로. 위스키 행과 사전 항목 모두에 쓴다.
 export const formatInfo = ({ type, region, abv }) => joinParts(type, region, abv !== null && `${abv}%`);
 

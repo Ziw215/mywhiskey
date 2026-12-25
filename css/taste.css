@@ -1,0 +1,113 @@
+/* 취향 */
+.taste { padding: 28px var(--gutter) 28px; }
+.taste.taste--sub { padding-top: 4px; }
+.taste section { margin-top: 34px; }
+.taste section > h2 + ul { margin-top: 4px; }
+.taste__sub { margin-top: 4px; font-size: 15px; color: var(--text-sub-raised); }
+.taste__small { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
+.taste__legend { margin-top: 14px; font-size: 14px; color: var(--text-sub); display: flex; align-items: flex-end; gap: 8px; }
+.taste__legend svg { height: 26px; width: 8px; }
+.taste section > p:not([class]) { margin-top: 6px; color: var(--text-sub-raised); }
+.taste__title { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.taste__sentence { margin: 16px 0 6px; }
+.taste__how ul { margin-top: 6px; padding-left: 18px; list-style: disc; font-size: 15px; color: var(--text-sub-raised); }
+.taste__how li + li { margin-top: 6px; }
+.average { --r: 5px; height: 54px; }
+.average--unsure { border: 1.5px dashed var(--text-sub); color: var(--text-sub-raised); }
+.average .pref-label__value { font-size: 22px; }
+.average--unsure .pref-label__value { font-size: 20px; color: var(--text); }
+
+/* 선호도 선반: 1점이 폭의 10%. 병은 그 칸을 넘지 않게 세 병이면 줄인다(폭 360 기준). */
+.silhouette { fill: var(--copper); width: auto; }
+.taste-shelf { --bottle: 36px; }
+.taste-shelf--large { --bottle: 56px; }
+.taste-shelf--group { --bottle: 30px; }
+.taste-shelf--crowded { --bottle: 26px; }
+.taste-shelf--group.taste-shelf--crowded { --bottle: 20px; }
+.taste-shelf__board { position: relative; height: calc(var(--bottle) + 4px); border-bottom: 2px solid var(--text-sub); }
+.taste-shelf--crowded .taste-shelf__board { height: 44px; }
+.taste-shelf__line { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--text); }
+.taste-shelf__stack { position: absolute; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.taste-shelf__stack > span:last-child { display: flex; align-items: flex-end; gap: 1px; }
+.taste-shelf__stack svg { height: var(--bottle); }
+.taste-shelf__more { font-size: 13px; line-height: 16px; white-space: nowrap; color: var(--text); background: var(--bg); }
+.taste-shelf__axis { position: relative; height: 26px; font-size: 13px; line-height: 1; color: var(--text-sub); }
+.taste-shelf__axis i { position: absolute; top: 0; width: 1px; height: 5px; background: var(--text-sub); }
+.taste-shelf__axis span { position: absolute; top: 9px; transform: translateX(-50%); white-space: nowrap; }
+.taste-shelf__axis .taste-shelf__mean { color: var(--text); }
+
+.taste-row { display: block; padding: 16px 0 14px; border-bottom: 1px solid var(--divider); color: var(--text); }
+.taste-row__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.taste-row__name { display: flex; align-items: center; gap: 6px; font: 600 20px/1.35 var(--font-title); }
+.taste-row__name svg { color: var(--text-sub); }
+.taste-row__note { display: block; font-size: 15px; color: var(--text-sub-raised); }
+.taste-row__basis { display: block; margin-top: 4px; font-size: 14px; color: var(--text-sub); }
+.taste-group { padding: 12px 0; border-bottom: 1px solid var(--divider); display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 12px; align-items: center; }
+.taste-group p { line-height: 1.35; }
+.taste-group p span { margin-left: 4px; font-size: 14px; color: var(--text-sub); }
+.segments--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.next-teaser { margin-top: 12px; padding: 14px; border-radius: 10px; background: var(--surface); color: var(--text); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; }
+.next-teaser__name { display: block; font: 600 19px/1.35 var(--font-title); }
+.next-teaser__why { display: block; margin-top: 2px; font-size: 15px; color: var(--text-sub-raised); }
+.next-teaser__more { margin-top: 6px; display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; }
+.spot--teaser { width: 56px; height: 80px; padding: 4px; border-radius: 6px; }
+.spot--teaser svg { width: 44px; height: 68px; }
+.spot--pick { width: 72px; height: 104px; padding: 5px; border-radius: 6px; }
+.spot--pick svg { width: 58px; height: 90px; }
+
+/* 기록이 모자랄 때 */
+.five { margin-top: 26px; }
+.five__shelf, .five__labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.five__shelf { padding-bottom: 8px; border-bottom: 2px solid var(--shelf); }
+.five__labels { margin-top: 10px; justify-items: center; }
+.five__labels .pref-label { --r: 5px; width: 38px; height: 34px; }
+.five__labels .pref-label__value { font-size: 19px; }
+.five__unknown { width: 38px; height: 34px; border: 1.5px dashed var(--text-sub); display: grid; place-items: center; font-size: 18px; }
+.spot--five { height: 78px; padding: 4px; border-radius: 6px; }
+.spot--five svg { width: 40px; height: 64px; }
+.spot--empty { border-style: dashed; }
+.taste .taste__lead { margin-top: 22px; font: 600 22px/1.35 var(--font-title); }
+.taste__lead ~ p { margin-top: 8px; color: var(--text-sub-raised); }
+.taste__record { margin-top: 18px; width: 100%; border: 1.5px solid var(--text); color: var(--text); font-weight: 600; }
+.to-rate { margin-top: 16px; display: grid; gap: 8px; }
+.to-rate a { min-height: 60px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); line-height: 1.4; display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 12px; align-items: center; }
+.to-rate b { font-weight: 600; }
+.to-rate span span { display: block; font-size: 14px; color: var(--text-sub); }
+
+/* 태그 하나 */
+.tag-records { margin-top: 6px; }
+.tag-record { padding: 12px 0; border-bottom: 1px solid var(--divider); color: var(--text); line-height: 1.4; display: grid; grid-template-columns: 48px minmax(0, 1fr) 52px; gap: 14px; align-items: center; }
+.tag-record__name { font-weight: 500; }
+.tag-record__again { font-size: 15px; color: var(--text-sub-raised); }
+.tag-record__when { display: block; font-size: 14px; color: var(--text-sub); }
+.tag-record .pref-label { --r: 5px; height: 54px; }
+.tag-record .pref-label__value { font-size: 22px; }
+.tag-record__other { font-size: 13px; line-height: 1.2; text-align: center; color: var(--text-sub-raised); }
+.tag-record__other span { display: block; font: 600 20px/1.3 var(--font-title); color: var(--text); }
+.tag-record__other .none { font: inherit; line-height: 1.6; color: inherit; }
+.strength { margin-top: 6px; font-size: 14px; color: var(--patina); display: flex; align-items: center; gap: 8px; }
+.strength b { width: 20px; font-weight: 600; text-align: right; }
+.strength__cells { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+.strength__cells i { height: 12px; border: 1px solid var(--border-weak); }
+.strength__cells .on { border-color: var(--patina); background: var(--patina); }
+
+/* 다음 한 잔 */
+.pick { padding: 22px 0; border-bottom: 1px solid var(--divider); font-size: 15px; }
+.pick__head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pick h2 { font: 600 21px/1.35 var(--font-title); }
+.pick__info { margin: 2px 0 6px; font-size: 14px; color: var(--text-sub); }
+.pick__price { font-size: 14px; line-height: 1.4; color: var(--text-sub); }
+.pick__price b { font-size: 16px; font-weight: 600; color: var(--text); }
+.pick__price--none { font-size: 16px; color: var(--text-sub-raised); }
+.pick h3 { margin: 16px 0 4px; font-size: 15px; font-weight: 600; }
+.pick ul { display: grid; gap: 4px; }
+.pick li { position: relative; padding-left: 22px; }
+.pick li::before { content: ''; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 4px; background: var(--label); }
+.pick li b, .pick u { font-weight: 600; }
+.pick u { text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.pick dl { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 4px 8px; }
+.pick dt { color: var(--patina); }
+.pick__but { margin-top: 8px; color: var(--text-sub-raised); }
+.pick__actions { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick__actions .btn { min-height: 48px; border-radius: 8px; padding: 0 4px; font-size: 15px; color: var(--text); }

@@ -19,7 +19,10 @@ import { wishScreen } from './screens/wish.js';
 import { backupScreen } from './screens/backup.js';
 import { moreScreen } from './screens/more.js';
 import { tagsScreen } from './screens/tags.js';
-import { errorScreen, notFoundScreen, tasteScreen } from './screens/simple.js';
+import { tasteScreen } from './screens/taste.js';
+import { tasteTagScreen } from './screens/taste-tag.js';
+import { tasteNextScreen } from './screens/taste-next.js';
+import { errorScreen, notFoundScreen } from './screens/simple.js';
 
 // 화면 함수는 params를 받아 { title, nodes }를 돌려준다(비동기 가능).
 const ROUTES = [
@@ -33,6 +36,8 @@ const ROUTES = [
   ['/record', newRecordScreen],
   ['/record/:id', againScreen], // 내 위스키 id 또는 사전 id,
   ['/taste', tasteScreen],
+  ['/taste/next', tasteNextScreen],
+  ['/taste/tag/:id', tasteTagScreen],
   ['/more', moreScreen],
   ['/tags', tagsScreen],
   ['/backup', backupScreen],

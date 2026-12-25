@@ -5,14 +5,14 @@ import { dictItem, itemDetails } from '../dict.js';
 import { formatDate } from '../format.js';
 import { getCompleted, groupHash, groupsOfItem, groupStatus, isScotch, tastedMap } from '../progress.js';
 import { go, visit } from '../router.js';
-import { getTags, getWishlist, listDrunk, toggleWish } from '../store.js';
-import { toast } from '../toast.js';
+import { getTags, getWishlist, listDrunk } from '../store.js';
 import { actionbar, returnBar } from '../components/bars.js';
 import { bottleSpot } from '../components/bottle.js';
 import { count, glass, groupLabel } from '../components/glass.js';
 import { preferenceLabel } from '../components/preference.js';
 import { priceView } from '../components/price.js';
 import { tagList } from '../components/tag-list.js';
+import { wishButton } from '../components/wish.js';
 import { notFoundScreen } from './simple.js';
 
 const lines = (...parts) => parts.filter(Boolean).map((part, i) => (i ? [h('br'), part] : part));
@@ -37,24 +37,6 @@ function review(entry, tags) {
         type: 'button', class: 'text-btn', onclick: () => visit(`#/whisky/${encodeURIComponent(whisky.id)}`),
       }, '지난 기록 모두 보기', icon('next'))),
     preferenceLabel(preference));
-}
-
-function wishButton(id, wished) {
-  const button = h('button', {
-    type: 'button', class: 'btn wish', 'aria-pressed': String(wished),
-    onclick: async () => {
-      button.disabled = true;
-      try {
-        const now = await toggleWish(id);
-        button.setAttribute('aria-pressed', String(now));
-        toast(now ? '위시리스트에 담았어요. 더보기에서 볼 수 있어요.' : '위시리스트에서 뺐어요');
-      } catch {
-        toast('위시리스트를 바꾸지 못했어요');
-      }
-      button.disabled = false;
-    },
-  }, icon('bookmark'), '위시리스트');
-  return button;
 }
 
 export async function dictInfoScreen({ id }) {

@@ -25,16 +25,19 @@ export async function loadDict() {
   }
 }
 
-// { nose, palate, finish, history, price }. 값은 저마다 null일 수 있고, 정리하지 않은 항목은 {}.
-export async function itemDetails(id) {
+// 사전 id → 맛·역사·가격. 못 읽으면 {}.
+export async function allDetails() {
   if (!details) {
     try {
       const response = await fetch('data/details.json');
       if (response.ok) details = (await response.json()).items;
     } catch { /* 다음에 열 때 다시 읽는다 */ }
   }
-  return details?.[id] ?? {};
+  return details ?? {};
 }
+
+// { nose, palate, finish, history, price }. 값은 저마다 null일 수 있고, 정리하지 않은 항목은 {}.
+export const itemDetails = async (id) => (await allDetails())[id] ?? {};
 
 export const dictItems = () => items;
 export const dictItem = (id) => byId.get(id) ?? null;

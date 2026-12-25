@@ -2,6 +2,7 @@
 """사전 개편 확인: 분류와 진행도, 목록, 위스키 정보, 자동 연결, 축하, 위시리스트. 실행 방법은 test_stage1.py와 같다."""
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -33,7 +34,12 @@ def deploy(site, whiskies=None, details=None):
         (site.app / "data/whiskies.json").write_text(json.dumps({"version": 9, "whiskies": whiskies}, ensure_ascii=False))
     if details is not None:
         (site.app / "data/details.json").write_text(json.dumps({"version": 1, "items": details}, ensure_ascii=False))
+    files = [site.app / f for f in ("sw.js", "data/whiskies.json", "data/details.json")]
+    before = files[0].stat().st_mtime
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
+    # 테스트 서버는 바뀐 시각을 초 단위로만 견준다. 1초 안에 두 번 배포하면 "그대로"라고 답하므로 시각을 벌린다.
+    for path in files:
+        os.utime(path, (before + 2, before + 2))
 
 
 def update(page):

@@ -1,4 +1,4 @@
-// 내용이 짧은 화면들: 준비 중, 없는 주소, 저장소 오류.
+// 내용이 짧은 화면들: 없는 주소, 저장소 오류.
 
 import { h } from '../dom.js';
 import { refresh } from '../router.js';
@@ -11,9 +11,6 @@ const page = (title, active, ...body) => ({
     tabbar(active),
   ],
 });
-
-export const tasteScreen = () => page('취향', '#/taste',
-  h('h2', null, '준비 중이에요'), h('p', null, '쌓인 기록으로 내 취향을 정리해 보여 줄 거예요.'));
 
 export const notFoundScreen = (message = '없는 화면이에요') => page('위스키 노트', null,
   h('h2', null, message), h('p', null, '지웠거나 주소가 바뀌었을 수 있어요.'),
