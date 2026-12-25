@@ -3,7 +3,7 @@
 // 아래 VERSION과 FILES는 `python3 tools/update_sw.py`가 채운다. 손으로 고치지 말 것.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = '34afdcfc2e32';
+const VERSION = 'c7cea688a5fe';
 const FILES = [
   "index.html",
   "manifest.webmanifest",
