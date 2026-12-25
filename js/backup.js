@@ -173,17 +173,17 @@ export async function readBackup(file) {
       throw new BackupError(DAMAGED);
     }
     body = files.get('backup.json');
-    if (!body) throw new BackupError('위스키 노트 백업 파일이 아니에요.');
+    if (!body) throw new BackupError('나만의 위스키 백업 파일이 아니에요.');
   }
-  if (body.size > MAX_TEXT) throw new BackupError('파일이 너무 커요. 위스키 노트 백업 파일이 맞는지 확인해 주세요.');
+  if (body.size > MAX_TEXT) throw new BackupError('파일이 너무 커요. 나만의 위스키 백업 파일이 맞는지 확인해 주세요.');
   let raw;
   try {
     raw = JSON.parse(await body.text());
   } catch {
-    throw new BackupError('읽을 수 없는 파일이에요. 위스키 노트에서 만든 .zip이나 .json 파일을 골라 주세요.');
+    throw new BackupError('읽을 수 없는 파일이에요. 나만의 위스키에서 만든 .zip이나 .json 파일을 골라 주세요.');
   }
   if (raw?.app !== APP || !Number.isInteger(raw.format) || raw.format < 1) {
-    throw new BackupError('위스키 노트 백업 파일이 아니에요.');
+    throw new BackupError('나만의 위스키 백업 파일이 아니에요.');
   }
   if (raw.format > FORMAT) {
     throw new BackupError('더 새로운 버전의 앱에서 만든 파일이에요. 앱을 새 버전으로 바꾼 뒤 다시 해 주세요.');

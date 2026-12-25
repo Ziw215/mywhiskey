@@ -1,4 +1,4 @@
-// 마신 위스키: 위스키별로 묶은 선반.
+// My 위스키(마신 위스키): 위스키별로 묶은 선반.
 
 import { h, icon, isComposingKey } from '../dom.js';
 import { namesOf } from '../dict.js';
@@ -71,7 +71,7 @@ export async function homeScreen() {
   const tools = () => h('div', { class: 'home__tools' },
     h('label', { class: 'search' }, icon('search'),
       h('input', {
-        type: 'search', value: query, placeholder: '이름, 태그, 장소', 'aria-label': '마신 위스키 검색',
+        type: 'search', value: query, placeholder: '이름, 태그, 장소', 'aria-label': 'My 위스키 검색',
         autocomplete: 'off', enterkeyhint: 'search',
         oninput: (event) => { query = event.target.value; draw(); },
         onkeydown: (event) => { if (event.key === 'Enter' && !isComposingKey(event)) event.target.blur(); },
@@ -91,12 +91,12 @@ export async function homeScreen() {
   else query = '';
 
   return {
-    title: '마신 위스키',
+    title: 'My 위스키',
     nodes: [
       h('main', null,
         h('div', { class: 'home__head' },
           h('div', { class: 'home__title' },
-            h('h1', null, '마신 위스키'),
+            h('h1', null, 'My 위스키'),
             drunk.length > 0 && h('p', null, `${drunk.length}종류, ${total}번 기록`)),
           drunk.length > 0 && tools(),
           drunk.length > 1 && h('a', { class: 'text-btn home__versus', href: '#/versus' }, '위스키끼리 비교하기', icon('next'))),

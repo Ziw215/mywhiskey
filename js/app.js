@@ -61,7 +61,7 @@ async function show(matched, { isStale, moveFocus }) {
     screen = errorScreen(error);
   }
   if (isStale()) return; // 불러오는 사이 다른 화면으로 옮겨 갔다
-  document.title = screen.title === '위스키 노트' ? screen.title : `${screen.title} · 위스키 노트`;
+  document.title = screen.title === '나만의 위스키' ? screen.title : `${screen.title} · 나만의 위스키`;
   document.getElementById('app').replaceChildren(...screen.nodes);
   if (moveFocus) {
     const heading = document.querySelector('#app h1');

@@ -28,10 +28,13 @@ const line = (size, box, width, body) =>
 
 const ICONS = {
   glass: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 62" fill="currentColor"><path d="M15 3C15 16 7 22 7 34 7 45 15 50 20 51V55L13 60H35L28 55V51C33 50 41 45 41 34 41 22 33 16 33 3Z"/></svg>',
-  book: line(26, 18, 1.3, '<path d="M9 4.5C7.5 3.3 5 3 2 3v11c3 0 5.5.3 7 1.5 1.5-1.2 4-1.5 7-1.5V3c-3 0-5.5.3-7 1.5zM9 4.5v11"/>'),
-  plus: line(24, 24, 2.2, '<path d="M12 5v14M5 12h14"/>'),
+  // 잔 아래에 MY. 글꼴에 기대지 않게 글자도 선으로 그린다.
+  my: '<svg aria-hidden="true" width="34" height="42" viewBox="0 0 34 42" fill="none"><path transform="translate(6.2 0) scale(.45)" fill="currentColor" d="M15 3C15 16 7 22 7 34 7 45 15 50 20 51V55L13 60H35L28 55V51C33 50 41 45 41 34 41 22 33 16 33 3Z"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 40.5V31.5l4 5 4-5v9M19.5 31.5l3.75 4.6 3.75-4.6M23.25 36.1v4.4"/></svg>',
+  book: line(28, 18, 1.3, '<path d="M9 4.5C7.5 3.3 5 3 2 3v11c3 0 5.5.3 7 1.5 1.5-1.2 4-1.5 7-1.5V3c-3 0-5.5.3-7 1.5zM9 4.5v11"/>'),
+  plus: line(28, 24, 2.2, '<path d="M12 5v14M5 12h14"/>'),
   taste: line(26, 26, 1.9, '<path d="M4 7h11M4 13h18M4 19h7"/>'),
-  more: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="currentColor"><circle cx="6" cy="13" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="20" cy="13" r="2"/></svg>',
+  heart: line(28, 24, 1.8, '<path d="M12 20.2C5.6 15.9 3 12.6 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 3.6-2.6 6.9-9 11.2z"/>'),
+  more: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 26 26" fill="currentColor"><circle cx="6" cy="13" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="20" cy="13" r="2"/></svg>',
   search: line(20, 20, 1.8, '<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17.5 17.5"/>'),
   chevron: line(14, 14, 1.8, '<path d="M3 5l4 4 4-4"/>'),
   bottle: '<svg aria-hidden="true" width="8" height="17" viewBox="0 0 8 17" fill="currentColor"><path d="M2.5 0H5.5V5C5.5 6.5 8 7 8 9V17H0V9C0 7 2.5 6.5 2.5 5Z"/></svg>',

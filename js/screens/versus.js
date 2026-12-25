@@ -60,7 +60,7 @@ export async function versusPickScreen() {
   return {
     title: '비교할 위스키',
     nodes: [
-      returnBar(['마신 위스키', '#/']),
+      returnBar(['My 위스키', '#/']),
       h('main', { class: 'compare' },
         h('div', { class: 'compare__head' },
           h('h1', null, '비교할 위스키'),

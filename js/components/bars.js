@@ -4,11 +4,12 @@ import { h, icon } from '../dom.js';
 import { findGroup } from '../progress.js';
 import { cameFrom, finishTo } from '../router.js';
 
+// 하단에는 아이콘만 보이고, 이름은 화면 낭독기가 읽는다.
 const TABS = [
-  ['#/', 'glass', '마신 위스키'],
-  ['#/dict', 'book', '사전'],
+  ['#/', 'my', 'My 위스키'],
+  ['#/dict', 'book', '위스키 사전'],
   ['#/record', 'plus', '기록'],
-  ['#/taste', 'taste', '취향'],
+  ['#/taste', 'heart', '취향'],
   ['#/more', 'more', '더보기'],
 ];
 
@@ -18,8 +19,9 @@ export const tabbar = (active) =>
       h('a', {
         href: hash,
         class: hash === '#/record' && 'tabbar__record',
+        'aria-label': text,
         'aria-current': hash === active && 'page',
-      }, icon(iconName), text)))));
+      }, icon(iconName))))));
 
 export const backbar = (text, onBack) =>
   h('header', { class: 'topbar topbar--back' },
@@ -35,7 +37,7 @@ export function returnBar(fallback) {
 
 function placeName(hash) {
   const [, root, kind, key] = hash.split('/');
-  if (root === '') return '마신 위스키';
+  if (root === '') return 'My 위스키';
   if (root === 'wish') return '위시리스트';
   if (root === 'more') return '더보기';
   if (root === 'whisky') return '내 기록';
@@ -44,7 +46,7 @@ function placeName(hash) {
   if (root === 'versus') return kind ? '위스키 비교' : '비교할 위스키';
   if (root === 'dict' && kind === 'g') return findGroup(decodeURIComponent(key))?.label;
   if (root === 'dict' && kind === 'w') return '위스키 정보';
-  if (root === 'dict') return '사전';
+  if (root === 'dict') return '위스키 사전';
   return null;
 }
 

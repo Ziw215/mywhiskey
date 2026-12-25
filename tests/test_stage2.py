@@ -284,7 +284,7 @@ def 가이드로_끝까지_기록한다(page, site):
     [t] = rows(page, "tastings")
     assert t["color"] == "straw" and t["preference"] == 5
     page.go_back()
-    heading(page, "마신 위스키")  # 가이드 단계가 뒤로가기에 남지 않는다
+    heading(page, "My 위스키")  # 가이드 단계가 뒤로가기에 남지 않는다
     # 설정을 기억하고, 다시 기록하면 색부터
     page.goto(site.url + "#/whisky/ardbeg-10")
     page.click("text=다시 기록하기")
@@ -312,7 +312,7 @@ def 가이드의_뒤로가기와_끄기와_중간_저장(page, site):
     page.go_back()
     step_now(page, "색")
     page.click('[aria-label="닫기"]')
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     page.click(".tabbar__record")
     step_now(page, "색")  # 마지막으로 보던 단계
     page.click("text=가이드 끄기")
@@ -326,7 +326,7 @@ def 가이드의_뒤로가기와_끄기와_중간_저장(page, site):
     saved(page, "보모어 12년")
     assert tag_ids(page) == {"nose-oak": None}
     page.go_back()
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     page.goto(site.url + "#/record")
     fill(page, "이름만 적은 것")
     save(page)
@@ -514,7 +514,7 @@ def 이상한_파일은_거절하고_아무것도_바꾸지_않는다(page, site
     expect(page.get_by_text("에 복원했어요.")).to_be_visible()
     assert all("evil" not in w for w in rows(page, "whiskies"))
     page.goto(site.url + "#/")
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     assert XSS in names(page) and page.evaluate("window.hacked") is None
 
 

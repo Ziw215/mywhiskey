@@ -68,14 +68,11 @@
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center;
 }
 .tabbar a {
-  min-height: 60px; color: var(--text-sub); font-size: 13px; white-space: nowrap;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 60px; max-width: 100%; height: 56px; margin: 0 auto; border-radius: 10px; color: var(--text-sub);
+  display: flex; align-items: center; justify-content: center;
 }
-.tabbar a[aria-current='page'] { color: var(--text); font-weight: 600; }
-.tabbar a.tabbar__record {
-  width: 68px; max-width: 100%; height: 64px; margin: 0 auto; gap: 1px; border-radius: 10px;
-  background: var(--copper); color: var(--on-copper); font-size: 15px; font-weight: 600;
-}
+.tabbar a[aria-current='page'] { background: var(--input); color: var(--text); } /* 글자가 없어 지금 화면은 바탕으로 알린다 */
+.tabbar a.tabbar__record { background: var(--copper); color: var(--on-copper); }
 
 /* 상세와 폼의 위아래 막대 */
 .topbar {

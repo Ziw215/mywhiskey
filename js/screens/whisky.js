@@ -34,7 +34,7 @@ export async function whiskyScreen({ id }) {
   return {
     title: whisky.name,
     nodes: [
-      returnBar(['마신 위스키', '#/']),
+      returnBar(['My 위스키', '#/']),
       h('main', null,
         h('section', { class: 'hero' },
           cover ? coverPhoto(cover, 'hero', drawing) : drawing(),

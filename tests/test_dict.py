@@ -472,23 +472,23 @@ def 위시리스트(page, site):
 @test
 def 지금_탭을_다시_눌러도_뒤로가기가_맞다(page, site):
     page.goto(site.url + "#/")
-    page.click('.tabbar >> text="사전"')
-    heading(page, "사전")
+    page.click('.tabbar [aria-label="위스키 사전"]')
+    heading(page, "위스키 사전")
     for _ in range(3):
-        page.click('.tabbar >> text="사전"')
+        page.click('.tabbar [aria-label="위스키 사전"]')
         page.wait_for_timeout(50)
     label(page, "싱글 몰트").click()
     heading(page, "싱글 몰트")
     page.go_back()
-    heading(page, "사전")
+    heading(page, "위스키 사전")
     page.go_back()
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
 
 
 @test
 def 탭과_검색(page, site):
     page.goto(site.url + "#/")
-    page.click('.tabbar >> text="사전"')
+    page.click('.tabbar [aria-label="위스키 사전"]')
     page.click('.segments >> text="지역별"')
     expect(page.locator(".country").first).to_be_visible()
     page.click('.segments >> text="이름별"')
@@ -497,7 +497,7 @@ def 탭과_검색(page, site):
     page.reload()
     expect(page.locator(".initials")).to_be_visible()
     page.go_back()
-    heading(page, "마신 위스키")  # 탭을 바꾼 것은 쌓이지 않는다
+    heading(page, "My 위스키")  # 탭을 바꾼 것은 쌓이지 않는다
     page.go_forward()
     page.fill('input[type="search"]', "macallan")
     expect(page.locator(".dict-row")).to_have_count(sum("Macallan" in i["nameEn"] for i in ITEMS))

@@ -240,7 +240,7 @@ def 사전에서_고르기_창(page, site):
     save(page)
     heading(page, "야마자키 12년")
     page.go_back()
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
 
 
 @test
@@ -354,7 +354,7 @@ def 새_화면이_폭마다_넘치지_않는다(page, site):
     for width in (360, 390, 768):
         page.set_viewport_size({"width": width, "height": 844})
         page.goto(site.url + "#/dict")
-        heading(page, "사전")
+        heading(page, "위스키 사전")
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert page.evaluate(small, "#app") == []
         page.goto(site.url + "#/record")

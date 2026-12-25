@@ -134,11 +134,11 @@ export async function dictScreen(startTab) {
   draw();
   const total = { done: tasted.size, total: dictItems().length };
   return {
-    title: '사전',
+    title: '위스키 사전',
     nodes: [
       h('main', { class: 'dict-home' },
         h('div', { class: 'dict-home__title' },
-          h('h1', null, '사전'),
+          h('h1', null, '위스키 사전'),
           total.total > 0 && h('p', null,
             h('span', { class: 'sr-only' }, statusText(total)),
             h('span', { 'aria-hidden': 'true' }, '마신 종류 ', count(total.done, total.total, 22)))),

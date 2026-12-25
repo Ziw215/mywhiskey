@@ -529,7 +529,7 @@ def 섞인_배포는_설치하지_않고_나중에_다시_한다(page, site):
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
     more.write_text(old)
     page.reload()
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     page.wait_for_timeout(1500)
     expect(page.get_by_text("새 버전이 있어요")).to_have_count(0)
     page.goto(site.url + "#/more")

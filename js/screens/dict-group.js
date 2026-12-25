@@ -41,7 +41,7 @@ export async function dictGroupScreen({ key }) {
   return {
     title: group.label,
     nodes: [
-      returnBar(['사전', group.key.startsWith('region:') ? '#/dict/region' : '#/dict']),
+      returnBar(['위스키 사전', group.key.startsWith('region:') ? '#/dict/region' : '#/dict']),
       h('main', { class: 'dict-group' },
         h('div', { class: 'dict-group__head' },
           glass(status.done, status.total, 76),

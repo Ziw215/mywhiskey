@@ -168,7 +168,7 @@ def 빈_상태에서_이름만으로_저장하고_새로고침해도_남는다(p
 @test
 def 같은_위스키는_자동완성과_표기_차이에도_묶인다(page, site):
     page.goto(site.url)
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     page.goto(site.url + "#/record")
     fill(page, "글렌피딕 12년", pref=7, line="사과가 먼저", wall="2026-11-03T22:30", place="집")
     page.click(".info summary")
@@ -201,7 +201,7 @@ def 같은_위스키는_자동완성과_표기_차이에도_묶인다(page, site
     # 최근 기록에 선호도가 없으면 마지막으로 매긴 값
     expect(page.locator(".summary .pref-label__value")).to_have_text("8")
     page.go_back()
-    heading(page, "마신 위스키")  # 저장한 폼과 같은 상세가 뒤로가기에 남지 않는다
+    heading(page, "My 위스키")  # 저장한 폼과 같은 상세가 뒤로가기에 남지 않는다
 
 
 @test
@@ -287,7 +287,7 @@ def 검색과_정렬(page, site):
 def 뒤로가기(page, site):
     add(page, site, "탈리스커 10년")
     page.goto(site.url + "#/")
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     page.click(".shelf a")
     heading(page, "탈리스커 10년")
     page.click(".records a")
@@ -303,9 +303,9 @@ def 뒤로가기(page, site):
     page.click(".topbar button")
     expect(page.get_by_text("모든 기록")).to_be_visible()
     page.click(".topbar button")
-    heading(page, "마신 위스키")
-    for tab in ("사전", "취향", "더보기"):
-        page.click(f'.tabbar >> text="{tab}"')
+    heading(page, "My 위스키")
+    for tab in ("위스키 사전", "취향", "더보기"):
+        page.click(f'.tabbar [aria-label="{tab}"]')
         heading(page, tab)
     page.go_back()
     heading(page, "취향")
@@ -341,7 +341,7 @@ def 쓰던_내용을_보존한다(page, site):
     expect(page.locator('button[aria-label="선호도 4"]')).to_have_attribute("aria-pressed", "true")
     shot(page, "05-draft", full=False)
     page.click('button[aria-label="닫기"]')
-    heading(page, "마신 위스키")
+    heading(page, "My 위스키")
     expect(page.locator(".shelf__item")).to_have_count(0)  # 초안은 기록으로 세지 않는다
     page.click(".tabbar__record")
     expect(page.locator("#one-liner")).to_have_value("반쯤")
@@ -522,6 +522,19 @@ def 좁은_화면과_넓은_화면에서_넘치지_않는다(page, site):
             bar = page.locator(".tabbar, .actionbar").bounding_box()
             assert abs(bar["y"] + bar["height"] - 844) < 1, (width, name, bar)  # 화면 아래 고정
             shot(page, f"{name}-{width}")
+
+
+@test
+def 하단은_아이콘만_보이고_이름표가_있다(page, site):
+    page.goto(site.url + "#/")
+    links = page.locator(".tabbar a")
+    assert page.locator(".tabbar").inner_text().strip() == ""
+    assert links.evaluate_all("els => els.map(e => e.getAttribute('aria-label'))") == ["My 위스키", "위스키 사전", "기록", "취향", "더보기"]
+    expect(links.nth(0)).to_have_css("background-color", "rgb(43, 70, 59)")  # 지금 화면
+    expect(page).to_have_title("My 위스키 · 나만의 위스키")
+    page.click('.tabbar [aria-label="위스키 사전"]')
+    heading(page, "위스키 사전")
+    expect(links.nth(1)).to_have_attribute("aria-current", "page")
 
 
 @test

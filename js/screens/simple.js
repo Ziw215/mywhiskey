@@ -12,11 +12,11 @@ const page = (title, active, ...body) => ({
   ],
 });
 
-export const notFoundScreen = (message = '없는 화면이에요') => page('위스키 노트', null,
+export const notFoundScreen = (message = '없는 화면이에요') => page('나만의 위스키', null,
   h('h2', null, message), h('p', null, '지웠거나 주소가 바뀌었을 수 있어요.'),
-  h('a', { class: 'btn', href: '#/' }, '마신 위스키로'));
+  h('a', { class: 'btn', href: '#/' }, 'My 위스키로'));
 
-export const errorScreen = (error) => page('위스키 노트', null,
+export const errorScreen = (error) => page('나만의 위스키', null,
   h('h2', null, '기록을 불러오지 못했어요'),
   h('p', null, error?.name === 'VersionError'
     ? '앱이 새 버전으로 바뀌었어요. 앱을 닫았다가 다시 열어 주세요.'
