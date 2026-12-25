@@ -240,7 +240,10 @@ def 사전에서_누르면_정보가_먼저다(page, site):
 
 @test
 def 정보가_비었거나_일부만_있을_때(page, site):
-    page.goto(site.url + "#/dict/w/bowmore-12")
+    # 아직 조사하지 못한 술. 사전이 채워져도 깨지지 않게 실제 자료에서 고른다
+    known = json.loads((site.app / "data/details.json").read_text())["items"]
+    empty = next(i["id"] for i in ITEMS if i["id"] not in known)
+    page.goto(site.url + "#/dict/w/" + empty)
     expect(page.get_by_text("아직 정리하지 못했어요.")).to_have_count(2)
     expect(page.get_by_text("확인한 가격이 없어요.")).to_be_visible()
     shot(page, "D5c-empty")
@@ -248,6 +251,7 @@ def 정보가_비었거나_일부만_있을_때(page, site):
     until(page, "navigator.serviceWorker.controller")
     deploy(site, whiskies=items, details=DETAILS)
     update(page)
+    page.goto(site.url + "#/dict/w/bowmore-12")  # 견본 자료에는 맛만 있다
     # 있는 줄만, 구간을 걸치면 모두
     expect(page.locator(".tastes dt")).to_have_text(["맛"])
     expect(page.get_by_text("아직 정리하지 못했어요.")).to_have_count(1)
