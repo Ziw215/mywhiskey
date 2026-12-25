@@ -65,7 +65,8 @@ export const listWhiskies = () => transaction('whiskies', 'readonly', (s) => wai
 
 /* ---------- 저장 ---------- */
 
-// input = { name, dictId|null, type, region, abv, drankAt|null, placeName, preference, oneLiner, review, color|null, tags }
+// input = { name, dictId|null, type, region, abv, drankAt|null, placeName, preference, oneLiner, review, color|null, tags, photoIds }
+//   drankAt이 null이면 수정은 원래 시각, 새 기록은 저장하는 지금
 // tastingId가 있으면 수정, 없으면 새 기록. 저장된 기록을 돌려준다.
 // 위스키, 시음 기록, 초안 삭제를 한 트랜잭션으로 묶어서 일부만 저장되는 일이 없다.
 export function saveTasting(input, { tastingId = null, draftId }) {
@@ -82,7 +83,6 @@ export function saveTasting(input, { tastingId = null, draftId }) {
     }
 
     const tasting = {
-      photoIds: [], // 3단계
       ...existing,
       id: tastingId ?? newId('tasting'),
       whiskyId: whisky.id,
@@ -93,6 +93,7 @@ export function saveTasting(input, { tastingId = null, draftId }) {
       review: input.review,
       color: input.color,
       tags: input.tags.map(({ tagId, intensity }) => ({ tagId, intensity })), // 강도를 안 골랐으면 null
+      photoIds: input.photoIds, // 첫 번째가 대표
       draft: false,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
@@ -190,6 +191,45 @@ export const putDraft = (id, form) =>
 export const deleteDraft = (id) =>
   transaction('tastings', 'readwrite', (s) => { s.tastings.delete(id); });
 
+/* ---------- 사진 ----------
+   photos: { id: 'photo-…', blob(긴 변 1600px JPEG), thumb(320px), width, height, takenAt|null, createdAt }
+   기록과 초안(form.photoIds)이 id로 가리킨다. */
+
+// 사진과 그것을 가리키는 초안을 함께 저장하고 사진 행을 돌려준다.
+export function addPhoto(prepared, draftId, form) {
+  const photo = { id: newId('photo'), ...prepared, createdAt: new Date().toISOString() };
+  return transaction(['tastings', 'photos'], 'readwrite', (s) => {
+    s.photos.put(photo);
+    s.tastings.put({ id: draftId, draft: true, form: { ...form, photoIds: [...form.photoIds, photo.id] }, updatedAt: photo.createdAt });
+    return photo;
+  });
+}
+
+// Map(id → 행). 없는 사진은 빠진다.
+export const getPhotos = (ids) => transaction('photos', 'readonly', async (s) => {
+  const found = await Promise.all(ids.map((id) => wait(s.photos.get(id))));
+  return new Map(found.filter(Boolean).map((photo) => [photo.id, photo]));
+});
+
+// 어디서도 가리키지 않는 사진을 지운다. 지운 기록이나 뺀 사진은 잠깐 되돌릴 수 있고 다른 창에서
+// 되돌리는 중일 수도 있으므로, 주인이 없어진 것을 처음 본 지 10분이 지난 것만 지운다.
+// 복원하기 직전 상태(beforeRestore)가 가리키는 사진도 되돌릴 수 있으므로 남긴다.
+const ORPHAN_WAIT = 10 * 60 * 1000;
+
+export const sweepPhotos = () => transaction(['tastings', 'photos', 'settings'], 'readwrite', async (s) => {
+  const [ids, tastings, before, seenRow] = await Promise.all([
+    wait(s.photos.getAllKeys()), wait(s.tastings.getAll()), wait(s.settings.get('beforeRestore')), wait(s.settings.get('orphans')),
+  ]);
+  const used = new Set([...tastings, ...(before?.value.stores.tastings ?? [])].flatMap((t) => (t.draft ? t.form.photoIds : t.photoIds) ?? []));
+  const waiting = {};
+  for (const id of ids.filter((x) => !used.has(x))) {
+    const since = seenRow?.value[id] ?? Date.now();
+    if (Date.now() - since >= ORPHAN_WAIT) s.photos.delete(id);
+    else waiting[id] = since;
+  }
+  if (seenRow || Object.keys(waiting).length) s.settings.put({ key: 'orphans', value: waiting });
+});
+
 /* ---------- 태그 ----------
    tags 스토어에는 직접 추가한 태그만 있다: { id: 'tag-…', name, hidden, createdAt, updatedAt } */
 
@@ -231,6 +271,14 @@ export const toggleWish = (id) => transaction('settings', 'readwrite', async (s)
   const { [id]: had, ...rest } = (await wait(s.settings.get('wishlist')))?.value ?? {};
   s.settings.put({ key: 'wishlist', value: had ? rest : { ...rest, [id]: new Date().toISOString() } });
   return !had;
+});
+
+// 추천에서 숨긴 장소. places.js의 key 배열
+export const getHiddenPlaces = async () => new Set(await getSetting('hiddenPlaces', []));
+
+export const hidePlace = (key, hide) => transaction('settings', 'readwrite', async (s) => {
+  const rest = ((await wait(s.settings.get('hiddenPlaces')))?.value ?? []).filter((x) => x !== key);
+  s.settings.put({ key: 'hiddenPlaces', value: hide ? [...rest, key] : rest });
 });
 
 // 저장 공간이 모자랄 때 브라우저가 기록을 지우지 않도록 요청한다. 거절해도 저장은 된다.

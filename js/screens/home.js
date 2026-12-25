@@ -3,9 +3,10 @@
 import { h, icon, isComposingKey } from '../dom.js';
 import { namesOf } from '../dict.js';
 import { formatDate, joinParts, normalize } from '../format.js';
-import { getSetting, getTags, listDrunk, setSetting } from '../store.js';
+import { getPhotos, getSetting, getTags, listDrunk, setSetting } from '../store.js';
 import { tagName } from '../tags.js';
 import { bottle } from '../components/bottle.js';
+import { coverPhoto } from '../components/photo-img.js';
 import { preferenceLabel } from '../components/preference.js';
 import { topTagNames } from '../components/tag-list.js';
 import { tabbar } from '../components/bars.js';
@@ -27,12 +28,14 @@ function matches(entry, tags) {
   return terms.every((term) => fields.some((field) => field.includes(term)));
 }
 
-function row({ whisky, tastings, preference }, tags) {
+function row({ whisky, tastings, preference }, tags, photos) {
   const latest = tastings[0];
   // 대표 태그. 태그를 남긴 적이 없으면 한줄평
   const line = topTagNames(tastings, tags).join(', ') || latest.oneLiner;
+  const drawing = () => bottle(whisky, 'glass', { color: tastings.find((t) => t.color)?.color });
+  const photo = photos.get(latest.photoIds[0]);
   return h('li', { class: 'shelf__item' },
-    bottle(whisky, 'glass', { color: tastings.find((t) => t.color)?.color }),
+    photo ? coverPhoto(photo, 'shelf', drawing) : drawing(),
     h('div', { class: 'shelf__text' },
       h('h2', null, h('a', { href: `#/whisky/${encodeURIComponent(whisky.id)}` }, whisky.name)),
       h('p', { class: 'shelf__count' }, `${tastings.length}번 마심`),
@@ -53,6 +56,7 @@ const noResult = () => h('div', { class: 'notice' },
 
 export async function homeScreen() {
   const [drunk, tags, savedSort] = await Promise.all([listDrunk(), getTags(), getSetting('homeSort', 'recent')]);
+  const photos = await getPhotos(drunk.map((entry) => entry.tastings[0].photoIds[0]).filter(Boolean));
   let sort = SORTS[savedSort] ? savedSort : 'recent';
   const total = drunk.reduce((sum, entry) => sum + entry.tastings.length, 0);
 
@@ -61,7 +65,7 @@ export async function homeScreen() {
   const draw = () => {
     const shown = drunk.filter((entry) => matches(entry, tags)).sort(SORTS[sort][1]);
     status.textContent = query.trim() ? `검색 결과 ${shown.length}종류` : '';
-    results.replaceChildren(shown.length ? h('ul', { class: 'shelf' }, shown.map((entry) => row(entry, tags))) : noResult());
+    results.replaceChildren(shown.length ? h('ul', { class: 'shelf' }, shown.map((entry) => row(entry, tags, photos))) : noResult());
   };
 
   const tools = () => h('div', { class: 'home__tools' },

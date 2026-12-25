@@ -19,7 +19,6 @@ index_text = json.dumps({"images": [p.stem for p in images]}, ensure_ascii=False
 files = [ROOT / "index.html", ROOT / "manifest.webmanifest", index_path]
 for folder, pattern in (("data", "*.json"), ("css", "*.css"), ("js", "*.js"), ("icons", "*.png")):
     files += sorted((ROOT / folder).rglob(pattern))
-names = [p.relative_to(ROOT).as_posix() for p in files]
 
 sw_path = ROOT / "sw.js"
 sw = sw_path.read_text(encoding="utf-8")
@@ -27,11 +26,15 @@ block = re.compile(r"(/\* generated:start \*/\n).*?(/\* generated:end \*/)", re.
 
 # 버전 = 앱 파일, 병 이미지, 서비스 워커 코드의 내용 해시
 digest = hashlib.sha256(block.sub(r"\1\2", sw).encode())
+hashes = {}  # sw.js가 받은 파일이 맞는지 확인할 때 쓴다
 for path in files + images:
     data = index_text.encode() if path == index_path else path.read_bytes()
-    digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + data)
+    name = path.relative_to(ROOT).as_posix()
+    digest.update(name.encode() + b"\0" + data)
+    if path in files:
+        hashes[name] = hashlib.sha256(data).hexdigest()[:16]
 
-generated = f"const VERSION = '{digest.hexdigest()[:12]}';\nconst FILES = {json.dumps(names, indent=2)};\n"
+generated = f"const VERSION = '{digest.hexdigest()[:12]}';\nconst FILES = {json.dumps(hashes, indent=2)};\n"
 new_sw = block.sub(lambda m: m.group(1) + generated + m.group(2), sw)
 
 changed = [path for path, text in ((index_path, index_text), (sw_path, new_sw))

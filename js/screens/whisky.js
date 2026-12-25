@@ -4,9 +4,10 @@ import { h, icon } from '../dom.js';
 import { dictItem } from '../dict.js';
 import { formatDate, formatTime, joinParts } from '../format.js';
 import { go, visit } from '../router.js';
-import { getTags, getWhisky } from '../store.js';
+import { getPhotos, getTags, getWhisky } from '../store.js';
 import { bottle } from '../components/bottle.js';
 import { facts } from '../components/facts.js';
+import { coverPhoto } from '../components/photo-img.js';
 import { preferenceLabel } from '../components/preference.js';
 import { topTagNames } from '../components/tag-list.js';
 import { actionbar, returnBar } from '../components/bars.js';
@@ -26,6 +27,8 @@ export async function whiskyScreen({ id }) {
   if (!entry) return notFoundScreen('찾는 위스키가 없어요');
   const { whisky, tastings, preference } = entry;
   const latest = tastings[0];
+  const [cover] = (await getPhotos(latest?.photoIds.slice(0, 1) ?? [])).values();
+  const drawing = () => bottle(whisky, 'bottle', { color: tastings.find((t) => t.color)?.color });
   const quoted = tastings.find((t) => t.oneLiner);
 
   return {
@@ -34,7 +37,7 @@ export async function whiskyScreen({ id }) {
       returnBar(['마신 위스키', '#/']),
       h('main', null,
         h('section', { class: 'hero' },
-          bottle(whisky, 'bottle', { color: tastings.find((t) => t.color)?.color }),
+          cover ? coverPhoto(cover, 'hero', drawing) : drawing(),
           h('div', { class: 'hero__text' },
             h('h1', null, whisky.name),
             facts([['종류', whisky.type], ['지역', whisky.region], ['도수', whisky.abv !== null && `${whisky.abv}%`]]),

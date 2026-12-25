@@ -6,28 +6,31 @@
 
 import { h, icon, isComposingKey } from '../dom.js';
 import { dictItem, findByItem, itemDetails } from '../dict.js';
-import { drankAtFromWall, toWallInput } from '../format.js';
+import { toWallInput } from '../format.js';
 import { cameFrom, close, currentSub, dropSubs, finishTo, goSub, listenSub } from '../router.js';
 import {
-  deleteDraft, findTarget, getDraft, getSetting, getTags, getTasting, listDrunk, listWhiskies, putDraft,
-  requestPersistence, saveTasting, setSetting,
+  addPhoto, deleteDraft, findTarget, getDraft, getHiddenPlaces, getPhotos, getSetting, getTags, getTasting, listDrunk,
+  listWhiskies, putDraft, requestPersistence, saveTasting, setSetting,
 } from '../store.js';
 import { colorName, PARTS, tagName } from '../tags.js';
 import { toast } from '../toast.js';
 import { celebrate } from '../components/celebrate.js';
 import { colorPicker } from '../components/color-picker.js';
-import { showError } from '../components/field-error.js';
 import { STEP_NAMES, stepIntro, stepper, STEPS } from '../components/guide.js';
 import { intensityList } from '../components/intensity.js';
+import { photoField } from '../components/photo-field.js';
+import { placeField } from '../components/place-field.js';
 import { preferencePicker } from '../components/preference.js';
 import { tagAdder } from '../components/tag-adder.js';
 import { tagPicker } from '../components/tag-picker.js';
+import { timeField } from '../components/time-field.js';
 import { EMPTY_WHISKY, whiskyFields, whiskyForm } from '../components/whisky-fields.js';
 import { notFoundScreen } from './simple.js';
 
-// 초안에도 이 모양으로 저장한다. step은 가이드에서 보던 단계.
+// 초안에도 이 모양으로 저장한다. step은 가이드에서 보던 단계, startedAt은 쓰기 시작한 시각.
 const EMPTY = {
-  ...EMPTY_WHISKY, color: null, tags: [], preference: null, oneLiner: '', review: '', wall: '', place: '', step: null,
+  ...EMPTY_WHISKY, color: null, tags: [], preference: null, oneLiner: '', review: '',
+  photoIds: [], wall: '', wallFrom: null, place: '', step: null, startedAt: null,
 };
 
 export const newRecordScreen = () => recordScreen({ draftId: 'draft:new', initial: EMPTY });
@@ -56,6 +59,7 @@ export async function editScreen({ id }) {
       preference: tasting.preference,
       oneLiner: tasting.oneLiner,
       review: tasting.review,
+      photoIds: tasting.photoIds,
       wall: toWallInput(tasting.drankAt),
       place: tasting.place?.name ?? '',
     },
@@ -63,24 +67,32 @@ export async function editScreen({ id }) {
 }
 
 async function recordScreen({ draftId, initial, editing = null }) {
-  const [draft, drunk, whiskies, tags, savedGuide] = await Promise.all([
-    getDraft(draftId), listDrunk(), listWhiskies(), getTags(), getSetting('guide', null),
+  const [draft, drunk, whiskies, tags, savedGuide, hiddenPlaces] = await Promise.all([
+    getDraft(draftId), listDrunk(), listWhiskies(), getTags(), getSetting('guide', null), getHiddenPlaces(),
   ]);
+  const photos = await getPhotos([...new Set([...initial.photoIds, ...(draft?.photoIds ?? [])])]);
   let guide = savedGuide;
   const title = editing ? '기록 수정' : '기록하기';
   // 화면 틀은 그대로 두고 폼만 다시 만든다(지우고 새로 쓰기, 되돌리기).
   const frame = { title: h('h1', null, title), corner: h('div', { class: 'topbar__corner' }), bar: h('div', { class: 'actionbar__inner' }) };
   const holder = h('div');
 
-  const build = (values, restored) => holder.replaceChildren(recordForm({
-    form: { ...initial, ...values }, restored, guide, onGuide: (on) => { guide = on; },
-    drunk, whiskies, tags, editing, draftId, frame, title, startOver,
-  }));
+  // 폼을 다시 만들면 옛 폼에서 뒤늦게 끝난 일(사진 줄이기)이 초안을 건드리지 못하게 한다.
+  let session;
+  const build = (values, restored) => {
+    session = { alive: true };
+    holder.replaceChildren(recordForm({
+      session, form: { ...initial, ...values }, restored, guide, onGuide: (on) => { guide = on; },
+      drunk, whiskies, tags, photos, hiddenPlaces, editing, draftId, frame, title, startOver,
+    }));
+  };
 
   async function startOver(oldForm) {
+    session.alive = false;
     try {
       await deleteDraft(draftId);
     } catch {
+      session.alive = true;
       toast('쓰던 내용을 지우지 못했어요');
       return;
     }
@@ -111,7 +123,9 @@ async function recordScreen({ draftId, initial, editing = null }) {
   };
 }
 
-function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, editing, draftId, frame, title, startOver }) {
+function recordForm({
+  session, form, restored, guide, onGuide, drunk, whiskies, tags, photos, hiddenPlaces, editing, draftId, frame, title, startOver,
+}) {
   // 수정 중인 기록이 원래 속한 위스키
   const own = editing && drunk.find((entry) => entry.whisky.id === editing.whiskyId);
   let guided = guide === true && !editing;
@@ -126,8 +140,9 @@ function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, edi
   // 바꿀 때마다 바로 보관해서, 앱이 갑자기 닫혀도 남는다.
   function change(patch) {
     Object.assign(form, patch);
+    form.startedAt ??= new Date().toISOString();
     dirty = true;
-    if (finished) return;
+    if (finished || !session.alive) return;
     putDraft(draftId, { ...form }).then(() => { draftFailed = false; }, () => {
       if (!draftFailed) toast('쓰던 내용을 보관하지 못하고 있어요. 저장을 눌러 주세요.');
       draftFailed = true;
@@ -223,24 +238,33 @@ function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, edi
     class: 'input input--long', id: 'review', maxlength: 5000, rows: 4, value: form.review,
     oninput: () => change({ review: review.value }),
   });
-  const wallError = h('p', { class: 'field__error', id: 'wall-error', hidden: true });
-  const wall = h('input', {
-    class: 'input input--date', id: 'wall', type: 'datetime-local', value: form.wall, 'aria-describedby': 'wall-error wall-hint',
-    oninput: () => { showError(wall, wallError, ''); change({ wall: wall.value }); },
+
+  /* 사진, 시간, 장소 */
+  form.photoIds = form.photoIds.filter((id) => photos.has(id));
+  const photo = photoField({
+    getIds: () => form.photoIds,
+    photos,
+    onChange: (photoIds) => { change({ photoIds }); time.update(); },
+    onAdd: async (prepared) => {
+      if (finished || !session.alive) return;
+      const row = await addPhoto(prepared, draftId, form);
+      photos.set(row.id, row);
+      change({ photoIds: [...form.photoIds, row.id] }); // 그 사이 적은 글자까지 담아 다시 보관한다
+      time.update();
+    },
   });
-  const place = h('input', {
-    class: 'input', id: 'place', type: 'text', value: form.place, maxlength: 80, placeholder: '예: 집', autocomplete: 'off', enterkeyhint: 'done',
-    oninput: () => change({ place: place.value }),
-  });
+  // 대표 사진을 찍은 시각이 먼저, 없으면 시각이 있는 첫 사진
+  const photoTime = () => form.photoIds.map((id) => photos.get(id).takenAt).find(Boolean) ?? null;
+  const time = timeField({ form, change, editing, photoTime, isAlive: () => session.alive && el.isConnected });
   const optional = (id, text, field) => h('div', { class: 'field' },
     h('label', { for: id }, `${text} `, h('span', { class: 'field__optional' }, '선택')), field);
   const rest = [
     preferencePicker(form.preference, (value) => change({ preference: value })),
     optional('one-liner', '한줄평', oneLiner),
+    h('section', { class: 'field' }, h('h2', null, '사진 ', h('span', { class: 'field__optional' }, '선택, 6장까지')), photo.el),
+    time.el,
+    placeField({ form, change, drunk, hidden: hiddenPlaces }),
     optional('review', '후기', review),
-    h('div', { class: 'field' }, h('label', { for: 'wall' }, '마신 시간'), wall, wallError,
-      h('p', { class: 'field__hint', id: 'wall-hint' }, editing ? '비워 두면 원래 시각을 그대로 둬요.' : '비워 두면 저장하는 시각으로 남아요.')),
-    optional('place', '장소', place),
   ];
 
   let note = restored && h('div', { class: 'draft-note' },
@@ -392,29 +416,20 @@ function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, edi
 
   function readInput() {
     const { problem, value } = whisky.read();
-    // 시각을 건드리지 않았으면 원래 값(초와 시간대)을 그대로 둔다. 고쳤으면 원래 시간대로 읽는다.
-    let drankAt = null;
-    let wallMessage = '';
-    if (wall.validity.badInput) {
-      wallMessage = '날짜와 시간을 모두 골라 주세요.';
-    } else if (form.wall && !(editing && form.wall === toWallInput(editing.drankAt))) {
-      drankAt = drankAtFromWall(form.wall, editing?.drankAt.timeZone);
-      if (Date.parse(drankAt.at) > Date.now()) wallMessage = '아직 오지 않은 시각이에요.';
-    }
-    showError(wall, wallError, wallMessage);
-
+    const when = time.read();
     if (problem) reveal(problem, 'start');
-    else if (wallMessage) reveal(wall, 'final');
-    if (problem || wallMessage) return null;
+    else if (when.problem) reveal(when.problem, 'final');
+    if (problem || when.problem) return null;
     return {
       ...value,
-      drankAt,
+      drankAt: when.value,
       placeName: form.place.trim(),
       preference: form.preference,
       oneLiner: form.oneLiner.trim(),
       review: form.review.trim(),
       color: form.color,
       tags: form.tags,
+      photoIds: form.photoIds,
     };
   }
 
@@ -428,10 +443,15 @@ function recordForm({ form, restored, guide, onGuide, drunk, whiskies, tags, edi
     event.preventDefault();
     if (saving || finished) return; // 두 번 눌러도 한 번만
     errorBox.hidden = true;
-    const input = readInput();
-    if (!input) return;
+    if (!readInput()) return;
 
     setSaving(true);
+    await photo.whenReady(); // 줄이고 있는 사진까지 넣어서 저장한다
+    const input = readInput();
+    if (!input) {
+      setSaving(false);
+      return;
+    }
     let tasting;
     const before = await listDrunk().catch(() => null);
     try {

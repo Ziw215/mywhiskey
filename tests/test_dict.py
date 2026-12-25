@@ -25,7 +25,10 @@ def total(**where):
 
 
 def deploy(site, whiskies=None, details=None):
-    """사이트 사본의 사전 데이터를 바꾼다."""
+    """사이트 사본의 사전 데이터를 바꾼다.
+
+    이어서 update()로 새 버전 알림을 기다릴 테스트는 먼저 옛 버전의 설치가 끝나기를(controller) 기다려야 한다.
+    처음 연 창이 sw.js를 받기 전에 바꾸면 처음부터 새 버전이 설치되어 알릴 것이 없다."""
     if whiskies is not None:
         (site.app / "data/whiskies.json").write_text(json.dumps({"version": 9, "whiskies": whiskies}, ensure_ascii=False))
     if details is not None:
@@ -242,8 +245,8 @@ def 정보가_비었거나_일부만_있을_때(page, site):
     expect(page.get_by_text("확인한 가격이 없어요.")).to_be_visible()
     shot(page, "D5c-empty")
     items = [{**i, "abv": None} if i["id"] == "ardbeg-10" else i for i in ITEMS]
-    deploy(site, whiskies=items, details=DETAILS)
     until(page, "navigator.serviceWorker.controller")
+    deploy(site, whiskies=items, details=DETAILS)
     update(page)
     # 있는 줄만, 구간을 걸치면 모두
     expect(page.locator(".tastes dt")).to_have_text(["맛"])
@@ -294,8 +297,8 @@ def 직접_친_이름을_잇고_애매하면_잇지_않는다(page, site):
     assert linked == {"laphroaig 10yo": "laphroaig-10", "라프로익": None, "라프로익 15년": None, "발베니": None}, linked
     # 두 항목이 같은 별칭을 쓰면 어느 쪽에도 잇지 않는다
     items = [{**i, "aliases": [*i["aliases"], "겹치는 이름"]} if i["id"] in ("bowmore-12", "ardbeg-10") else i for i in ITEMS]
-    deploy(site, whiskies=items)
     until(page, "navigator.serviceWorker.controller")
+    deploy(site, whiskies=items)
     update(page)
     add(page, site, "겹치는 이름")
     assert next(w for w in rows(page, "whiskies") if w["name"] == "겹치는 이름")["dictId"] is None

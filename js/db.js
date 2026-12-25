@@ -13,8 +13,8 @@ const MIGRATIONS = [
     tastings.createIndex('whiskyId', 'whiskyId');
     tastings.createIndex('drankAt', 'drankAt.at');
     db.createObjectStore('tags', { keyPath: 'id' }); // 직접 추가한 태그
-    db.createObjectStore('photos', { keyPath: 'id' }); // 3단계 { id, blob, ... }
-    db.createObjectStore('places', { keyPath: 'id' }); // 3단계
+    db.createObjectStore('photos', { keyPath: 'id' });
+    db.createObjectStore('places', { keyPath: 'id' }); // 쓰지 않는다. 장소는 기록에서 센다(places.js)
     db.createObjectStore('settings', { keyPath: 'key' }); // { key, value }
   },
   // v2: 위스키를 사전 항목과 잇는 dictId. 1단계에서 만든 위스키는 아직 이어지지 않았다.

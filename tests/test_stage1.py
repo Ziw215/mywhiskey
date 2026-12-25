@@ -87,6 +87,13 @@ def names(page):
     return page.locator(".shelf h2").all_inner_texts()
 
 
+def set_wall(page, wall):
+    """마신 시각을 직접 고른다. 3단계부터는 '날짜와 시간 고르기'를 눌러야 칸이 나온다."""
+    if not page.locator("#wall").is_visible():
+        page.click("text=날짜와 시간 고르기")
+    page.fill("#wall", wall)
+
+
 def fill(page, name=None, pref=None, line=None, wall=None, place=None):
     if name is not None:
         page.fill("#name", name)
@@ -96,7 +103,7 @@ def fill(page, name=None, pref=None, line=None, wall=None, place=None):
     if line is not None:
         page.fill("#one-liner", line)
     if wall is not None:
-        page.fill("#wall", wall)
+        set_wall(page, wall)
     if place is not None:
         page.fill("#place", place)
 
@@ -387,7 +394,7 @@ def 잘못된_값을_막고_엔터로_저장하지_않는다(page, site):
     expect(page.locator("#abv-error")).to_be_visible()
     expect(page.locator("#wall-error")).to_have_text("아직 오지 않은 시각이에요.")
     page.fill("#abv", "46,3")
-    page.fill("#wall", "")
+    page.click('.time >> text="지금"')  # 빈 시각은 없다. 기본인 지금으로 돌아간다
     save(page)
     expect(page.locator(".facts")).to_contain_text("46.3%")
 
@@ -456,6 +463,7 @@ def 병_이미지는_목록에_있을_때만_불러온다(page, site):
     add(page, site, "내 병")
     assert not [p for p in site.server.requested if p.endswith(".webp")]
     [w] = rows(page, "whiskies")
+    until(page, "navigator.serviceWorker.controller")  # 옛 버전이 다 설치된 뒤에 새 버전을 올린다
     from PIL import Image, ImageDraw
     image = Image.new("RGBA", (300, 900))
     draw = ImageDraw.Draw(image)
@@ -499,7 +507,7 @@ def 좁은_화면과_넓은_화면에서_넘치지_않는다(page, site):
         "08-edit": f"#/tasting/{first['id']}/edit", "14-dict": "#/dict", "15-more": "#/more",
     }
     small = """() => [...document.querySelectorAll('#app a, #app button, #app input, #app select, #app summary')]
-      .filter(e => e.checkVisibility() && !e.matches('.shelf__text a, .search input'))
+      .filter(e => e.checkVisibility() && !e.matches('.shelf__text a, .search input, .sr-only'))
       .filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map(e => e.outerHTML.slice(0, 120))"""
     tiny = """() => [...document.querySelectorAll('#app *')].filter(e => e.checkVisibility()
       && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())

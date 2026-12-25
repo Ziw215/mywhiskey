@@ -3,10 +3,12 @@
 import { h } from '../dom.js';
 import { formatDate, formatTime } from '../format.js';
 import { finishTo, go, refresh } from '../router.js';
-import { deleteTasting, getTags, getTasting, restoreTasting } from '../store.js';
+import { deleteTasting, getPhotos, getTags, getTasting, restoreTasting } from '../store.js';
 import { colorName } from '../tags.js';
 import { toast } from '../toast.js';
 import { facts } from '../components/facts.js';
+import { photoImg } from '../components/photo-img.js';
+import { openPhotos } from '../components/photo-viewer.js';
 import { preferenceLabel } from '../components/preference.js';
 import { tagFacts } from '../components/tag-list.js';
 import { actionbar, backbar } from '../components/bars.js';
@@ -27,6 +29,7 @@ export async function tastingScreen({ id }) {
   const [found, tags] = await Promise.all([getTasting(id), getTags()]);
   if (!found) return notFoundScreen('찾는 기록이 없어요');
   const { tasting, whisky } = found;
+  const photos = [...(await getPhotos(tasting.photoIds)).values()];
   const whiskyHash = `#/whisky/${encodeURIComponent(whisky.id)}`;
 
   const remove = async (event) => {
@@ -51,6 +54,9 @@ export async function tastingScreen({ id }) {
         h('article', { class: 'tasting' },
           h('div', { class: 'tasting__head' }, h('h1', null, whisky.name), preferenceLabel(tasting.preference)),
           tasting.oneLiner && h('p', { class: 'tasting__quote' }, `“${tasting.oneLiner}”`),
+          photos.length > 0 && h('ul', { class: 'tasting__photos' }, photos.map((photo, i) => h('li', null,
+            h('button', { type: 'button', 'aria-label': `사진 ${i + 1} 크게 보기`, onclick: () => openPhotos(photos, i) },
+              photoImg(i === 0 ? photo.blob : photo.thumb))))),
           tasting.tags.length > 0 && h('section', { class: 'tasting__part' },
             h('h2', null, '태그 강도'), facts(tagFacts(tasting.tags, tags))),
           tasting.review && h('section', { class: 'tasting__part' }, h('h2', null, '후기'), h('p', { class: 'tasting__review' }, tasting.review)),

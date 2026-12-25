@@ -1,51 +1,76 @@
 // 백업, 복원, CSV.
 //
-// 백업 파일(JSON):
-//   { app: 'whisky-note', format: 1, createdAt, data: { whiskies, tastings, tags, places, photos, settings } }
-//   photos와 places는 3단계의 자리로, 지금은 늘 비어 있다. 쓰던 내용(초안)은 넣지 않는다.
-//   내용의 모양이 바뀌면 FORMAT을 올리고, 옛 형식을 읽는 길을 readBackup에 남긴다.
+// 백업 내용(JSON):
+//   { app: 'whisky-note', format, createdAt, data: { whiskies, tastings, tags, places, photos, settings } }
+//   format 1: 사진이 생기기 전. format 2: data.photos에 { id, width, height, takenAt, createdAt }가 있다.
+// 파일 모양은 둘이다.
+//   글만: 위 JSON 그대로(.json). data.photos는 비어 있다.
+//   사진 포함: 압축하지 않은 ZIP(.zip) 안에 backup.json, photos/<id>.jpg, photos/<id>-small.jpg
+// 쓰던 내용(초안)은 넣지 않는다. places는 쓰지 않는다(장소는 기록에서 센다).
+// 내용의 모양이 바뀌면 FORMAT을 올리고, 옛 형식을 읽는 길을 readBackup에 남긴다.
 // 파일은 믿지 않는다. 아는 필드만 검사해서 옮기고, 하나라도 이상하면 통째로 거절한다.
 
 import { STORES, transaction, wait } from './db.js';
 import { nameKey, normalize, toWallInput } from './format.js';
 import { colorName, DEFAULT_TAGS, tagMap, tagName } from './tags.js';
+import { isZip, readZip, zipParts } from './zip.js';
 
 const APP = 'whisky-note';
-const FORMAT = 1;
-const MAX_BYTES = 50 * 1024 * 1024;
+const FORMAT = 2;
+const MAX_TEXT = 50 * 1024 * 1024;
 const NUDGE_AFTER = 10; // 이만큼 새 기록이 쌓이면 더보기에서 권한다
 
-const KEPT_SETTINGS = ['homeSort', 'guide', 'wishlist', 'completed'];
-const SNAPSHOT = 'beforeRestore'; // settings의 { at, stores }. 복원 직전의 모든 것
+const KEPT_SETTINGS = ['homeSort', 'guide', 'wishlist', 'completed', 'hiddenPlaces'];
+const SNAPSHOT = 'beforeRestore'; // settings의 { at, stores }. 복원 직전의 모든 것(사진 파일은 빼고)
+
+const ROWS = STORES.filter((name) => name !== 'photos'); // 사진을 뺀 나머지
 
 /* ---------- 만들기 ---------- */
 
-const readStores = async (s) => Object.fromEntries(
-  await Promise.all(STORES.map(async (name) => [name, await wait(s[name].getAll())])));
+const readStores = async (s, names) => Object.fromEntries(
+  await Promise.all(names.map(async (name) => [name, await wait(s[name].getAll())])));
 
-const readAll = () => transaction(STORES, 'readonly', readStores);
+const readAll = (names = ROWS) => transaction(names, 'readonly', (s) => readStores(s, names));
 
-export async function makeBackup() {
-  const all = await readAll();
-  const createdAt = new Date().toISOString();
-  const body = {
-    app: APP, format: FORMAT, createdAt,
-    data: {
-      whiskies: all.whiskies,
-      tastings: all.tastings.filter((t) => !t.draft),
-      tags: all.tags,
-      places: [],
-      photos: [],
-      settings: Object.fromEntries(all.settings.filter(({ key }) => KEPT_SETTINGS.includes(key)).map(({ key, value }) => [key, value])),
-    },
-  };
-  return new File([JSON.stringify(body, null, 1)], `whisky-note-${dayStamp()}.json`, { type: 'application/json' });
-}
+const isSaved = (tasting) => !tasting.draft;
+const usedPhotos = ({ tastings, photos }) => {
+  const used = new Set(tastings.filter(isSaved).flatMap((t) => t.photoIds));
+  return photos.filter((photo) => used.has(photo.id));
+};
 
 const dayStamp = () => {
   const d = new Date();
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 };
+
+// 백업에 들어갈 사진 { count, bytes }
+export async function photoStats() {
+  const photos = usedPhotos(await readAll(STORES));
+  return { count: photos.length, bytes: photos.reduce((sum, { blob, thumb }) => sum + blob.size + thumb.size, 0) };
+}
+
+export async function makeBackup({ withPhotos }) {
+  const all = await readAll(STORES);
+  const photos = withPhotos ? usedPhotos(all) : [];
+  const body = new Blob([JSON.stringify({
+    app: APP, format: FORMAT, createdAt: new Date().toISOString(),
+    data: {
+      whiskies: all.whiskies,
+      tastings: all.tastings.filter(isSaved),
+      tags: all.tags,
+      places: [],
+      photos: photos.map(({ blob, thumb, ...rest }) => rest),
+      settings: Object.fromEntries(all.settings.filter(({ key }) => KEPT_SETTINGS.includes(key)).map(({ key, value }) => [key, value])),
+    },
+  }, null, 1)]);
+  const name = `whisky-note-${dayStamp()}`;
+  if (photos.length === 0) return new File([body], `${name}.json`, { type: 'application/json' });
+  const parts = await zipParts([
+    ['backup.json', body],
+    ...photos.flatMap(({ id, blob, thumb }) => [[`photos/${id}.jpg`, blob], [`photos/${id}-small.jpg`, thumb]]),
+  ]);
+  return new File(parts, `${name}.zip`, { type: 'application/zip' });
+}
 
 /* ---------- 읽고 검사하기 ---------- */
 
@@ -101,7 +126,7 @@ const tasting = (v) => {
   object(v);
   need(v.draft === false);
   return {
-    photoIds: list(id, 1000)(v.photoIds), id: id(v.id), whiskyId: id(v.whiskyId), drankAt: drankAt(v.drankAt),
+    photoIds: unique(list(id, 100)(v.photoIds), (x) => x), id: id(v.id), whiskyId: id(v.whiskyId), drankAt: drankAt(v.drankAt),
     place: nullable(place)(v.place), preference: nullable(integer(1, 10))(v.preference),
     oneLiner: text(2000)(v.oneLiner), review: text(50000)(v.review), color: nullable(id)(v.color),
     tags: unique(list(pickedTag, 1000)(v.tags), (t) => t.tagId),
@@ -115,18 +140,47 @@ const tag = (v) => {
   return { id: id(v.id), name: text(100, 1)(v.name), hidden: v.hidden, createdAt: time(v.createdAt), updatedAt: time(v.updatedAt) };
 };
 
+const wall = (v) => { need(typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v) && !Number.isNaN(Date.parse(`${v}Z`))); return v; };
+
+const photo = (v) => ({
+  id: id(object(v).id), width: integer(1, 20000)(v.width), height: integer(1, 20000)(v.height),
+  takenAt: nullable(wall)(v.takenAt), createdAt: time(v.createdAt),
+});
+
+// 사진 정보에 ZIP 안의 파일을 붙인다. JPEG가 아니거나 빠졌으면 거절한다.
+async function attach(row, files) {
+  const [blob, thumb] = [files.get(`photos/${row.id}.jpg`), files.get(`photos/${row.id}-small.jpg`)];
+  for (const file of [blob, thumb]) {
+    need(file);
+    const head = new Uint8Array(await file.slice(0, 3).arrayBuffer());
+    need(head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff);
+  }
+  return { ...row, blob, thumb };
+}
+
 const completed = (v) => ({ ids: list(id)(object(v).ids), at: time(v.at) });
 
-const SETTINGS = { homeSort: text(30), guide: (v) => { need(typeof v === 'boolean'); return v; }, wishlist: mapOf(id, time), completed: mapOf(text(200, 1), completed) };
+const SETTINGS = { homeSort: text(30), guide: (v) => { need(typeof v === 'boolean'); return v; }, wishlist: mapOf(id, time), completed: mapOf(text(200, 1), completed), hiddenPlaces: list(text(500, 1), 10000) };
 
 // 파일을 검사해서 { createdAt, data }를 돌려준다. 문제가 있으면 BackupError. 기기의 데이터는 건드리지 않는다.
 export async function readBackup(file) {
-  if (file.size > MAX_BYTES) throw new BackupError('파일이 너무 커요. 위스키 노트 백업 파일이 맞는지 확인해 주세요.');
+  let files = null;
+  let body = file;
+  if (await isZip(file)) {
+    try {
+      files = await readZip(file);
+    } catch {
+      throw new BackupError(DAMAGED);
+    }
+    body = files.get('backup.json');
+    if (!body) throw new BackupError('위스키 노트 백업 파일이 아니에요.');
+  }
+  if (body.size > MAX_TEXT) throw new BackupError('파일이 너무 커요. 위스키 노트 백업 파일이 맞는지 확인해 주세요.');
   let raw;
   try {
-    raw = JSON.parse(await file.text());
+    raw = JSON.parse(await body.text());
   } catch {
-    throw new BackupError('읽을 수 없는 파일이에요. 위스키 노트에서 만든 .json 파일을 골라 주세요.');
+    throw new BackupError('읽을 수 없는 파일이에요. 위스키 노트에서 만든 .zip이나 .json 파일을 골라 주세요.');
   }
   if (raw?.app !== APP || !Number.isInteger(raw.format) || raw.format < 1) {
     throw new BackupError('위스키 노트 백업 파일이 아니에요.');
@@ -136,10 +190,15 @@ export async function readBackup(file) {
   }
   const source = object(raw.data);
   const settings = object(source.settings);
+  const photos = [];
+  if (raw.format >= 2) {
+    for (const row of unique(list(photo)(source.photos), (p) => p.id)) photos.push(await attach(row, files ?? new Map()));
+  }
   const data = {
     whiskies: unique(list(whisky)(source.whiskies), (w) => w.id),
     tastings: unique(list(tasting)(source.tastings), (t) => t.id),
     tags: unique(list(tag)(source.tags), (t) => t.id),
+    photos,
     settings: Object.fromEntries(KEPT_SETTINGS.filter((key) => Object.hasOwn(settings, key)).map((key) => [key, SETTINGS[key](settings[key])])),
   };
   const known = new Set(data.whiskies.map((w) => w.id));
@@ -152,6 +211,7 @@ export const summarize = (data) => ({
   whiskies: new Set(data.tastings.map((t) => t.whiskyId)).size,
   tastings: data.tastings.length,
   tags: data.tags.length,
+  photos: data.photos.length,
 });
 
 /* ---------- 복원 ---------- */
@@ -159,16 +219,24 @@ export const summarize = (data) => ({
 const isNewer = (a, b) => (a.updatedAt ?? a.createdAt) > (b.updatedAt ?? b.createdAt);
 
 // mode: 'merge' | 'replace'. 직전 상태를 함께 남겨 undoRestore로 되돌릴 수 있다. 전부 되거나 전혀 안 된다.
+// 사진은 이 기기에 없는 것만 더하고 여기서 지우지 않는다. 직전 상태가 사진을 id로 가리키므로 되돌리면 사진도
+// 돌아온다. 되돌릴 수 없게 된 뒤 주인 없는 사진은 store.js의 sweepPhotos가 치운다.
 export function restore(data, mode) {
   return transaction(STORES, 'readwrite', async (s) => {
-    const before = await readStores(s);
+    const before = await readStores(s, ROWS);
     before.settings = before.settings.filter(({ key }) => key !== SNAPSHOT);
+    const here = new Set(await wait(s.photos.getAllKeys()));
+    data.photos.filter(({ id: key }) => !here.has(key)).forEach((row) => s.photos.put(row));
+    const inFile = new Set(data.photos.map(({ id: key }) => key));
+    // 전부 바꾸기는 파일에 든 사진만, 합치기는 이 기기에 있는 사진도 잇는다
+    const has = (key) => inFile.has(key) || (mode === 'merge' && here.has(key));
+    const tastings = data.tastings.map((t) => ({ ...t, photoIds: t.photoIds.filter(has) }));
     if (mode === 'replace') {
-      STORES.forEach((name) => s[name].clear());
-      for (const name of ['whiskies', 'tastings', 'tags']) data[name].forEach((row) => s[name].put(row));
+      ROWS.forEach((name) => s[name].clear());
+      [['whiskies', data.whiskies], ['tastings', tastings], ['tags', data.tags]].forEach(([name, rows]) => rows.forEach((row) => s[name].put(row)));
       Object.entries(data.settings).forEach(([key, value]) => s.settings.put({ key, value }));
     } else {
-      merge(s, before, data);
+      merge(s, before, { ...data, tastings });
     }
     s.settings.put({ key: SNAPSHOT, value: { at: new Date().toISOString(), stores: before } });
   });
@@ -237,6 +305,7 @@ function merge(s, mine, data) {
     if (!done[key] || stamp.ids.length > done[key].ids.length) done[key] = stamp;
   }
   put('completed', done);
+  put('hiddenPlaces', [...new Set([...(settings.get('hiddenPlaces') ?? []), ...(data.settings.hiddenPlaces ?? [])])]);
 }
 
 // 되돌릴 수 있는 직전 상태 { at } 또는 null
@@ -248,7 +317,7 @@ export const getUndo = async () => {
 export function undoRestore() {
   return transaction(STORES, 'readwrite', async (s) => {
     const { stores } = (await wait(s.settings.get(SNAPSHOT))).value;
-    for (const name of STORES) {
+    for (const name of ROWS) {
       s[name].clear();
       stores[name].forEach((row) => s[name].put(row));
     }
@@ -257,20 +326,22 @@ export function undoRestore() {
 
 /* ---------- 백업한 날 ---------- */
 
-export const markBackedUp = () => transaction('settings', 'readwrite', (s) => {
+export const markBackedUp = (withPhotos) => transaction('settings', 'readwrite', (s) => {
   s.settings.put({ key: 'lastBackup', value: new Date().toISOString() });
+  s.settings.put({ key: 'lastBackupPhotos', value: withPhotos });
 });
 
-// { last: 시각|null, nudge: 권할 말|null }
+// { last: 시각|null, photos: 사진도 넣었는지, nudge: 권할 말|null }
 export async function backupStatus() {
-  const { tastings, settings } = await readAll();
-  const last = settings.find(({ key }) => key === 'lastBackup')?.value ?? null;
-  const saved = tastings.filter((t) => !t.draft);
+  const { tastings, settings } = await readAll(['tastings', 'settings']);
+  const valueOf = (name) => settings.find(({ key }) => key === name)?.value;
+  const last = valueOf('lastBackup') ?? null;
+  const saved = tastings.filter(isSaved);
   const fresh = last ? saved.filter((t) => t.createdAt > last).length : saved.length;
   let nudge = null;
   if (!last && fresh > 0) nudge = '아직 백업한 적이 없어요. 파일로 한 번 남겨 두면 안심이에요.';
   else if (last && fresh >= NUDGE_AFTER) nudge = `마지막 백업 뒤로 기록이 ${fresh}건 늘었어요.`;
-  return { last, nudge };
+  return { last, photos: valueOf('lastBackupPhotos') ?? true, nudge };
 }
 
 /* ---------- 엑셀용 CSV ---------- */
@@ -287,15 +358,15 @@ export async function makeCsv() {
   const all = await readAll();
   const tags = tagMap(all.tags);
   const whiskies = new Map(all.whiskies.map((w) => [w.id, w]));
-  const rows = all.tastings.filter((t) => !t.draft).sort((a, b) => a.drankAt.at.localeCompare(b.drankAt.at)).map((t) => {
+  const rows = all.tastings.filter(isSaved).sort((a, b) => a.drankAt.at.localeCompare(b.drankAt.at)).map((t) => {
     const w = whiskies.get(t.whiskyId);
     return [
       w.name, w.type, w.region, w.abv, toWallInput(t.drankAt).replace('T', ' '), t.drankAt.timeZone, t.place?.name, t.preference,
       t.tags.map(({ tagId, intensity }) => `${tagName(tags, tagId)}${intensity === null ? '' : ` ${intensity}`}`).join(', '),
-      colorName(t.color), t.oneLiner, t.review,
+      colorName(t.color), t.oneLiner, t.review, t.photoIds.length,
     ];
   });
-  const header = ['위스키', '종류', '지역', '도수', '마신 시각', '시간대', '장소', '선호도', '태그와 강도', '색', '한줄평', '후기'];
+  const header = ['위스키', '종류', '지역', '도수', '마신 시각', '시간대', '장소', '선호도', '태그와 강도', '색', '한줄평', '후기', '사진 수'];
   // 앞의 BOM은 엑셀이 한글을 UTF-8로 읽게 한다.
   const body = `\uFEFF${[header, ...rows].map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
   return new File([body], `whisky-note-${dayStamp()}.csv`, { type: 'text/csv' });

@@ -1,68 +1,78 @@
 // 서비스 워커. 앱 파일을 한 묶음으로 저장해 오프라인에서도 열리게 한다.
 //
 // 아래 VERSION과 FILES는 `python3 tools/update_sw.py`가 채운다. 손으로 고치지 말 것.
+// FILES는 { 파일: 내용의 SHA-256 앞부분 }.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = 'c7cea688a5fe';
-const FILES = [
-  "index.html",
-  "manifest.webmanifest",
-  "bottles/index.json",
-  "data/details.json",
-  "data/whiskies.json",
-  "css/base.css",
-  "css/components.css",
-  "css/dict.css",
-  "css/record.css",
-  "css/screens.css",
-  "css/tokens.css",
-  "js/app.js",
-  "js/backup.js",
-  "js/components/bars.js",
-  "js/components/bottle.js",
-  "js/components/celebrate.js",
-  "js/components/color-picker.js",
-  "js/components/dict-list.js",
-  "js/components/dict-picker.js",
-  "js/components/dict-row.js",
-  "js/components/facts.js",
-  "js/components/field-error.js",
-  "js/components/glass.js",
-  "js/components/guide.js",
-  "js/components/intensity.js",
-  "js/components/preference.js",
-  "js/components/price.js",
-  "js/components/tag-adder.js",
-  "js/components/tag-list.js",
-  "js/components/tag-picker.js",
-  "js/components/whisky-fields.js",
-  "js/components/whisky-name.js",
-  "js/db.js",
-  "js/dict.js",
-  "js/dom.js",
-  "js/format.js",
-  "js/progress.js",
-  "js/router.js",
-  "js/screens/backup.js",
-  "js/screens/dict-group.js",
-  "js/screens/dict-info.js",
-  "js/screens/dict.js",
-  "js/screens/home.js",
-  "js/screens/more.js",
-  "js/screens/record.js",
-  "js/screens/simple.js",
-  "js/screens/tags.js",
-  "js/screens/tasting.js",
-  "js/screens/whisky.js",
-  "js/screens/wish.js",
-  "js/store.js",
-  "js/tags.js",
-  "js/toast.js",
-  "icons/apple-touch-icon.png",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/icon-maskable-512.png"
-];
+const VERSION = '13635d2ac55b';
+const FILES = {
+  "index.html": "768f221c32b8fad9",
+  "manifest.webmanifest": "f7480668200c31a4",
+  "bottles/index.json": "f9cf52bb037434a9",
+  "data/details.json": "d7870fca6f27dc35",
+  "data/whiskies.json": "66b32fae85b718f9",
+  "css/base.css": "b29044fc196a0401",
+  "css/components.css": "5b409ac315aefe71",
+  "css/dict.css": "742f5f3d13c0360f",
+  "css/photo.css": "b79496add870abe6",
+  "css/record.css": "e57c25cf53db049f",
+  "css/screens.css": "e6eb3d4cd329f3c6",
+  "css/tokens.css": "0f8f7806600967d0",
+  "js/app.js": "9d46e93a903ba3db",
+  "js/backup.js": "84d48485bb6b5cb4",
+  "js/components/bars.js": "5ea3d7240c4f8012",
+  "js/components/bottle.js": "94bece5b3b3ef07e",
+  "js/components/celebrate.js": "3b9908cfb6e81ec6",
+  "js/components/color-picker.js": "e2c73eddda24def2",
+  "js/components/dict-list.js": "008064279be29b79",
+  "js/components/dict-picker.js": "ec19290d39fe2888",
+  "js/components/dict-row.js": "77ca11b6afb385fd",
+  "js/components/facts.js": "96ee093159ca66a1",
+  "js/components/field-error.js": "d662b8a1608ee5ab",
+  "js/components/glass.js": "a22255f24da2c132",
+  "js/components/guide.js": "ca61df31d965ea51",
+  "js/components/intensity.js": "7879bfb5687bc368",
+  "js/components/photo-field.js": "c682cf9b49dd6832",
+  "js/components/photo-img.js": "c84389bf4a000ca6",
+  "js/components/photo-viewer.js": "e5b427da208429b6",
+  "js/components/place-field.js": "c7ec419376a266e8",
+  "js/components/preference.js": "f7735e27144466c6",
+  "js/components/price.js": "3de1aebf790f85a5",
+  "js/components/tag-adder.js": "bbd83f70344f4249",
+  "js/components/tag-list.js": "c8f2264af1e486f6",
+  "js/components/tag-picker.js": "85e013423d6901c2",
+  "js/components/time-field.js": "4158706f4b8da8ba",
+  "js/components/whisky-fields.js": "49d6fe7a7897f79f",
+  "js/components/whisky-name.js": "40712f0e2258ca2d",
+  "js/db.js": "3ddda1ac91838a12",
+  "js/dict.js": "d30975fb82d71d37",
+  "js/dom.js": "e59323e21153c120",
+  "js/format.js": "be4b8371c798a999",
+  "js/photo.js": "6ac3626ed934d07c",
+  "js/places.js": "e26c5555132745eb",
+  "js/progress.js": "620753d3977bc4f0",
+  "js/router.js": "284d53ca067eb34f",
+  "js/screens/backup.js": "8abcc2889df35469",
+  "js/screens/dict-group.js": "b429373d109968f1",
+  "js/screens/dict-info.js": "866e444f2189a6ce",
+  "js/screens/dict.js": "1b8b52169e48cb6c",
+  "js/screens/home.js": "d13fc9d5632406e1",
+  "js/screens/more.js": "2cf28b8a4ce4c46c",
+  "js/screens/record.js": "e185c75045012795",
+  "js/screens/simple.js": "90ef84168968edc7",
+  "js/screens/tags.js": "b11257e09020422b",
+  "js/screens/tasting.js": "d5c89b6c56d52d7a",
+  "js/screens/whisky.js": "86e3b54e3b51d62d",
+  "js/screens/wish.js": "9c5e53a3c6a4a356",
+  "js/store.js": "f48e994380008ddb",
+  "js/tags.js": "d375c30548d2c0e1",
+  "js/toast.js": "00027eafd5833ddb",
+  "js/zip.js": "ef03b6fd29a095e7",
+  "icons/apple-touch-icon.png": "81bb0900f9612207",
+  "icons/icon-192.png": "656970eba71c456e",
+  "icons/icon-512.png": "100fb1ffafb65be3",
+  "icons/icon-maskable-512.png": "1134a51cfc143c9c"
+};
 /* generated:end */
 
 // 이름 앞부분: 같은 github.io 도메인의 다른 프로젝트 캐시를 건드리지 않기 위한 구분.
@@ -73,10 +83,22 @@ const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const SCOPE = new URL(self.registration.scope);
 
 self.addEventListener('install', (event) => {
-  // cache: 'reload' → 브라우저 HTTP 캐시에 남은 옛 파일이 섞이지 않게 서버에서 새로 받는다.
-  event.waitUntil(caches.open(APP_CACHE).then((cache) =>
-    cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(APP_CACHE);
+    await Promise.all(Object.entries(FILES).map(([file, hash]) => install(cache, file, hash)));
+  })());
 });
+
+// 배포하는 도중이거나 CDN에 옛 파일이 남아 있으면 새 sw.js와 옛 파일이 함께 올 수 있다. 그대로 저장하면
+// 다음 배포까지 섞인 채 남으므로 내용을 확인하고, 다르면 설치를 그만둔다. 브라우저가 나중에 다시 시도한다.
+async function install(cache, file, hash) {
+  const response = await fetch(new Request(file, { cache: 'reload' })); // 브라우저 HTTP 캐시도 건너뛴다
+  if (!response.ok) throw new Error(`${file}: ${response.status}`);
+  const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+  const actual = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  if (!actual.startsWith(hash)) throw new Error(`${file}: 아직 새 파일이 아니다`);
+  await cache.put(file, response);
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -105,7 +127,7 @@ self.addEventListener('fetch', (event) => {
   const path = url.pathname.slice(SCOPE.pathname.length);
   if (request.mode === 'navigate') {
     if (path === '' || path === 'index.html') event.respondWith(cacheFirst(APP_CACHE, 'index.html'));
-  } else if (FILES.includes(path) || path.startsWith('bottles/')) {
+  } else if (Object.hasOwn(FILES, path) || path.startsWith('bottles/')) {
     event.respondWith(cacheFirst(APP_CACHE, request)); // 병 이미지는 처음 볼 때 저장된다
   }
 });

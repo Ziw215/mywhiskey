@@ -9,10 +9,10 @@ import tarfile
 
 from playwright.sync_api import expect
 
-from test_stage1 import ROOT, XSS, add, fill, heading, main, names, rows, save, shot, until
+from test_stage1 import ROOT, XSS, add, fill, heading, main, names, rows, save, set_wall, shot, until
 
 TESTS = []
-DEPLOYED = ["9141410", "df831f3", "42ae412", "e121550", "883da42"]  # 지금까지 배포한 버전
+DEPLOYED = ["9141410", "df831f3", "42ae412", "e121550", "883da42", "85f25d6"]  # 지금까지 배포한 버전
 
 # 배포한 기본 태그 id. 기록이 가리키므로 여기 있는 것은 절대 없어지면 안 된다.
 FROZEN_TAGS = """
@@ -181,10 +181,10 @@ def 태그를_찾고_직접_추가한다(page, site):
     page.goto(site.url + "#/record")
     fill(page, "동네 위스키")
     page.fill("#tag-search", "ㅂㄴㄹ")
-    expect(page.locator(".chips .chip").first).to_have_text("바닐라향")
+    expect(page.locator(".tag-adder .chip").first).to_have_text("바닐라향")
     page.fill("#tag-search", "비누향")
     page.click("text=‘비누향’ 새 태그로 추가")
-    expect(page.locator('.chips [aria-pressed="true"]')).to_have_text("비누향")
+    expect(page.locator('.tag-adder .chips [aria-pressed="true"]')).to_have_text("비누향")
     rate(page, "비누향", 4)
     page.fill("#tag-search", "사과 향")  # 띄어쓰기만 다르면 기본 태그
     assert page.locator(".chip--add").count() == 0
@@ -197,7 +197,7 @@ def 태그를_찾고_직접_추가한다(page, site):
     # 다음 기록에서 다시 쓴다. 같은 이름은 또 생기지 않는다
     page.goto(site.url + "#/record")
     fill(page, "다른 위스키")
-    page.locator(".chips .chip", has_text="비누향").click()
+    page.locator(".tag-adder .chip", has_text="비누향").click()
     page.fill("#tag-search", XSS[:20])
     page.locator(".chip--add").click()
     save(page)
@@ -222,7 +222,7 @@ def 태그를_찾고_직접_추가한다(page, site):
     expect(page.locator(".shelf__line").last).to_have_text("세탁비누향, 사과향")
     page.goto(site.url + "#/record")
     heading(page, "기록하기")
-    expect(page.locator(".chips .chip", has_text="세탁비누향")).to_have_count(0)
+    expect(page.locator(".tag-adder .chip", has_text="세탁비누향")).to_have_count(0)
     page.fill("#tag-search", "세탁비누향")  # 다시 적으면 되살아난다
     page.locator(".chip--add").click()
     expect(page.locator('.intensity__panel[aria-label="세탁비누향 강도"]')).to_be_visible()
@@ -336,7 +336,7 @@ def 가이드의_뒤로가기와_끄기와_중간_저장(page, site):
     fill(page, "시각 확인")
     next_(page)
     page.click('.stepper >> text="마무리"')
-    page.fill("#wall", "2099-01-01T00:00")
+    set_wall(page, "2099-01-01T00:00")
     page.click('.stepper >> text="향"')
     save(page)
     step_now(page, "마무리")
@@ -401,7 +401,7 @@ def 백업하고_전부_바꾸기로_복원한다(page, site):
     assert re.fullmatch(r"whisky-note-\d{4}-\d\d-\d\d\.json", got.suggested_filename)
     raw = open(got.path(), encoding="utf-8").read()
     data = json.loads(raw)
-    assert data["app"] == "whisky-note" and data["format"] == 1 and data["createdAt"] and set(data["data"]) == {"whiskies", "tastings", "tags", "places", "photos", "settings"}
+    assert data["app"] == "whisky-note" and data["format"] == 2 and data["createdAt"] and set(data["data"]) == {"whiskies", "tastings", "tags", "places", "photos", "settings"}
     before = everything(page)
     expect(page.get_by_text("마지막 백업:")).to_be_visible()
     expect(page.locator(".more__nudge")).to_be_hidden()
@@ -415,7 +415,7 @@ def 백업하고_전부_바꾸기로_복원한다(page, site):
     expect(page.locator('input[value="merge"]')).to_be_checked()
     page.check('input[value="replace"]')
     page.click('.restore >> text="전부 바꾸기" >> nth=-1')
-    expect(page.locator(".restore [role=alert]")).to_contain_text("위스키 3종, 기록 3건을 지우고")
+    expect(page.locator(".restore [role=alert]:visible")).to_contain_text("위스키 3종, 기록 3건을 지우고")
     shot(page, "21-restore-replace")
     assert len(rows(page, "tastings")) == 3  # 아직 그대로
     page.click("text=네, 전부 바꿀게요")
@@ -486,7 +486,7 @@ def 이상한_파일은_거절하고_아무것도_바꾸지_않는다(page, site
     cases = {
         "읽을 수 없는": [b"", b"\x89PNG", json.dumps(good).encode()[:-40]],
         "백업 파일이 아니에요": [[], None, {"hello": 1}, {**good, "app": "other"}, {**good, "format": "1"}],
-        "더 새로운 버전": [{**good, "format": 2}],
+        "더 새로운 버전": [{**good, "format": 3}],
         "손상": [
             {**good, "data": None}, {**good, "createdAt": "어제"},
             edit("tastings", preference=11), edit("tastings", preference=0), edit("tastings", whiskyId="none"), edit("tastings", oneLiner=None),

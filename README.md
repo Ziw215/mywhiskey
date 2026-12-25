@@ -11,6 +11,7 @@ python3 tests/test_stage1.py         # Playwright, Pillow 필요. 뒤에 폴더�
 python3 tests/test_stage1_5.py       # 옛 커밋을 꺼내 업그레이드도 확인하므로 git 기록이 필요
 python3 tests/test_dict.py           # 사전 (위와 같음)
 python3 tests/test_stage2.py         # 태그, 가이드, 백업 (위와 같음)
+python3 tests/test_stage3.py         # 사진, 시간, 장소, 새 버전 설치
 ```
 
 **앱 파일(css, js, icons, bottles, data/*.json, index.html)을 고치면 커밋 전에 꼭 실행하세요.**
@@ -19,7 +20,7 @@ python3 tests/test_stage2.py         # 태그, 가이드, 백업 (위와 같음)
 python3 tools/update_sw.py
 ```
 
-`sw.js`의 버전과 파일 목록이 갱신됩니다. 빠뜨리면 이미 설치한 사람에게 새 버전이 가지 않습니다(테스트가 잡아냄).
+`sw.js`의 버전과 파일 목록이 갱신됩니다. 빠뜨리면 이미 설치한 사람에게 새 버전이 가지 않거나, 파일 해시가 달라 설치가 거절됩니다(테스트가 잡아냄).
 개발 중 옛 파일이 보이면 개발자 도구의 Application > Service Workers > Bypass for network를 켜세요.
 
 ## 구조
@@ -27,7 +28,7 @@ python3 tools/update_sw.py
 ```
 index.html            껍데기, 보안 정책(CSP)
 sw.js                 오프라인 캐시와 업데이트
-css/                  tokens(색·글꼴) → base → components → screens, dict(사전), record(기록 폼, 백업)
+css/                  tokens(색·글꼴) → base → components → screens, dict(사전), record(기록 폼, 백업), photo(사진, 시간, 장소)
 js/app.js             시작점, 화면 목록, 서비스 워커 등록
 js/router.js          해시 라우팅, 뒤로가기
 js/db.js              IndexedDB 스키마와 마이그레이션
@@ -35,6 +36,9 @@ js/dict.js            사전 읽기, 이름·초성 검색, 같은 위스키 찾
 js/progress.js        사전의 분류, 진행도, 다 모은 기록, 축하할 일 고르기
 js/tags.js            기본 태그와 술 색
 js/backup.js          백업, 복원, CSV
+js/zip.js             압축하지 않는 ZIP 쓰기와 읽기
+js/photo.js           사진 줄이기, 촬영 시각 읽기
+js/places.js          전에 쓴 장소 추천
 js/store.js           데이터 읽기·쓰기 규칙. 화면은 이것만 통해 데이터에 접근
 js/format.js          시각, 이름 비교
 js/dom.js             h() 요소 만들기, 아이콘
@@ -56,17 +60,20 @@ tools/                update_sw.py, make_icons.py
 | whiskies | `id, name, aliases[], type, region, age, abv, source('user'\|'dict'), dictId, createdAt, updatedAt`(2단계 전에 만든 행에는 updatedAt이 없음) |
 | tastings | `id, whiskyId, drankAt, place, tags[{tagId,intensity}], preference, oneLiner, review, color, photoIds[], draft, createdAt, updatedAt` |
 | tags | 직접 추가한 태그만: `id('tag-…'), name, hidden, createdAt, updatedAt`. 기본 태그는 `js/tags.js` |
-| photos, places | 정의만 있음(3단계) |
-| settings | `key, value`. `homeSort`, `guide`(true/false, 정하지 않았으면 없음), `lastBackup`, `beforeRestore`(복원 직전 상태), `wishlist { <사전 id>: 담은 시각 }`, `completed { <분류 key>: { ids, at } }` |
+| photos | `id('photo-…'), blob(긴 변 1600px JPEG), thumb(320px), width, height, takenAt('YYYY-MM-DDTHH:mm'\|null), createdAt` |
+| places | 쓰지 않음. 장소는 기록에서 셉니다 |
+| settings | `key, value`. `homeSort`, `guide`(true/false, 정하지 않았으면 없음), `lastBackup`, `lastBackupPhotos`, `beforeRestore`(복원 직전 상태), `orphans`(곧 치울 사진), `hiddenPlaces`(추천에서 숨긴 장소), `wishlist { <사전 id>: 담은 시각 }`, `completed { <분류 key>: { ids, at } }` |
 
 - `drankAt`: `{ at(UTC ISO), offsetMinutes, timeZone }`. 화면에는 마신 곳의 시각을 보여 줍니다.
-- `place`: `{ name, lat, lng }` 또는 `null`.
+- `place`: `{ name, lat, lng }` 또는 `null`. 위치는 쓰지 않으므로 `lat`, `lng`는 늘 `null`입니다.
+- `photoIds`: 첫 번째가 대표 사진입니다. 6장까지.
 - 미입력은 `null`, 빈 배열, 빈 문자열(`oneLiner`, `review`)입니다. 0을 쓰지 않습니다.
 - 태그 강도(1~10, 안 고르면 `null`)는 얼마나 강한가, 선호도는 얼마나 좋았나입니다. 완전히 별개이고 서로 계산에 쓰지 않습니다.
 - `color`는 `js/tags.js`의 색 id 또는 `null`입니다.
 - 위스키 id: 사전 항목은 `glenfiddich-12` 같은 고정 slug, 사용자가 추가한 것은 `user-…`.
 - 쓰던 내용은 `draft: true`인 tastings 행이며 `form`에 입력값이 들어 있습니다. 통계나 백업에서는 `draft`를 걸러야 합니다.
 - 마지막 기록을 지워도 위스키 행은 남습니다. "마신 위스키"는 기록이 있는 것만 뜻합니다.
+- 사진은 기록을 지워도 바로 지우지 않습니다. 기록, 초안, 복원 직전 상태 어디서도 가리키지 않은 지 10분이 지나면 앱을 열 때 치웁니다(`sweepPhotos`).
 - 구조 변경은 `js/db.js`의 `MIGRATIONS` 끝에 함수를 추가합니다. 기존 항목은 고치지 않습니다.
 
 ## 태그
@@ -76,10 +83,12 @@ tools/                update_sw.py, make_icons.py
 
 ## 백업 파일
 
-`{ app: "whisky-note", format: 1, createdAt, data: { whiskies, tastings, tags, places, photos, settings } }` 모양의 JSON입니다. 초안은 넣지 않습니다.
+내용은 `{ app: "whisky-note", format: 2, createdAt, data: { whiskies, tastings, tags, places, photos, settings } }` 모양의 JSON입니다. 초안은 넣지 않습니다.
 
+- 글만 백업하면 이 JSON 그대로(`.json`), 사진까지 넣으면 압축하지 않은 ZIP(`.zip`) 안에 `backup.json`, `photos/<id>.jpg`, `photos/<id>-small.jpg`로 담습니다.
+- 형식 1(사진이 생기기 전)도 계속 복원됩니다.
 - 저장하는 필드를 늘리면 `js/backup.js`의 검사 함수에도 더해야 합니다. 거기에 없는 필드는 복원할 때 버려집니다.
-- 옛 앱이 읽을 수 없게 바뀌면 `FORMAT`을 올리고 옛 형식을 읽는 길을 남깁니다. 사진과 장소(3단계)가 여기에 해당합니다.
+- 옛 앱이 읽을 수 없게 바뀌면 `FORMAT`을 올리고 옛 형식을 읽는 길을 남깁니다.
 - 합치기는 같은 id면 `updatedAt`이 최신인 쪽을 남기고, id가 달라도 같은 위스키와 같은 이름의 태그는 하나로 모읍니다.
 
 ## 사전
@@ -115,7 +124,7 @@ tools/                update_sw.py, make_icons.py
 1. **뼈대, 기록 저장, 마신 위스키**
    - 1.5단계: **사전에서 이름 가져오기**
    - 사전 개편: **분류별 진행도, 위스키 정보, 위시리스트**
-2. **태그별 강도, 색, 단계별 가이드, 후기, 백업·복원** (현재)
-3. 사진, 시간·위치 추천
+2. **태그별 강도, 색, 단계별 가이드, 후기, 백업·복원**
+3. **사진, 마신 시간, 전에 쓴 장소 추천, 사진 백업** (현재). 위치 권한과 GPS는 쓰지 않기로 했습니다.
 4. 사전 내용 채우기(역사, 맛, 가격대)
 5. 기록 비교, 취향 요약
