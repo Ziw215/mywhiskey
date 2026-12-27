@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~7차 묶음 119종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~8차 묶음 119종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -492,3 +492,67 @@
 | indri-trini |  |  |  |  |  | 국내 '인드리 싱글몰트 위스키' 69,000원을 봤으나 제품 페이지가 비어 있어 용량과 트리니 여부를 확인 못 함. |
 
 - 기원 3종 가격: 상품 설명의 "최저"에는 면세점 가격이 섞일 수 있어, 화면의 매장 판매가(112,000 / 103,000 / 129,000원)로 바꿨습니다.
+
+## 8차 묶음: 마지막 빈칸
+
+2026년 12월 27일에 확인했습니다. 빈 칸은 이번에 바뀐 것이 없다는 뜻입니다.
+
+- **가격**: basis "데일리샷 매장 판매가"는 화면에 표시된 국내 매장 가격입니다. 여러 매장이 보이면 범위로 적었습니다. 페이지 설명의 "최저"에는 면세점 가격이 섞인 경우가 있어(러셀 리저브 라이에서 확인) 쓰지 않았습니다. 면세점, 해외직구, 큰 할인 표시가 붙은 가격은 뺐습니다.
+- **가격 날짜**: 웹 도구 사본의 날짜나 픽업 예정일, 둘 다 없으면 확인일입니다.
+- **맛**: 데일리샷 상품 페이지는 향·맛·여운이 나뉘어 있습니다.
+
+| 기호 | 페이지 |
+|---|---|
+| 8-1 | https://dailyshot.co/m/item/3194 |
+| 8-2 | https://dailyshot.co/m/search/result?q=%EB%B0%9C%EB%A0%8C%ED%83%80%EC%9D%B8%2017%EB%85%84 |
+| 8-3 | https://dailyshot.co/m/item/3196 |
+| 8-4 | https://en.wikipedia.org/wiki/Bulleit_Bourbon |
+| 8-5 | https://dailyshot.co/m/item/3229 |
+| 8-6 | https://dailyshot.co/m/item/3280?item=556230 |
+| 8-7 | https://dailyshot.co/m/item/2981 |
+| 8-8 | https://dailyshot.co/m/item/24561?item=546205 |
+| 8-9 | https://dailyshot.co/m/item/24779?item=570046 |
+| 8-10 | https://dailyshot.co/m/search/result?q=%EC%9D%B4%EA%B8%80%EB%A0%88%EC%96%B4 |
+| 8-11 | https://dailyshot.co/m/item/4312 |
+| 8-12 | https://dailyshot.co/m/item/8622?item=506458 |
+| 8-13 | https://dailyshot.co/m/item/3501?item=552384 |
+| 8-14 | https://dailyshot.co/m/item/13697 |
+| 8-15 | https://dailyshot.co/m/item/3201?item=491677 |
+| 8-16 | https://en.wikipedia.org/wiki/Jameson_Irish_Whiskey |
+| 8-17 | https://dailyshot.co/m/item/5296 |
+| 8-18 | https://en.wikipedia.org/wiki/Teeling_Distillery |
+| 8-19 | https://dailyshot.co/m/search/result?q=%EC%9D%BC%EB%9D%BC%EC%9D%B4%EC%A0%80%20%ED%81%AC%EB%A0%88%EC%9D%B4%EA%B7%B8 |
+| 8-20 | https://dailyshot.co/m/item/19596?item=411757 |
+| 8-21 | https://en.wikipedia.org/wiki/Blanton%27s |
+| 8-22 | https://dailyshot.co/m/item/10300 |
+| 8-23 | https://dailyshot.co/m/item/10431 |
+| 8-24 | https://dailyshot.co/m/item/3509?item=192119 |
+| 8-25 | https://dailyshot.co/m/item/10900?item=548220 |
+
+| id | 향 | 맛 | 끝맛 | 역사 | 가격 (기준일) | 메모 |
+|---|---|---|---|---|---|---|
+| singleton-dufftown-12 |  |  |  |  | 8-1, 1곳 (2026-12-02) |  |
+| ballantines-17 |  |  |  |  | 8-2, 1곳 (2026-12-21) | 700ml로 적힌 상품만. 면세점과 17% 할인가, 구형은 제외. |
+| famous-grouse |  |  |  |  | 8-3, 1곳 (2026-11-27) | 품절 표시된 34,900원은 제외. |
+| bulleit-bourbon |  |  |  | 8-4 | 8-5, 1곳 (2026-12-02) |  |
+| knob-creek-9 |  |  |  |  | 8-6, 1곳 (2026-12-27) | 국내 이름은 '납 크릭'. 설명에 9년 숙성 원액이라고 적힘. |
+| suntory-kakubin |  |  | 8-7 |  |  |  |
+| nikka-from-the-barrel |  |  | 8-8 |  |  |  |
+| weller-special-reserve |  |  |  |  | 8-9, 1곳 (2026-12-25) | 면세점 가격 제외. 국내 도수 45%. |
+| eagle-rare-10 |  |  |  |  | 8-10, 1곳 (2026-12-25) | 700ml로 적힌 상품만. 750ml 매장가는 127,000원. |
+| glenfarclas-15 |  |  |  |  | 8-11, 1곳 (2026-12-18) |  |
+| port-charlotte-10 |  |  |  |  | 8-12, 1곳 (2026-12-27) |  |
+| kilchoman-machir-bay |  |  |  |  | 8-13, 1곳 (2026-12-22) | 혜택가 106,900원은 제외. CS는 다른 제품. |
+| glen-scotia-victoriana |  |  |  |  | 8-14, 1곳 (2026-11-24) | 국내 이름은 '글렌스코샤 빅토리아나 CS', 54.2%. 잔 세트와 구형 제외. |
+| glenkinchie-12 |  |  |  |  | 8-15, 1곳 (2026-12-26) | 10% 할인가 107,900원은 제외. |
+| jameson-black-barrel |  |  |  | 8-16 |  |  |
+| green-spot |  |  |  |  |  | 데일리샷에서 '그린스팟', '그린 스팟' 모두 검색 결과 없음. |
+| redbreast-15 |  |  |  |  | 8-17, 1곳 (2026-12-05) |  |
+| teeling-small-batch |  |  |  | 8-18 |  |  |
+| elijah-craig-small-batch |  |  |  |  | 8-19, 1곳 (2026-12-27) | 700ml로 적힌 상품만. 잔 세트 제외. 사본 날짜가 없어 확인일 기준. |
+| wild-turkey-rare-breed |  |  | 8-20 |  |  |  |
+| blantons-original |  |  |  | 8-21 |  | 소유 관계는 출처 안에서도 엇갈려 쓰지 않음. |
+| rittenhouse-rye-bottled-in-bond |  |  |  |  | 8-22, 1곳 (2026-12-27) | 국내 페이지에 '보틀드 인 본드' 표기는 없으나 이름과 50%가 같음. |
+| nikka-miyagikyo |  |  |  |  | 8-23, 1곳 (2026-12-24) | 해외직구와 19% 할인가 제외. |
+| amrut-fusion |  |  |  |  | 8-24, 1곳 (2026-12-27) | 30% 할인가 108,900원은 제외. |
+| indri-trini |  |  | 8-25 |  | 8-25, 1곳 (2026-12-27) | 페이지에 '트리니' 표기는 없으나 세 가지 통 숙성, 46%가 같아 같은 제품으로 봄. |
