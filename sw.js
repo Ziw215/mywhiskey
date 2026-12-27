@@ -4,7 +4,7 @@
 // FILES는 { 파일: 내용의 SHA-256 앞부분 }.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = 'c17e65ef8403';
+const VERSION = 'f94671a8f291';
 const FILES = {
   "index.html": "d1f62d08ff3aad37",
   "manifest.webmanifest": "8bcd03bd44a60881",
