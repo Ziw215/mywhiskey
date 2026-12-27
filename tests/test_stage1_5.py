@@ -34,33 +34,6 @@ def pick(page, text, option):
 
 
 @test
-def 사전_데이터가_올바르다(page, site):
-    data = json.loads((ROOT / "data/whiskies.json").read_text())
-    items = data["whiskies"]
-    assert isinstance(data["version"], int) and 45 <= len(items) <= 60, len(items)
-    assert len({i["id"] for i in items}) == len(items)
-    sources = (ROOT / "data/SOURCES.md").read_text()
-    for i in items:
-        assert set(i) == {"id", "name", "nameEn", "aliases", "type", "region", "age", "abv"}, i
-        assert all(isinstance(i[k], str) and i[k].strip() for k in ("id", "name", "nameEn", "type", "region")), i
-        assert i["id"] == i["id"].lower() and i["id"].replace("-", "").isalnum() and i["id"].isascii(), i
-        assert i["age"] is None or (isinstance(i["age"], int) and 3 <= i["age"] <= 50), i
-        assert i["abv"] is None or 40 <= i["abv"] <= 70, i
-        assert f"| {i['id']} |" in sources, i["id"]
-        # 이름에 연수가 있으면 별칭에도 있어야 한다. 없으면 다른 연수와 섞인다.
-        if i["age"] and str(i["age"]) in i["name"]:
-            # 연수가 하나뿐인 제품은 연수 없는 별칭을 허용한다(다른 연수와 섞일 수 없음)
-            assert i["id"] in {"eagle-rare-single-barrel-select"} or all(str(i["age"]) in n for n in [i["name"], i["nameEn"], *i["aliases"]]), i
-    # 이름·별칭이 서로 다른 두 항목을 가리키지 않는다
-    page.goto(site.url)
-    clash = page.evaluate("""async () => {
-      const { dictItems, itemNames, itemByName } = await import('./js/dict.js');
-      return dictItems().flatMap(i => itemNames(i).filter(n => itemByName(n) !== i).map(n => [i.id, n]));
-    }""")
-    assert clash == [], clash
-
-
-@test
 def 한글_영문_별칭_초성으로_찾는다(page, site):
     page.goto(site.url + "#/record")
     page.click("#name")

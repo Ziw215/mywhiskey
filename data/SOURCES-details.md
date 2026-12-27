@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~4차 묶음 57종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~5차 묶음 88종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -158,3 +158,77 @@
 | redbreast-12 | MR | MR | MR | - | 앞 표 | |
 
 페이머스 그라우스와 부시밀스 오리지널은 이번에 확인하지 못했습니다.
+
+## 5차 묶음
+
+2026년 12월 25~27일에 확인했습니다. 추가한 60종 중 내용이 있는 31종입니다. 같은 증류소 제품은 앞 묶음의 증류소 역사를 함께 씁니다. UPROXX 시음은 한 필자의 것입니다. 잭 다니엘스 싱글 배럴의 맛은 도수가 같은 500ml 상품 페이지에서, 가격은 700ml에서 확인했습니다.
+
+| 기호 | 페이지 | 가격 기준일 |
+|---|---|---|
+| BV | https://dailyshot.co/blog/balvenie-lineup-price-guide-5df9af87 | 2026-11-19 |
+| MC | https://dailyshot.co/blog/macallan-lineup-price-guide-54e2879f | 2026-11-19 |
+| GL | https://dailyshot.co/blog/glenlivet-lineup-price-guide-d2d845cf | 2026-11-24 |
+| GM | https://dailyshot.co/blog/glenmorangie-lineup-price-guide-1a889de8 | 2026-12-04 |
+| AB | https://dailyshot.co/blog/ardbeg-lineup-price-guide-12b40ede | 2026-11-23 |
+| LP | https://dailyshot.co/blog/laphroaig-lineup-price-guide-c9ff094d | 2026-11-26 |
+| LG | https://dailyshot.co/blog/lagavulin-lineup-price-guide-9dcd162c | 2026-12-18 |
+| BO | https://dailyshot.co/blog/bowmore-lineup-price-guide-58cb2f29 | 2026-11-27 |
+| TK | https://dailyshot.co/blog/talisker-lineup-price-guide-95f2bf29 | 2026-12-10 |
+| SB | https://dailyshot.co/blog/springbank-lineup-price-guide-f7e28f54 | 2026-11-30 |
+| JW | https://dailyshot.co/blog/johnnie-walker-lineup-price-guide-89f09dd5 | 2026-12-07 |
+| VL | https://dailyshot.co/blog/value-whisky-top5-under-50000-7d06706f | 2026-11-19 |
+| RR | https://dailyshot.co/blog/russells-reserve-lineup-price-guide-8619e0c7 | 2026-12-18 |
+| MM | https://dailyshot.co/blog/makers-mark-lineup-price-guide-f453ef4b | 2026-12-17 |
+| WT | https://dailyshot.co/blog/wild-turkey-lineup-price-guide-bfe3ad67 | 2026-12-07 |
+| JD | https://dailyshot.co/blog/jack-daniels-lineup-price-guide-ce85eb58 | 2026-12-09 |
+| JP | https://dailyshot.co/blog/beginner-japanese-whisky-top5-31cbd804 | 2026-11-24 |
+| KV | https://dailyshot.co/blog/kavalan-lineup-price-guide-db1d6ea0 | 2026-11-20 |
+| J1 | https://dailyshot.co/m/item/4601 | - |
+| EC | https://dailyshot.co/m/item/10770 | - |
+| US | https://uproxx.com/life/best-single-malt-scotch-whisky-under-100-reviewed | - |
+| WJ | https://en.wikipedia.org/wiki/Johnnie_Walker | - |
+| GQ | https://www.gqkorea.co.kr/2025/06/09/%ec%95%84%eb%8a%94-%ec%82%ac%eb%9e%8c%eb%a7%8c-%ec%b0%be%ec%95%84-%eb%a7%88%ec%8b%a4-%ec%88%98-%ec%9e%88%eb%8a%94-%ea%b5%ad%ec%82%b0-%ec%9c%84%ec%8a%a4%ed%82%a4-%ec%b6%94%ec%b2%9c-5/ | - |
+| T1 | https://www.thewhiskyexchange.com/c/40/single-malt-scotch-whisky | - |
+| TI | https://www.thewhiskyexchange.com/c/50/islay-single-malt-scotch-whisky | - |
+| TH | https://www.thewhiskyexchange.com/c/313/highland-single-malt-scotch-whisky | - |
+| TC | https://www.thewhiskyexchange.com/c/316/campbeltown-single-malt-scotch-whisky | - |
+| TL | https://www.thewhiskyexchange.com/c/312/lowland-single-malt-scotch-whisky | - |
+| TE | https://www.thewhiskyexchange.com/c/32/irish-whiskey | - |
+| TJ | https://www.thewhiskyexchange.com/c/35/japanese-whisky | - |
+| TN | https://www.thewhiskyexchange.com/c/317/indian-whisky | - |
+| TA | https://www.thewhiskyexchange.com/c/33/american-whiskey | - |
+| TB | https://www.thewhiskyexchange.com/c/33/american-whiskey?pg=2 | - |
+
+| id | 향 | 맛 | 끝맛 | 역사 | 가격 |
+|---|---|---|---|---|---|
+| balvenie-16-french-oak | - | - | - | - | BV, 1곳 (2026-11-19) |
+| balvenie-21-portwood | - | - | - | - | BV, 1곳 (2026-11-19) |
+| macallan-15-double-cask | - | - | - | - | MC, 1곳 (2026-11-19) |
+| macallan-18-sherry-oak | - | - | - | - | MC, 1곳 (2026-11-19) |
+| glenlivet-18 | - | - | - | GL | GL, 1곳 (2026-11-24) |
+| glenmorangie-lasanta-15 | - | - | - | GM | GM, 1곳 (2026-12-04) |
+| glenmorangie-quinta-ruban-14 | US | US | US | GM | GM, 1곳 (2026-12-04) |
+| ardbeg-uigeadail | - | - | - | AB | AB, 1곳 (2026-11-23) |
+| ardbeg-corryvreckan | - | - | - | AB | AB, 1곳 (2026-11-23) |
+| laphroaig-quarter-cask | - | - | - | LP | LP, 1곳 (2026-11-26) |
+| lagavulin-8 | - | - | - | LG | LG, 1곳 (2026-12-18) |
+| bowmore-15 | - | - | - | BO | BO, 1곳 (2026-11-27) |
+| talisker-storm | US | US | US | TK | TK, 1곳 (2026-12-10) |
+| springbank-10 | - | - | SB | SB | SB, 1곳 (2026-11-30) |
+| springbank-15 | SB | SB | SB | SB | SB, 1곳 (2026-11-30) |
+| johnnie-walker-18 | JW | JW | JW | WJ | JW, 1곳 (2026-12-07) |
+| cutty-sark-prohibition | - | - | - | - | VL, 1곳 (2026-11-19) |
+| russells-reserve-10 | RR | RR | - | RR | RR, 1곳 (2026-12-18) |
+| russells-reserve-single-barrel | RR | RR | RR | RR | RR, 1곳 (2026-12-18) |
+| russells-reserve-rye-6 | RR | RR | - | RR | RR, 1곳 (2026-12-18) |
+| makers-mark-46 | - | - | - | MM | MM, 1곳 (2026-12-17) |
+| wild-turkey-rare-breed | WT | WT | - | WT | WT, 1곳 (2026-12-07) |
+| gentleman-jack | - | - | - | JD | JD, 1곳 (2026-12-09) |
+| jack-daniels-single-barrel-select | J1 | J1 | J1 | JD | JD, 1곳 (2026-12-09) |
+| hakushu-distillers-reserve | JP | JP | JP | - | JP, 1곳 (2026-11-24) |
+| kavalan-distillery-select-no-1 | KV | KV | - | KV | KV, 1곳 (2026-11-20) |
+| kavalan-solist-vinho-barrique | - | - | - | KV | KV, 1곳 (2026-11-20) |
+| kavalan-solist-oloroso-sherry | KV | KV | - | KV | KV, 1곳 (2026-11-20) |
+| ki-one-tiger | - | - | - | GQ | - |
+| ki-one-eagle | - | - | - | GQ | - |
+| ki-one-unicorn | - | - | - | GQ | - |

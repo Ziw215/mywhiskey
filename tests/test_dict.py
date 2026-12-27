@@ -10,10 +10,10 @@ import tarfile
 
 from playwright.sync_api import expect
 
-from test_stage1 import ROOT, add, fill, heading, main, rows, save, shot, until
+from test_stage1 import DICT_59, ROOT, add, fill, heading, main, rows, save, shot, until
 
 TESTS = []
-ITEMS = json.loads((ROOT / "data/whiskies.json").read_text())["whiskies"]
+ITEMS = DICT_59["whiskies"]["whiskies"]
 
 
 def test(fn):

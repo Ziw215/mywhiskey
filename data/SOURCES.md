@@ -1,8 +1,8 @@
 # 사전 데이터 출처
 
-`whiskies.json` 버전 1, 59종. 2026년 12월 25일에 대조했습니다.
+`whiskies.json` 버전 1, 119종. 처음 59종은 2026년 12월 25일에, 나머지 60종은 25~27일에 대조했습니다.
 
-- **도수**: 국내 판매처에서 확인 24종, 제조사에서 확인 1종, 해외 자료에서만 확인 32종, 비워 둠(null) 2종.
+- **도수**: 국내 판매처에서 확인 50종, 제조사에서 확인 1종, 해외 자료에서만 확인 60종, 비워 둠(null) 8종.
 - 해외에서만 확인한 도수는 국내 병과 다를 수 있습니다. 확인하지 못했거나 출처끼리 엇갈리면 비웠습니다.
 - **연수**: 출처가 있는 항목은 제품 이름으로 확인했습니다. 연수 표기가 없으면 null입니다.
 - **지역과 한글 표기, 별칭**: 일반적으로 알려진 분류와 표기를 따랐고 항목별로 대조하지는 않았습니다.
@@ -94,3 +94,109 @@
 | weller-12 | 45% | 국내 확인 | SOURCES-details.md 3차 묶음 | 사용자 요청으로 추가 |
 | eagle-rare-10 | 45% | 국내 확인 | SOURCES-details.md 3차 묶음 | 사용자 요청으로 추가 |
 | eagle-rare-single-barrel-select | 45% | 해외만 확인 | SOURCES-details.md 3차 묶음 | 사용자 요청으로 추가 |
+
+## 5차 추가분 60종: 도수 근거
+
+2026년 12월 25~27일에 확인했습니다. 웹 도구가 정리한 내용으로 확인했습니다.
+
+- 국내 26종: 데일리샷 표기. 제조사 0종. 해외 28종: The Whisky Exchange(영국) 목록에서만 확인했고 국내 유통과 국내 병 도수는 확인하지 않음. 미확인 6종.
+- 종류와 지역은 판매처 분류와 일반적으로 알려진 분류를 따랐고, 항목별로 대조하지는 않았습니다. 한글 표기와 별칭도 같습니다.
+
+| 기호 | 페이지 | 가격 기준일 |
+|---|---|---|
+| BV | https://dailyshot.co/blog/balvenie-lineup-price-guide-5df9af87 | 2026-11-19 |
+| MC | https://dailyshot.co/blog/macallan-lineup-price-guide-54e2879f | 2026-11-19 |
+| GL | https://dailyshot.co/blog/glenlivet-lineup-price-guide-d2d845cf | 2026-11-24 |
+| GM | https://dailyshot.co/blog/glenmorangie-lineup-price-guide-1a889de8 | 2026-12-04 |
+| AB | https://dailyshot.co/blog/ardbeg-lineup-price-guide-12b40ede | 2026-11-23 |
+| LP | https://dailyshot.co/blog/laphroaig-lineup-price-guide-c9ff094d | 2026-11-26 |
+| LG | https://dailyshot.co/blog/lagavulin-lineup-price-guide-9dcd162c | 2026-12-18 |
+| BO | https://dailyshot.co/blog/bowmore-lineup-price-guide-58cb2f29 | 2026-11-27 |
+| TK | https://dailyshot.co/blog/talisker-lineup-price-guide-95f2bf29 | 2026-12-10 |
+| SB | https://dailyshot.co/blog/springbank-lineup-price-guide-f7e28f54 | 2026-11-30 |
+| JW | https://dailyshot.co/blog/johnnie-walker-lineup-price-guide-89f09dd5 | 2026-12-07 |
+| VL | https://dailyshot.co/blog/value-whisky-top5-under-50000-7d06706f | 2026-11-19 |
+| RR | https://dailyshot.co/blog/russells-reserve-lineup-price-guide-8619e0c7 | 2026-12-18 |
+| MM | https://dailyshot.co/blog/makers-mark-lineup-price-guide-f453ef4b | 2026-12-17 |
+| WT | https://dailyshot.co/blog/wild-turkey-lineup-price-guide-bfe3ad67 | 2026-12-07 |
+| JD | https://dailyshot.co/blog/jack-daniels-lineup-price-guide-ce85eb58 | 2026-12-09 |
+| JP | https://dailyshot.co/blog/beginner-japanese-whisky-top5-31cbd804 | 2026-11-24 |
+| KV | https://dailyshot.co/blog/kavalan-lineup-price-guide-db1d6ea0 | 2026-11-20 |
+| J1 | https://dailyshot.co/m/item/4601 | - |
+| EC | https://dailyshot.co/m/item/10770 | - |
+| US | https://uproxx.com/life/best-single-malt-scotch-whisky-under-100-reviewed | - |
+| WJ | https://en.wikipedia.org/wiki/Johnnie_Walker | - |
+| GQ | https://www.gqkorea.co.kr/2025/06/09/%ec%95%84%eb%8a%94-%ec%82%ac%eb%9e%8c%eb%a7%8c-%ec%b0%be%ec%95%84-%eb%a7%88%ec%8b%a4-%ec%88%98-%ec%9e%88%eb%8a%94-%ea%b5%ad%ec%82%b0-%ec%9c%84%ec%8a%a4%ed%82%a4-%ec%b6%94%ec%b2%9c-5/ | - |
+| T1 | https://www.thewhiskyexchange.com/c/40/single-malt-scotch-whisky | - |
+| TI | https://www.thewhiskyexchange.com/c/50/islay-single-malt-scotch-whisky | - |
+| TH | https://www.thewhiskyexchange.com/c/313/highland-single-malt-scotch-whisky | - |
+| TC | https://www.thewhiskyexchange.com/c/316/campbeltown-single-malt-scotch-whisky | - |
+| TL | https://www.thewhiskyexchange.com/c/312/lowland-single-malt-scotch-whisky | - |
+| TE | https://www.thewhiskyexchange.com/c/32/irish-whiskey | - |
+| TJ | https://www.thewhiskyexchange.com/c/35/japanese-whisky | - |
+| TN | https://www.thewhiskyexchange.com/c/317/indian-whisky | - |
+| TA | https://www.thewhiskyexchange.com/c/33/american-whiskey | - |
+| TB | https://www.thewhiskyexchange.com/c/33/american-whiskey?pg=2 | - |
+
+| id | 도수 | 도수 확인 | 출처 | 메모 |
+|---|---|---|---|---|
+| balvenie-16-french-oak | 47.6% | 국내 | BV |  |
+| balvenie-21-portwood | 40% | 국내 | BV |  |
+| macallan-15-double-cask | 43% | 국내 | MC, T1 |  |
+| macallan-18-sherry-oak | 43% | 국내 | MC | 해마다 새 판이 나옴. 2026년판 기준 |
+| glenlivet-18 | 40% | 국내 | GL |  |
+| glenfarclas-15 | 46% | 해외 | T1 |  |
+| glendronach-15 | 46% | 해외 | T1, TH |  |
+| oban-14 | 43% | 해외 | TH |  |
+| clynelish-14 | 46% | 해외 | TH |  |
+| edradour-10 | 46% | 해외 | T1, TH |  |
+| glenmorangie-lasanta-15 | 43% | 국내 | GM, TH | 예전 12년과 다른 제품 |
+| glenmorangie-quinta-ruban-14 | 46% | 국내 | GM, TH |  |
+| ardbeg-uigeadail | 54.2% | 국내 | AB |  |
+| ardbeg-corryvreckan | 57.1% | 국내 | AB, TI |  |
+| laphroaig-quarter-cask | 48% | 국내 | LP, TI |  |
+| lagavulin-8 | 48% | 국내 | LG, TI |  |
+| bowmore-15 | 43% | 국내 | BO, TI | 15년 셰리 캐스크는 다른 제품 |
+| caol-ila-12 | 43% | 해외 | T1, TI |  |
+| port-charlotte-10 | 50% | 해외 | TI |  |
+| kilchoman-machir-bay | 46% | 해외 | TI |  |
+| talisker-storm | 45.8% | 국내 | TK, US |  |
+| scapa-10 | 48% | 해외 | T1 |  |
+| springbank-10 | 46% | 국내 | SB |  |
+| springbank-15 | 46% | 국내 | SB |  |
+| glen-scotia-victoriana | 54.2% | 해외 | TC |  |
+| auchentoshan-12 | 40% | 해외 | TL |  |
+| auchentoshan-three-wood | 43% | 해외 | TL |  |
+| glenkinchie-12 | 43% | 해외 | TL |  |
+| johnnie-walker-18 | 40% | 국내 | JW, 블렌디드 1쪽 | 블렌디드 1쪽: https://www.thewhiskyexchange.com/c/304/blended-scotch-whisky |
+| cutty-sark-prohibition | 50% | 국내 | VL |  |
+| jameson-black-barrel | 40% | 해외 | TE |  |
+| bushmills-10 | 40% | 해외 | TE |  |
+| green-spot | 40% | 해외 | TE | 그린 스팟 10년은 다른 제품 |
+| redbreast-15 | 46% | 해외 | TE |  |
+| teeling-small-batch | 46% | 해외 | TE |  |
+| russells-reserve-10 | 45% | 국내 | RR |  |
+| russells-reserve-single-barrel | 55% | 국내 | RR | 싱글 배럴 라이는 다른 제품. 병입 도수는 고정 |
+| russells-reserve-rye-6 | 45% | 국내 | RR |  |
+| four-roses-single-barrel | 50% | 해외 | TB | 병입 도수가 고정된 일반판 기준 |
+| makers-mark-46 | 47% | 국내 | MM, TA | 46은 연수나 도수가 아님 |
+| elijah-craig-small-batch | 47% | 국내 | EC | 묶음 상품 페이지에서 확인. 묶음 가격은 쓰지 않음 |
+| wild-turkey-rare-breed | - | 미확인 | WT | 배럴 프루프라 판마다 달라질 수 있어 비움. 데일리샷 표기 58.4%. 라이는 다른 제품 |
+| blantons-original | 46.5% | 해외 | TA |  |
+| rittenhouse-rye-bottled-in-bond | 50% | 해외 | TB |  |
+| gentleman-jack | 40% | 국내 | JD, TB |  |
+| jack-daniels-single-barrel-select | 45% | 국내 | JD, J1, TB | 배럴 스트렝스, 라이는 다른 제품 |
+| yamazaki-distillers-reserve | 43% | 해외 | TJ |  |
+| hakushu-12 | 43% | 해외 | TJ |  |
+| hakushu-distillers-reserve | 43% | 국내 | JP, TJ |  |
+| nikka-miyagikyo | 45% | 해외 | TJ |  |
+| chita-distillers-reserve | 43% | 해외 | TJ |  |
+| kavalan-distillery-select-no-1 | 40% | 국내 | KV |  |
+| kavalan-solist-vinho-barrique | - | 미확인 | KV | 캐스크 스트렝스라 병마다 다름(데일리샷 표기 50~65%) |
+| kavalan-solist-oloroso-sherry | - | 미확인 | KV | 캐스크 스트렝스라 병마다 다름(데일리샷 표기 50~65%) |
+| amrut-fusion | 50% | 해외 | TN |  |
+| paul-john-nirvana | 40% | 해외 | TN |  |
+| indri-trini | 46% | 해외 | TN |  |
+| ki-one-tiger | - | 미확인 | GQ | 출처에 도수 없음. 증류소 지역도 출처에 없어 나라만 적음 |
+| ki-one-eagle | - | 미확인 | GQ | 출처에 도수 없음. 증류소 지역도 출처에 없어 나라만 적음 |
+| ki-one-unicorn | - | 미확인 | GQ | 출처에 도수 없음. 증류소 지역도 출처에 없어 나라만 적음 |

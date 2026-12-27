@@ -297,7 +297,7 @@ def 태그_하나를_본다(page, site):
     page.go_back()
     heading(page, "연기향")
     page.click(".topbar button")
-    until(page, "scrollY === 400")
+    until(page, "Math.abs(scrollY - 400) <= 2")  # 브라우저가 1px 반올림하기도 한다
     page.goto(site.url + "#/taste/tag/nose-tea")
     expect(page.get_by_text("이 태그를 고른 기록이 없어요")).to_be_visible()
 

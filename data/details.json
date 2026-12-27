@@ -663,6 +663,391 @@
     "checkedAt": "2026-12",
     "basis": "데일리샷 최저가"
    }
+  },
+  "balvenie-16-french-oak": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": null,
+   "price": {
+    "min": 220000,
+    "max": 220000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "balvenie-21-portwood": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": null,
+   "price": {
+    "min": 449000,
+    "max": 449000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "macallan-15-double-cask": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": null,
+   "price": {
+    "min": 198000,
+    "max": 198000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "macallan-18-sherry-oak": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": null,
+   "price": {
+    "min": 449000,
+    "max": 449000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "glenlivet-18": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "조지 스미스가 세운 스페이사이드 증류소입니다. 1824년에 정식 증류 면허를 받아 합법적으로 위스키를 만들기 시작했습니다.",
+   "price": {
+    "min": 154000,
+    "max": 154000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "glenmorangie-lasanta-15": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1843년에 문을 연 하이랜드 증류소입니다. 높이가 약 5.14m인 긴 증류기를 써서 가볍고 깨끗한 술을 뽑아냅니다.",
+   "price": {
+    "min": 96000,
+    "max": 96000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "glenmorangie-quinta-ruban-14": {
+   "nose": "오렌지와 다크초콜릿, 바닐라 과자 향이 나요.",
+   "palate": "다크초콜릿과 귤 맛에 후추와 민트가 스쳐요.",
+   "finish": "초콜릿과 오렌지, 나무 느낌이 남아요.",
+   "history": "1843년에 문을 연 하이랜드 증류소입니다. 높이가 약 5.14m인 긴 증류기를 써서 가볍고 깨끗한 술을 뽑아냅니다.",
+   "price": {
+    "min": 82000,
+    "max": 82000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "ardbeg-uigeadail": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 피트로 훈연한 맥아를 쓰며, 제품 대부분은 냉각 여과를 거치지 않습니다.",
+   "price": {
+    "min": 133000,
+    "max": 133000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "ardbeg-corryvreckan": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 피트로 훈연한 맥아를 쓰며, 제품 대부분은 냉각 여과를 거치지 않습니다.",
+   "price": {
+    "min": 157000,
+    "max": 157000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "laphroaig-quarter-cask": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1815년 아일라섬 남쪽 해안에 세워졌습니다. 맥아를 피트 연기로 말려 소독약을 닮은 훈연 향이 나고, 바닷가 숙성고가 짭짤한 느낌을 보탭니다.",
+   "price": {
+    "min": 79000,
+    "max": 79000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "lagavulin-8": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "스코틀랜드 아일라섬 남쪽 해안에 있는 증류소입니다. 1816년부터 이곳에서 위스키를 만들어 왔습니다.",
+   "price": {
+    "min": 87000,
+    "max": 87000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "bowmore-15": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1779년 아일라섬에 세워진 증류소입니다. 바닷가의 전통 창고에서 술을 숙성하며, 피트의 세기는 중간 정도입니다.",
+   "price": {
+    "min": 122000,
+    "max": 122000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "talisker-storm": {
+   "nose": "피트와 바다 향에 꿀에 졸인 배 향이 나요.",
+   "palate": "모닥불 연기에 마른 고추와 자두 맛이 나요.",
+   "finish": "베리와 후추, 짭짤한 토피가 남아요.",
+   "history": "스카이섬 바닷가에 있는 증류소입니다. 1928년까지는 세 번 증류했고, 그 뒤로는 두 번 증류하는 방식으로 바꿨습니다.",
+   "price": {
+    "min": 75000,
+    "max": 75000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "springbank-10": {
+   "nose": null,
+   "palate": null,
+   "finish": "달콤하면서 짭짤한 느낌이 남아요.",
+   "history": "1828년 캠벨타운에 세워진 증류소입니다. 미첼 가문이 5대째 운영하고 있습니다.",
+   "price": {
+    "min": 295000,
+    "max": 295000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "springbank-15": {
+   "nose": "흑설탕과 다크초콜릿 향이 진하게 나요.",
+   "palate": "건포도와 무화과의 진한 단맛이 나요.",
+   "finish": "나무와 셰리, 토피 느낌이 이어져요.",
+   "history": "1828년 캠벨타운에 세워진 증류소입니다. 미첼 가문이 5대째 운영하고 있습니다.",
+   "price": {
+    "min": 499000,
+    "max": 499000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "johnnie-walker-18": {
+   "nose": "감귤과 바닐라, 캐러멜 향이 나요.",
+   "palate": "견과의 고소함에 말린 오렌지가 더해져요.",
+   "finish": "크림처럼 부드럽게 마무리돼요.",
+   "history": "존 워커가 1820년 킬마녹에 연 식료품점에서 시작한 브랜드입니다. 지금은 디아지오가 소유하고 있습니다.",
+   "price": {
+    "min": 136000,
+    "max": 136000,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "cutty-sark-prohibition": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": null,
+   "price": {
+    "min": 28900,
+    "max": 28900,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "russells-reserve-10": {
+   "nose": "나무와 캐러멜, 토피 사탕 향이 나요.",
+   "palate": "바닐라의 단맛에 견과가 고소해요.",
+   "finish": null,
+   "history": "와일드 터키 증류소에서 만드는 상위 제품군입니다. 마스터 디스틸러 지미 러셀과 아들 에디 러셀이 함께 만듭니다.",
+   "price": {
+    "min": 67900,
+    "max": 67900,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "russells-reserve-single-barrel": {
+   "nose": "견과와 흑설탕의 달콤한 향이 나요.",
+   "palate": "코코넛과 토피의 진한 단맛이 나요.",
+   "finish": "사과 파이 같은 느낌이 남아요.",
+   "history": "와일드 터키 증류소에서 만드는 상위 제품군입니다. 마스터 디스틸러 지미 러셀과 아들 에디 러셀이 함께 만듭니다.",
+   "price": {
+    "min": 82000,
+    "max": 82000,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "russells-reserve-rye-6": {
+   "nose": "구운 아몬드와 캐러멜 향이 나요.",
+   "palate": "후추의 매콤함에 말린 과일이 더해져요.",
+   "finish": null,
+   "history": "와일드 터키 증류소에서 만드는 상위 제품군입니다. 마스터 디스틸러 지미 러셀과 아들 에디 러셀이 함께 만듭니다.",
+   "price": {
+    "min": 55900,
+    "max": 55900,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "makers-mark-46": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "1953년 켄터키에서 시작해 1958년에 첫 제품을 내놓았습니다. 병목을 덮은 빨간 밀랍은 사람이 손으로 입힙니다.",
+   "price": {
+    "min": 74000,
+    "max": 74000,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "wild-turkey-rare-breed": {
+   "nose": "꽃과 꿀, 아몬드에 대추 향이 나요.",
+   "palate": "고소한 곡물에 향신료가 매콤해요.",
+   "finish": null,
+   "history": "호밀 비율을 높여 매콤한 개성을 살린 켄터키 버번입니다. 지미 러셀이 60년 넘게, 아들 에디 러셀이 40년 넘게 위스키를 만들어 왔습니다.",
+   "price": {
+    "min": 64900,
+    "max": 64900,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "gentleman-jack": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "재스퍼 뉴턴 '잭' 다니엘이 테네시에서 시작한 브랜드입니다. 증류한 술을 사탕단풍나무 숯에 천천히 거른 뒤 오크통에 넣어 테네시 위스키로 분류합니다.",
+   "price": {
+    "min": 52000,
+    "max": 52000,
+    "volumeMl": 750,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "jack-daniels-single-barrel-select": {
+   "nose": "달콤한 과일 향에 후추가 살짝 돌아요.",
+   "palate": "구운 나무와 바닐라, 토피 맛이 나요.",
+   "finish": "꿀과 커피 느낌이 길게 이어져요.",
+   "history": "재스퍼 뉴턴 '잭' 다니엘이 테네시에서 시작한 브랜드입니다. 증류한 술을 사탕단풍나무 숯에 천천히 거른 뒤 오크통에 넣어 테네시 위스키로 분류합니다.",
+   "price": {
+    "min": 75000,
+    "max": 75000,
+    "volumeMl": 700,
+    "checkedAt": "2026-12",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "hakushu-distillers-reserve": {
+   "nose": "페퍼민트와 멜론처럼 시원한 향이 나요.",
+   "palate": "유자와 레몬의 상큼한 맛이 나요.",
+   "finish": "옅은 연기 느낌이 살짝 남아요.",
+   "history": null,
+   "price": {
+    "min": 170000,
+    "max": 170000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "kavalan-distillery-select-no-1": {
+   "nose": "토피와 바닐라의 달콤한 향이 나요.",
+   "palate": "열대 과일에 토피의 단맛이 더해져요.",
+   "finish": null,
+   "history": "2005년 대만에 세워진 증류소입니다. 덥고 습한 기후 때문에 숙성이 빠르고, 그만큼 통에서 증발하는 양도 많습니다.",
+   "price": {
+    "min": 77000,
+    "max": 77000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "kavalan-solist-vinho-barrique": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "2005년 대만에 세워진 증류소입니다. 덥고 습한 기후 때문에 숙성이 빠르고, 그만큼 통에서 증발하는 양도 많습니다.",
+   "price": {
+    "min": 290000,
+    "max": 290000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "kavalan-solist-oloroso-sherry": {
+   "nose": "마지팬과 견과의 고소한 향이 나요.",
+   "palate": "말린 과일의 진한 단맛이 느껴져요.",
+   "finish": null,
+   "history": "2005년 대만에 세워진 증류소입니다. 덥고 습한 기후 때문에 숙성이 빠르고, 그만큼 통에서 증발하는 양도 많습니다.",
+   "price": {
+    "min": 270000,
+    "max": 270000,
+    "volumeMl": 700,
+    "checkedAt": "2026-11",
+    "basis": "데일리샷 최저가"
+   }
+  },
+  "ki-one-tiger": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "쓰리소사이어티스가 만드는 싱글 몰트로, 모든 공정을 한국에서 거칩니다. 셰리를 담았던 통에서 숙성합니다.",
+   "price": null
+  },
+  "ki-one-eagle": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "쓰리소사이어티스가 만드는 싱글 몰트로, 모든 공정을 한국에서 거칩니다. 아무것도 담지 않았던 새 오크통에서 숙성합니다.",
+   "price": null
+  },
+  "ki-one-unicorn": {
+   "nose": null,
+   "palate": null,
+   "finish": null,
+   "history": "쓰리소사이어티스가 만드는 싱글 몰트로, 모든 공정을 한국에서 거칩니다. 피트 향을 입힌 제품입니다.",
+   "price": null
   }
  }
 }

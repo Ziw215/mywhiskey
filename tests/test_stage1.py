@@ -5,6 +5,9 @@
 
 필요: pip install playwright && playwright install chromium
 """
+import json
+import os
+import time
 import functools
 import http.server
 import pathlib
@@ -19,6 +22,7 @@ import traceback
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+DICT_59 = json.loads((ROOT / "tests/fixtures/dict_59.json").read_text())
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 XSS = '<img src=x onerror="window.hacked=1"><b>굵게</b>'
 TESTS = []
@@ -46,10 +50,17 @@ class Server(http.server.ThreadingHTTPServer):
 class Site:
     """저장소 사본을 하위 경로로 서빙한다. 사본이라 파일을 바꿔 새 배포를 흉내 낼 수 있다."""
 
-    def __init__(self):
+    def __init__(self, real=False):
         self.dir = pathlib.Path(tempfile.mkdtemp())
         self.app = self.dir / "mywhiskey"
         shutil.copytree(ROOT, self.app, ignore=shutil.ignore_patterns(".git", "tests", "__pycache__"))
+        if not real:  # 사전이 늘어도 숫자가 흔들리지 않게 59종 견본을 쓴다. 실제 사전은 test_real_dict.py가 본다
+            for name, data in DICT_59.items():
+                (self.app / f"data/{name}.json").write_text(json.dumps(data, ensure_ascii=False))
+            subprocess.run([sys.executable, self.app / "tools/update_sw.py"], check=True, capture_output=True)
+            # 테스트 서버는 바뀐 시각을 초 단위로만 견준다. 곧바로 새 배포를 흉내 내도 알아채게 과거로 돌린다
+            for name in ("sw.js", *(f"data/{n}.json" for n in DICT_59)):
+                os.utime(self.app / name, (time.time() - 60,) * 2)
         self.port = 0
         self.start()
         self.url = f"http://localhost:{self.port}/mywhiskey/"
@@ -569,7 +580,7 @@ def main(tests=TESTS):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for fn in tests:
-            site = Site()
+            site = Site(real=getattr(fn, "real", False))
             context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                           locale="ko-KR", timezone_id="Asia/Seoul", has_touch=True)
             page = context.new_page()
