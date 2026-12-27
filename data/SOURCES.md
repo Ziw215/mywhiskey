@@ -2,7 +2,7 @@
 
 `whiskies.json` 버전 1, 119종. 처음 59종은 2026년 12월 25일에, 나머지 60종은 25~27일에 대조했습니다.
 
-- **도수**: 국내 판매처에서 확인 53종, 제조사에서 확인 1종, 해외 자료에서만 확인 61종, 비워 둠(null) 4종.
+- **도수**: 국내 판매처에서 확인 54종, 제조사에서 확인 1종, 해외 자료에서만 확인 60종, 비워 둠(null) 4종.
 - 해외에서만 확인한 도수는 국내 병과 다를 수 있습니다. 확인하지 못했거나 출처끼리 엇갈리면 비웠습니다.
 - **연수**: 출처가 있는 항목은 제품 이름으로 확인했습니다. 연수 표기가 없으면 null입니다.
 - **지역과 한글 표기, 별칭**: 일반적으로 알려진 분류와 표기를 따랐고 항목별로 대조하지는 않았습니다.
@@ -49,7 +49,7 @@
 | aberlour-12-double-cask | 40% | 영국만 | TWE-M2 |  |
 | dalmore-12 | 40% | 영국만 | TWE-M2 |  |
 | singleton-dufftown-12 | 40% | 해외 확인 | [Flaviar EU](https://eu.flaviar.com/products/the-singleton-of-dufftown-12-year-old-700) | 검수 때 추가 확인 |
-| highland-park-12 | 40% | 해외만 확인 | https://www.thewhiskyexchange.com/p/6941/highland-park-12-year-old-viking-honour | 6차 묶음 |
+| highland-park-12 | 40% | 국내 확인 | SOURCES-details.md 7차 묶음 | |
 | talisker-10 | 45.8% | 영국만 | TWE-M2 |  |
 | arran-10 | 46% | 영국만 | TWE-M1 |  |
 | ardbeg-10 | 46% | 해외 확인 | [The Whisky Shop](https://www.whiskyshop.com/ardbeg-10-year-old-whisky) | 검수 때 추가 확인 |

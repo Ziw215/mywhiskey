@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~6차 묶음 117종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~7차 묶음 119종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -378,3 +378,117 @@
 - 글렌킨치, 글렌 스코시아: 다른 설립 연도도 전해져 연도를 뺐습니다.
 - 클라이넬리시: 1967년은 지금의 증류소 기준임을 적었습니다.
 - 발렌타인 창업자 표기를 브랜드 이름과 맞췄고, 놉 크릭의 회사 이름을 다른 항목과 같게 했습니다.
+
+## 7차 묶음: 남은 빈칸
+
+2026년 12월 27일에 확인했습니다. 빈 칸은 이번에 바뀐 것이 없다는 뜻입니다.
+
+- **가격**: basis "데일리샷 매장 판매가"는 화면에 표시된 국내 매장 가격입니다. 여러 매장이 보이면 범위로 적었습니다. 페이지 설명의 "최저"에는 면세점 가격이 섞인 경우가 있어(러셀 리저브 라이에서 확인) 쓰지 않았습니다. 면세점, 해외직구, 큰 할인 표시가 붙은 가격은 뺐습니다.
+- **가격 날짜**: 웹 도구 사본의 날짜나 픽업 예정일, 둘 다 없으면 확인일입니다.
+- **맛**: 데일리샷 상품 페이지는 향·맛·여운이 나뉘어 있습니다.
+
+| 기호 | 페이지 |
+|---|---|
+| 7-1 | https://www.thewhiskyexchange.com/p/3512/macallan-12-year-old-sherry-oak |
+| 7-2 | https://www.masterofmalt.com/whiskies/the-glenlivet/the-glenlivet-12-year-old-whisky/ |
+| 7-3 | https://dailyshot.co/m/item/26311 |
+| 7-4 | https://www.masterofmalt.com/whiskies/glenallachie/glenallachie-12-year-old-whisky/ |
+| 7-5 | https://www.masterofmalt.com/whiskies/dalmore/dalmore-12-year-old-whisky/ |
+| 7-6 | https://dailyshot.co/m/item/29784 |
+| 7-7 | https://www.thewhiskyexchange.com/p/4837/talisker-10-year-old |
+| 7-8 | https://www.masterofmalt.com/whiskies/bowmore-12-year-old-whisky/ |
+| 7-9 | https://dailyshot.co/m/item/2460 |
+| 7-10 | https://dailyshot.co/m/item/3249 |
+| 7-11 | https://dailyshot.co/m/item/4888 |
+| 7-12 | https://dailyshot.co/m/item/3248 |
+| 7-13 | https://dailyshot.co/m/item/7130 |
+| 7-14 | https://www.masterofmalt.com/whiskies/chivas-regal-12-year-old-whisky/ |
+| 7-15 | https://dailyshot.co/m/item/8088 |
+| 7-16 | https://dailyshot.co/m/item/3208 |
+| 7-17 | https://dailyshot.co/m/item/3211 |
+| 7-18 | https://dailyshot.co/m/search/result?q=%ED%8F%AC%EB%A1%9C%EC%A7%80%EC%8A%A4 |
+| 7-19 | https://dailyshot.co/m/search/result?q=%EC%A0%9C%EC%9E%84%EC%8A%A8 |
+| 7-20 | https://www.masterofmalt.com/whiskies/yamazaki/yamazaki-12-year-old-whisky/ |
+| 7-21 | https://dailyshot.co/m/item/10432 |
+| 7-22 | https://dailyshot.co/m/item/3260 |
+| 7-23 | https://dailyshot.co/m/item/15613 |
+| 7-24 | https://dailyshot.co/m/item/23305 |
+| 7-25 | https://dailyshot.co/m/item/3242 |
+| 7-26 | https://dailyshot.co/m/item/33076 |
+| 7-27 | https://dailyshot.co/m/item/36275 |
+| 7-28 | https://dailyshot.co/m/item/29554 |
+| 7-29 | https://dailyshot.co/m/item/3171 |
+| 7-30 | https://dailyshot.co/m/item/4656 |
+| 7-31 | https://dailyshot.co/m/item/4552 |
+| 7-32 | https://dailyshot.co/m/item/34544 |
+| 7-33 | https://dailyshot.co/m/item/34547 |
+| 7-34 | https://dailyshot.co/m/item/7394 |
+| 7-35 | https://dailyshot.co/m/item/3900 |
+| 7-36 | https://dailyshot.co/m/item/3875 |
+| 7-37 | https://dailyshot.co/m/item/3206 |
+| 7-38 | https://dailyshot.co/m/item/13852 |
+| 7-39 | https://dailyshot.co/m/item/25694 |
+| 7-40 | https://dailyshot.co/m/item/12152 |
+| 7-41 | https://dailyshot.co/blog/yamazaki-lineup-price-guide-988ccef5 |
+| 7-42 | https://dailyshot.co/m/item/3271 |
+| 7-43 | https://dailyshot.co/m/item/3255 |
+| 7-44 | https://dailyshot.co/m/item/3256 |
+| 7-45 | https://dailyshot.co/m/item/7869 |
+| 7-46 | https://dailyshot.co/m/item/3257 |
+| 7-47 | https://dailyshot.co/m/item/24539 |
+
+| id | 향 | 맛 | 끝맛 | 역사 | 가격 (기준일) | 메모 |
+|---|---|---|---|---|---|---|
+| macallan-12-sherry-oak |  | 7-1 |  |  |  |  |
+| glenlivet-12 | 7-2 | 7-2 |  |  |  |  |
+| glenmorangie-original-12 | 7-3 | 7-3 | 7-3 |  |  |  |
+| glenallachie-12 | 7-4 | 7-4 |  |  |  |  |
+| dalmore-12 | 7-5 | 7-5 |  |  |  |  |
+| highland-park-12 |  |  |  |  | 7-6, 1곳 (2026-12-27) | 할인 표시가 있는 74,900원은 제외. |
+| talisker-10 |  | 7-7 |  |  |  | 제조사 노트. |
+| bowmore-12 |  | 7-8 |  |  |  |  |
+| johnnie-walker-black |  |  | 7-9 |  |  |  |
+| johnnie-walker-double-black |  |  | 7-10 |  |  |  |
+| johnnie-walker-green-15 |  |  | 7-11 |  |  |  |
+| johnnie-walker-gold-reserve |  |  | 7-12 |  |  |  |
+| ballantines-21 |  |  | 7-13 |  |  |  |
+| chivas-regal-12 |  | 7-14 |  |  |  |  |
+| chivas-regal-18 | 7-15 | 7-15 |  |  |  |  |
+| royal-salute-21 |  | 7-16 | 7-16 |  |  |  |
+| monkey-shoulder |  |  |  |  | 7-17, 1곳 (2026-12-27) | 사본 날짜가 없어 확인일 기준. |
+| four-roses-small-batch |  |  |  |  | 7-18, 1곳 (2026-12-22) | 용량이 적힌 750ml 상품만 씀. 할인 표시 가격 제외. |
+| jameson |  |  |  |  | 7-19, 1곳 (2026-12-18) | 용량이 적힌 750ml 상품만 씀. |
+| bushmills-original |  |  |  |  |  | 데일리샷 검색에 1L 스팀쉽만 있음. |
+| yamazaki-12 |  | 7-20 |  |  |  |  |
+| nikka-yoichi | 7-21 | 7-21 | 7-21 |  |  |  |
+| kavalan-classic | 7-22 | 7-22 | 7-22 |  |  |  |
+| crown-royal | 7-23 | 7-23 | 7-23 | 7-23 |  |  |
+| macallan-18-sherry-oak | 7-24 | 7-24 | 7-24 |  |  | 맛은 2024년판 기준. |
+| oban-14 |  |  |  |  | 7-25, 1곳 (2026-12-24) |  |
+| clynelish-14 |  |  | 7-26 |  | 7-26, 1곳 (2026-12-23) |  |
+| edradour-10 | 7-27 | 7-27 | 7-27 |  | 7-27, 1곳 (2026-12-27) | 46% 표기 상품 기준. 이름에 도수가 없는 '10년'은 다른 상품이라 제외. |
+| glenmorangie-lasanta-15 |  |  | 7-28 |  |  |  |
+| lagavulin-8 | 7-29 | 7-29 | 7-29 |  |  |  |
+| caol-ila-12 |  |  |  |  | 7-30, 1곳 (2026-12-25) |  |
+| scapa-10 |  |  |  |  |  | 데일리샷 검색에 10년 없음(17년 스카파 에디션, 면세점 스카이렌뿐). |
+| springbank-10 | 7-31 | 7-31 |  |  |  |  |
+| auchentoshan-12 |  |  |  |  | 7-32, 1곳 (2026-12-27) | 새 디자인 상품. 특가 44,900원은 제외. |
+| auchentoshan-three-wood |  |  |  |  | 7-33, 1곳 (2026-12-02) | 새 디자인 상품. 이전 디자인은 124,900~139,000원. |
+| cutty-sark-prohibition | 7-34 | 7-34 | 7-34 |  |  |  |
+| jameson-black-barrel |  |  |  |  | 7-35, 1곳 (2026-12-18) |  |
+| teeling-small-batch | 7-36 | 7-36 | 7-36 |  | 7-36, 1곳 (2026-12-27) | 면세점 가격은 제외. 역사는 더블린의 증류소라는 것만 확인돼 비움. |
+| russells-reserve-10 |  |  | 7-37 |  |  |  |
+| russells-reserve-rye-6 |  |  | 7-38 |  |  |  |
+| four-roses-single-barrel |  |  |  |  | 7-18, 1곳 (2026-12-22) | 용량이 적힌 750ml 상품만 씀. 할인 표시 가격 제외. |
+| blantons-original | 7-39 | 7-39 | 7-39 |  | 7-39, 1곳 (2026-12-17) | 면세점 가격은 제외. |
+| gentleman-jack | 7-40 | 7-40 | 7-40 |  |  |  |
+| yamazaki-distillers-reserve |  |  |  |  | 7-41, 1곳 (2026-11-30) | 가격 안내 글의 최저가라 basis가 다름. |
+| hakushu-12 |  |  |  |  | 7-42, 1곳 (2026-12-02) | 해외직구 가격은 제외. |
+| chita-distillers-reserve |  |  | 7-43 |  | 7-43, 1곳 (2026-12-12) | 국내 이름은 '치타'. 해외직구 가격은 제외. |
+| kavalan-distillery-select-no-1 |  |  | 7-44 |  |  |  |
+| kavalan-solist-vinho-barrique | 7-45 | 7-45 | 7-45 |  |  | 특정 통이 아닌 제품 전반의 설명. |
+| kavalan-solist-oloroso-sherry |  |  | 7-46 |  |  | 특정 통이 아닌 제품 전반의 설명. |
+| paul-john-nirvana |  |  | 7-47 |  | 7-47, 1곳 (2026-12-27) |  |
+| indri-trini |  |  |  |  |  | 국내 '인드리 싱글몰트 위스키' 69,000원을 봤으나 제품 페이지가 비어 있어 용량과 트리니 여부를 확인 못 함. |
+
+- 기원 3종 가격: 상품 설명의 "최저"에는 면세점 가격이 섞일 수 있어, 화면의 매장 판매가(112,000 / 103,000 / 129,000원)로 바꿨습니다.
