@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """실제 사전 자료 확인. 다른 테스트는 59종 견본을 쓰므로, 사전을 고치면 이 파일이 자료를 검사한다. 실행 방법은 test_stage1.py와 같다."""
 import json
+import re
 
 from playwright.sync_api import expect
 
-from test_stage1 import ROOT, add, heading, main, rows
+from test_stage1 import ROOT, add, heading, main, rows, shot
 
 TESTS = []
 ITEMS = json.loads((ROOT / "data/whiskies.json").read_text())["whiskies"]
@@ -95,6 +96,38 @@ def 이름만_적어도_이어진다(page, site):
     for name in want:
         add(page, site, name)
     assert {w["name"]: w["dictId"] for w in rows(page, "whiskies")} == want
+
+
+@test
+def 병_사진마다_출처가_있다(page, site):
+    images = json.loads((ROOT / "bottles/index.json").read_text())["images"]
+    credits = json.loads((ROOT / "data/bottle-credits.json").read_text())["items"]
+    assert sorted(credits) == images
+    names = {i["id"]: i["name"] for i in ITEMS}
+    from PIL import Image
+    for key, credit in credits.items():
+        assert key in names, key
+        assert all(credit[k] for k in ("title", "author", "source", "license", "licenseUrl", "changes")), key
+        assert credit["source"].startswith("https://") and credit["licenseUrl"].startswith("https://"), key
+        assert not re.search(r"NC|ND", credit["license"]), key  # 수정과 재배포가 되는 것만
+        alpha = Image.open(ROOT / f"bottles/{key}.webp").convert("RGBA").getchannel("A")
+        assert alpha.height == 750 and alpha.getpixel((0, 0)) == 0, key  # 배경이 투명하고
+        assert alpha.crop((0, 748, alpha.width, 750)).getextrema()[1] > 100, key  # 바닥이 맨 아래에 닿는다
+    for width in (360, 390, 768):
+        page.set_viewport_size({"width": width, "height": 844})
+        page.goto(site.url + "#/more")
+        page.click("text=이미지 출처")
+        heading(page, "이미지 출처")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        expect(page.locator(".credit h2")).to_have_text([names[key] for key in credits])
+        for box in page.locator(".credit__links a").evaluate_all("e => e.map(x => x.getBoundingClientRect()).map(r => [r.width, r.height])"):
+            assert min(box) >= 44, box
+    first = page.locator(".credit").first.locator("a").first
+    expect(first).to_have_attribute("href", next(iter(credits.values()))["source"])
+    expect(first).to_have_attribute("rel", "noopener noreferrer")
+    shot(page, "credits", full=False)
+    page.click(".topbar button")
+    heading(page, "더보기")
 
 
 if __name__ == "__main__":

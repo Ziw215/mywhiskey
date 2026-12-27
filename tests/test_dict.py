@@ -532,38 +532,6 @@ def 병_사진은_칸에_맞게_들어간다(page, site):
     shot(page, "photo-info", full=False)
 
 
-@test
-def 병_사진마다_출처가_있다(page, site):
-    images = json.loads((ROOT / "bottles/index.json").read_text())["images"]
-    credits = json.loads((ROOT / "data/bottle-credits.json").read_text())["items"]
-    assert sorted(credits) == images
-    names = {i["id"]: i["name"] for i in ITEMS}
-    from PIL import Image
-    for key, credit in credits.items():
-        assert key in names, key
-        assert all(credit[k] for k in ("title", "author", "source", "license", "licenseUrl", "changes")), key
-        assert credit["source"].startswith("https://") and credit["licenseUrl"].startswith("https://"), key
-        assert not re.search(r"NC|ND", credit["license"]), key  # 수정과 재배포가 되는 것만
-        alpha = Image.open(ROOT / f"bottles/{key}.webp").convert("RGBA").getchannel("A")
-        assert alpha.height == 750 and alpha.getpixel((0, 0)) == 0, key  # 배경이 투명하고
-        assert alpha.crop((0, 748, alpha.width, 750)).getextrema()[1] > 100, key  # 바닥이 맨 아래에 닿는다
-    for width in (360, 390, 768):
-        page.set_viewport_size({"width": width, "height": 844})
-        page.goto(site.url + "#/more")
-        page.click("text=이미지 출처")
-        heading(page, "이미지 출처")
-        assert page.evaluate("document.documentElement.scrollWidth") <= width
-        expect(page.locator(".credit h2")).to_have_text([names[key] for key in credits])
-        for box in page.locator(".credit__links a").evaluate_all("e => e.map(x => x.getBoundingClientRect()).map(r => [r.width, r.height])"):
-            assert min(box) >= 44, box
-    first = page.locator(".credit").first.locator("a").first
-    expect(first).to_have_attribute("href", next(iter(credits.values()))["source"])
-    expect(first).to_have_attribute("rel", "noopener noreferrer")
-    shot(page, "credits", full=False)
-    page.click(".topbar button")
-    heading(page, "더보기")
-
-
 def sample200():
     regions = {"싱글 몰트": ["스코틀랜드 스페이사이드", "스코틀랜드 아일라", "스코틀랜드 캠벨타운", "일본", "일본 홋카이도", "인도 고아", "대만"],
                "블렌디드": ["스코틀랜드", "일본", "캐나다", "아일랜드"], "버번": ["미국 켄터키", "미국 인디애나"],
