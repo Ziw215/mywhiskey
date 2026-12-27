@@ -15,7 +15,7 @@
     {"id": "aberlour-12-double-cask", "name": "아벨라워 12년 더블 캐스크", "nameEn": "Aberlour 12 Year Old Double Cask", "aliases": ["아벨라워 12년", "아벨라워 더블 캐스크 12년", "애버라워 12년", "Aberlour 12"], "type": "싱글 몰트", "region": "스코틀랜드 스페이사이드", "age": 12, "abv": 40},
     {"id": "dalmore-12", "name": "달모어 12년", "nameEn": "The Dalmore 12 Year Old", "aliases": ["더 달모어 12년", "Dalmore 12"], "type": "싱글 몰트", "region": "스코틀랜드 하이랜드", "age": 12, "abv": 40},
     {"id": "singleton-dufftown-12", "name": "싱글톤 더프타운 12년", "nameEn": "The Singleton of Dufftown 12 Year Old", "aliases": ["싱글톤 12년", "더 싱글톤 12년", "더 싱글톤 더프타운 12년", "Singleton 12", "Singleton Dufftown 12", "Singleton of Dufftown 12"], "type": "싱글 몰트", "region": "스코틀랜드 스페이사이드", "age": 12, "abv": 40},
-    {"id": "highland-park-12", "name": "하이랜드 파크 12년", "nameEn": "Highland Park 12 Year Old", "aliases": ["하이랜드파크 12년 바이킹 아너", "하팍 12년", "Highland Park 12 Viking Honour"], "type": "싱글 몰트", "region": "스코틀랜드 아일랜즈", "age": 12, "abv": null},
+    {"id": "highland-park-12", "name": "하이랜드 파크 12년", "nameEn": "Highland Park 12 Year Old", "aliases": ["하이랜드파크 12년 바이킹 아너", "하팍 12년", "Highland Park 12 Viking Honour"], "type": "싱글 몰트", "region": "스코틀랜드 아일랜즈", "age": 12, "abv": 40},
     {"id": "talisker-10", "name": "탈리스커 10년", "nameEn": "Talisker 10 Year Old", "aliases": [], "type": "싱글 몰트", "region": "스코틀랜드 아일랜즈", "age": 10, "abv": 45.8},
     {"id": "arran-10", "name": "아란 10년", "nameEn": "Arran 10 Year Old", "aliases": ["애런 10년", "아란 싱글 몰트 10년", "The Arran 10"], "type": "싱글 몰트", "region": "스코틀랜드 아일랜즈", "age": 10, "abv": 46},
     {"id": "ardbeg-10", "name": "아드벡 10년", "nameEn": "Ardbeg 10 Year Old", "aliases": ["아드백 10년"], "type": "싱글 몰트", "region": "스코틀랜드 아일라", "age": 10, "abv": 46},
@@ -117,8 +117,8 @@
     {"id": "amrut-fusion", "name": "암룻 퓨전", "nameEn": "Amrut Fusion", "aliases": ["암룻 퓨전 싱글 몰트", "암루트 퓨전", "Amrut Fusion Single Malt"], "type": "싱글 몰트", "region": "인도", "age": null, "abv": 50},
     {"id": "paul-john-nirvana", "name": "폴 존 니르바나", "nameEn": "Paul John Nirvana", "aliases": ["폴존 니르바나", "폴 존 너바나", "폴존 너바나"], "type": "싱글 몰트", "region": "인도", "age": null, "abv": 40},
     {"id": "indri-trini", "name": "인드리 트리니", "nameEn": "Indri Trini", "aliases": ["인드리 트리니 쓰리 우드", "Indri Trini Three Wood"], "type": "싱글 몰트", "region": "인도", "age": null, "abv": 46},
-    {"id": "ki-one-tiger", "name": "기원 호랑이", "nameEn": "Ki One Tiger", "aliases": ["기원 호랑이 에디션", "기원 위스키 호랑이", "쓰리소사이어티스 기원 호랑이", "Ki One Tiger Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": null},
-    {"id": "ki-one-eagle", "name": "기원 독수리", "nameEn": "Ki One Eagle", "aliases": ["기원 독수리 에디션", "기원 위스키 독수리", "쓰리소사이어티스 기원 독수리", "Ki One Eagle Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": null},
-    {"id": "ki-one-unicorn", "name": "기원 유니콘", "nameEn": "Ki One Unicorn", "aliases": ["기원 유니콘 에디션", "기원 위스키 유니콘", "쓰리소사이어티스 기원 유니콘", "Ki One Unicorn Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": null}
+    {"id": "ki-one-tiger", "name": "기원 호랑이", "nameEn": "KI ONE Tiger", "aliases": ["기원 호랑이 에디션", "기원 위스키 호랑이", "쓰리소사이어티스 기원 호랑이", "Ki One Tiger Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": 46},
+    {"id": "ki-one-eagle", "name": "기원 독수리", "nameEn": "KI ONE Eagle", "aliases": ["기원 독수리 에디션", "기원 위스키 독수리", "쓰리소사이어티스 기원 독수리", "Ki One Eagle Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": 43},
+    {"id": "ki-one-unicorn", "name": "기원 유니콘", "nameEn": "KI ONE Unicorn", "aliases": ["기원 유니콘 에디션", "기원 위스키 유니콘", "쓰리소사이어티스 기원 유니콘", "Ki One Unicorn Edition"], "type": "싱글 몰트", "region": "한국", "age": null, "abv": 46}
   ]
 }

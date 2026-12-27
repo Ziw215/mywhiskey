@@ -1,6 +1,6 @@
 # 사전 상세 정보 출처
 
-`details.json` 버전 1, 1~5차 묶음 88종. 모든 출처는 2026년 12월 25일에 확인했습니다.
+`details.json` 버전 1, 1~6차 묶음 117종. 모든 출처는 2026년 12월 25일에 확인했습니다.
 
 - **출처 범위**: 가격은 모두 국내 판매처 데일리샷입니다. 맛과 역사는 데일리샷, UPROXX, 발렌타인 공식, Whisky.com, 위키백과를 썼고 대부분 한 곳에서만 확인했습니다.
 - **UPROXX 시음**: 한 필자의 시음이라 제조사 설명과 다를 수 있습니다. 시음은 번호로, 제품 이름은 뒤쪽 순위표로 적혀 있어 번호를 맞춰 연결했습니다.
@@ -232,3 +232,149 @@
 | ki-one-tiger | - | - | - | GQ | - |
 | ki-one-eagle | - | - | - | GQ | - |
 | ki-one-unicorn | - | - | - | GQ | - |
+
+## 6차 묶음: 빈칸 채우기
+
+2026년 12월 27일에 확인했습니다. 빈 칸은 이번에 바뀐 것이 없다는 뜻이며, 앞 표의 "-"가 여기서 채워졌으면 이 표를 따릅니다. 메모가 있고 칸이 비어 있으면 찾았지만 넣지 못한 것입니다.
+
+| 기호 | 페이지 |
+|---|---|
+| 6-1 | https://www.thewhiskyexchange.com/p/17985/balvenie-14-year-old-caribbean-cask |
+| 6-2 | https://en.wikipedia.org/wiki/List_of_whisky_distilleries_in_Scotland |
+| 6-3 | https://dailyshot.co/blog/glendronach-lineup-price-guide-d245d1d1 |
+| 6-4 | https://www.thewhiskyexchange.com/p/71229/aberlour-12-year-old-double-cask-gift-box |
+| 6-5 | https://dailyshot.co/blog/arran-lineup-price-guide-116db55b |
+| 6-6 | https://www.thewhiskyexchange.com/p/3395/laphroaig-10-year-old |
+| 6-7 | https://en.wikipedia.org/wiki/Ballantine%27s |
+| 6-8 | https://www.masterofmalt.com/whiskies/famous-grouse-blended-scotch-whisky/ |
+| 6-9 | https://dailyshot.co/blog/jim-beam-lineup-price-guide-0b553efa |
+| 6-10 | https://dailyshot.co/blog/woodford-reserve-lineup-price-guide-5b2da77c |
+| 6-11 | https://en.wikipedia.org/wiki/Four_Roses |
+| 6-12 | https://uproxx.com/?p=403792287 |
+| 6-13 | https://en.wikipedia.org/wiki/Old_Bushmills_Distillery |
+| 6-14 | https://en.wikipedia.org/wiki/Redbreast_(whiskey) |
+| 6-15 | https://www.thewhiskyexchange.com/p/29388/hibiki-harmony |
+| 6-16 | https://www.thewhiskyexchange.com/p/2928/nikka-from-the-barrel |
+| 6-17 | https://en.wikipedia.org/wiki/Nikka_Whisky_Distilling |
+| 6-18 | https://www.thewhiskyexchange.com/p/64489/balvenie-16-year-old-french-oak-pineau-cask-finish |
+| 6-19 | https://www.whiskymag.com/tastings/the-balvenie-aged-21-years-portwood/ |
+| 6-20 | https://www.thewhiskyexchange.com/p/55314/macallan-15-year-old-double-cask |
+| 6-21 | https://www.masterofmalt.com/whiskies/the-glenlivet/the-glenlivet-18-year-old-whisky/ |
+| 6-22 | https://www.thewhiskyexchange.com/p/2038/glenfarclas-15-year-old |
+| 6-23 | https://www.thewhiskyexchange.com/p/4132/oban-14-year-old |
+| 6-24 | https://www.thewhiskyexchange.com/p/1665/clynelish-14-year-old |
+| 6-25 | https://www.thewhiskyexchange.com/p/85985/glenmorangie-lasanta-15-year-old |
+| 6-26 | https://www.thewhiskyexchange.com/p/114/ardbeg-uigeadail |
+| 6-27 | https://www.thewhiskyexchange.com/p/10767/ardbeg-corryvreckan |
+| 6-28 | https://www.thewhiskyexchange.com/p/3414/laphroaig-quarter-casks |
+| 6-29 | https://www.thewhiskyexchange.com/p/5861/bowmore-15-year-old |
+| 6-30 | https://www.thewhiskyexchange.com/p/1619/caol-ila-12-year-old |
+| 6-31 | https://www.thewhiskyexchange.com/p/43962/port-charlotte-10-year-old |
+| 6-32 | https://www.thewhiskyexchange.com/p/40227/kilchoman-machir-bay |
+| 6-33 | https://www.whiskymag.com/tastings/glen-scotia-victoriana/ |
+| 6-34 | https://www.thewhiskyexchange.com/p/7936/auchentoshan-12-year-old |
+| 6-35 | https://www.thewhiskyexchange.com/p/7957/auchentoshan-three-wood |
+| 6-36 | https://www.masterofmalt.com/whiskies/glenkinchie/glenkinchie-12-year-old-whisky/ |
+| 6-37 | https://www.thewhiskyexchange.com/p/29625/cutty-sark-prohibition |
+| 6-38 | https://www.thewhiskyexchange.com/p/15235/jameson-black-barrel |
+| 6-39 | https://www.thewhiskyexchange.com/p/72727/bushmills-10-year-old-single-malt |
+| 6-40 | https://www.thewhiskyexchange.com/p/15320/green-spot |
+| 6-41 | https://uproxx.com/life/redbreast-irish-whiskey-ranked |
+| 6-42 | https://www.thewhiskyexchange.com/p/10251/four-roses-single-barrel-bourbon |
+| 6-43 | https://www.breakingbourbon.com/review/makers-mark-46-bourbon |
+| 6-44 | https://breakingbourbon.com/review/elijah-craig-small-batch |
+| 6-45 | https://www.breakingbourbon.com/review/rittenhouse-rye-bottled-in-bond |
+| 6-46 | https://www.thewhiskyexchange.com/p/23772/yamazaki-distillers-reserve |
+| 6-47 | https://dailyshot.co/blog/beginner-japanese-whisky-top5-31cbd804 |
+| 6-48 | https://www.thewhiskyexchange.com/p/2922/hakushu-12-year-old |
+| 6-49 | https://www.thewhiskyexchange.com/p/32762/miyagikyo-single-malt |
+| 6-50 | https://www.thewhiskyexchange.com/p/44794/the-chita-distillers-reserve |
+| 6-51 | https://www.thewhiskyexchange.com/p/10259/amrut-fusion |
+| 6-52 | https://www.thewhiskyexchange.com/p/51185/paul-john-nirvana |
+| 6-53 | https://www.thewhiskyexchange.com/p/67747/indri-trini-three-wood-indian-single-malt |
+| 6-54 | https://dailyshot.co/m/item/24384 |
+| 6-55 | https://dailyshot.co/m/item/24648?item=621200 |
+| 6-56 | https://dailyshot.co/m/item/26481 |
+
+| id | 향 | 맛 | 끝맛 | 역사 | 가격 (기준일) | 메모 |
+|---|---|---|---|---|---|---|
+| balvenie-14-caribbean-cask | 6-1 | 6-1 | 6-1 | 6-2 |  |  |
+| macallan-12-sherry-oak |  |  |  | 6-2 |  | 역사의 셰리 통 내용은 앞 표의 MC(데일리샷). |
+| macallan-12-double-cask |  |  |  | 6-2 |  |  |
+| glenmorangie-original-12 |  |  |  |  |  | 데일리샷과 The Whisky Exchange 모두 감귤·복숭아·바닐라·아몬드·코코넛을 나누지 않고 적음. |
+| glendronach-12 |  |  |  | 6-2 | 6-3, 1곳 (2026-12-08) |  |
+| aberlour-12-double-cask | 6-4 | 6-4 |  |  |  | 끝맛 설명 없음. |
+| singleton-dufftown-12 |  |  |  | 6-2 |  |  |
+| highland-park-12 |  |  |  | 6-2 |  |  |
+| arran-10 |  |  |  | 6-5 | 6-5, 1곳 (2026-12-21) |  |
+| laphroaig-10 | 6-6 | 6-6 |  |  |  | 향·맛은 영국판 40% 기준(국내 43%). |
+| ballantines-17 |  |  |  | 6-7 |  |  |
+| ballantines-21 |  |  |  | 6-7 |  |  |
+| famous-grouse | 6-8 | 6-8 | 6-8 | 6-8 |  |  |
+| jim-beam-white |  |  |  | 6-9 |  |  |
+| woodford-reserve |  |  |  | 6-10 |  | 1812년은 상품 설명 기준. 다른 곳과 대조하지 않음. |
+| four-roses-small-batch |  |  |  | 6-11 |  | 브랜드 창업자와 연도는 두 가지 설이 있어 쓰지 않음. |
+| evan-williams-black |  |  |  | 6-12 |  |  |
+| knob-creek-9 |  |  |  | 6-12 |  |  |
+| bushmills-original |  |  |  | 6-13 |  | The Whisky Exchange에는 고객 후기만 있고 나뉜 노트가 없음. |
+| redbreast-12 |  |  |  | 6-14 |  |  |
+| hibiki-harmony |  |  | 6-15 |  |  |  |
+| nikka-from-the-barrel | 6-16 | 6-16 |  |  |  | 끝맛 풍미 요소 없음. |
+| nikka-yoichi |  |  |  | 6-17 |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| kavalan-classic |  |  |  |  |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| crown-royal |  |  |  |  |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| balvenie-16-french-oak | 6-18 | 6-18 | 6-18 | 6-2 |  | 제조사 노트. |
+| balvenie-21-portwood | 6-19 | 6-19 | 6-19 | 6-2 |  |  |
+| macallan-15-double-cask | 6-20 | 6-20 | 6-20 | 6-2 |  | 제조사 노트. |
+| macallan-18-sherry-oak |  |  |  | 6-2 |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| glenlivet-18 | 6-21 | 6-21 | 6-21 |  |  |  |
+| glenfarclas-15 | 6-22 | 6-22 | 6-22 | 6-2 |  |  |
+| glendronach-15 | 6-3 | 6-3 | 6-3 | 6-2 | 6-3, 1곳 (2026-12-08) |  |
+| oban-14 | 6-23 | 6-23 | 6-23 | 6-2 |  | 제조사 노트. |
+| clynelish-14 | 6-24 | 6-24 |  | 6-2 |  | 끝맛은 출처에 나뉘어 있지 않음. |
+| edradour-10 |  |  |  | 6-2 |  | 판매처 설명(꿀·오일 질감)이 나뉘어 있지 않음. |
+| glenmorangie-lasanta-15 | 6-25 | 6-25 |  |  |  | 끝맛 설명 없음. |
+| ardbeg-uigeadail | 6-26 | 6-26 | 6-26 |  |  |  |
+| ardbeg-corryvreckan | 6-27 | 6-27 | 6-27 |  |  | 제조사 노트. |
+| laphroaig-quarter-cask | 6-28 | 6-28 | 6-28 |  |  |  |
+| lagavulin-8 |  |  |  |  |  | The Whisky Exchange에는 '연기와 달콤한 향신료' 정도만 있고 나뉘어 있지 않음. |
+| bowmore-15 | 6-29 | 6-29 | 6-29 |  |  |  |
+| caol-ila-12 | 6-30 | 6-30 | 6-30 | 6-2 |  |  |
+| port-charlotte-10 | 6-31 | 6-31 | 6-31 | 6-2 |  |  |
+| kilchoman-machir-bay | 6-32 | 6-32 | 6-32 | 6-2 |  | 제조사 노트. |
+| scapa-10 |  |  |  | 6-2 |  | The Whisky Exchange 설명(파인애플·망고·커스터드·바나나)이 나뉘어 있지 않음. |
+| glen-scotia-victoriana | 6-33 | 6-33 | 6-33 | 6-2 |  |  |
+| auchentoshan-12 | 6-34 | 6-34 | 6-34 | 6-2 |  | 제조사 노트. |
+| auchentoshan-three-wood | 6-35 | 6-35 | 6-35 | 6-2 |  | 제조사 노트. |
+| glenkinchie-12 | 6-36 | 6-36 | 6-36 | 6-2 |  | 판매처에 나뉜 설명 없음(풍미 태그: 오렌지·꿀·맥아·바닐라). |
+| cutty-sark-prohibition |  |  |  | 6-37 |  | The Whisky Exchange에는 고객 후기 1건만 있어 맛에 쓰지 않음. |
+| jameson-black-barrel | 6-38 | 6-38 | 6-38 |  |  |  |
+| bushmills-10 | 6-39 | 6-39 |  | 6-13 |  | 끝맛 설명 없음. |
+| green-spot | 6-40 | 6-40 | 6-40 | 6-40 |  |  |
+| redbreast-15 | 6-41 | 6-41 | 6-41 | 6-14 |  | The Whisky Exchange에는 과일·향신료·구운 나무로만 적혀 있어 나누지 않음. 본문 문장 안에서 향·맛·끝을 구분해 적은 것. |
+| teeling-small-batch |  |  |  |  |  | 판매처에는 고객 후기 외에 나뉜 설명이 없음. |
+| four-roses-single-barrel | 6-42 | 6-42 | 6-42 | 6-11 |  | 제품 전반의 노트로, 특정 통의 시음이 아님. |
+| makers-mark-46 | 6-43 | 6-43 | 6-43 |  |  |  |
+| elijah-craig-small-batch | 6-44 | 6-44 | 6-44 | 6-44 |  |  |
+| blantons-original |  |  |  |  |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| rittenhouse-rye-bottled-in-bond | 6-45 | 6-45 | 6-45 | 6-45 |  | The Whisky Exchange 노트가 나뉘어 있지 않음(꿀·오크·담배·캐러멜·계피·오렌지). |
+| gentleman-jack |  |  |  |  |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| yamazaki-distillers-reserve | 6-46 | 6-46 | 6-46 | 6-47 |  |  |
+| hakushu-12 | 6-48 | 6-48 | 6-48 | 6-48 |  |  |
+| hakushu-distillers-reserve |  |  |  | 6-48 |  |  |
+| nikka-miyagikyo | 6-49 | 6-49 | 6-49 | 6-17 |  |  |
+| chita-distillers-reserve | 6-50 | 6-50 |  | 6-47 |  | 끝맛 설명 없음. |
+| kavalan-solist-vinho-barrique |  |  |  |  |  | 향·맛·끝맛이 나뉜 제품 페이지를 찾지 못함. |
+| amrut-fusion | 6-51 | 6-51 | 6-51 | 6-51 |  |  |
+| paul-john-nirvana | 6-52 | 6-52 |  | 6-52 |  | 끝맛 설명 없음. |
+| indri-trini | 6-53 | 6-53 |  | 6-53 |  | 끝맛 설명 없음. |
+| ki-one-tiger | 6-54 | 6-54 | 6-54 | 6-54 | 6-54, 1곳 (2026-12-27) | 최저가는 페이지 설명 기준. 화면 매장 가격 112,000원. 페이지에 날짜가 없어 픽업 예정일(12월 27~28일)로 시점을 잡음. |
+| ki-one-eagle | 6-55 | 6-55 | 6-55 | 6-55 | 6-55, 1곳 (2026-12-27) | 최저가는 페이지 설명 기준. 화면 매장 가격 103,000원. 페이지에 날짜가 없어 픽업 예정일(12월 27~28일)로 시점을 잡음. |
+| ki-one-unicorn | 6-56 | 6-56 | 6-56 |  | 6-56, 1곳 (2026-12-27) | 최저가는 페이지 설명 기준. 화면 매장 가격 129,000원. 페이지에 날짜가 없어 픽업 예정일(12월 27~28일)로 시점을 잡음. |
+
+
+## 검수 때 고친 것
+
+- 글렌킨치, 글렌 스코시아: 다른 설립 연도도 전해져 연도를 뺐습니다.
+- 클라이넬리시: 1967년은 지금의 증류소 기준임을 적었습니다.
+- 발렌타인 창업자 표기를 브랜드 이름과 맞췄고, 놉 크릭의 회사 이름을 다른 항목과 같게 했습니다.

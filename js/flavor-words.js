@@ -12,14 +12,14 @@
 // [낱말, 태그 id]
 const TABLE = [
   // 과일
-  ['사과', 'nose-apple'],
+  ['사과 -사과꽃', 'nose-apple'],
   ['=배', 'nose-pear'],
   ['레몬, 라임, 오렌지, 귤, 자몽, 시트러스', 'nose-citrus'],
   ['복숭아, 살구', 'nose-peach'],
   ['베리, 딸기, 체리, 블랙커런트, 붉은 과일', 'nose-berry'],
   ['건포도, 말린 과일, 자두, 대추, 무화과', 'nose-raisin palate-dried-fruit finish-dried-fruit'],
   ['바나나, 망고, 파인애플, 열대', 'nose-tropical'],
-  ['사과 -구운 사과 -말린 사과 -사과 사탕 -캐러멜 사과, 레몬 -레몬 사탕, 라임, 오렌지, 귤, 자몽, 시트러스, 상큼, 새콤', 'palate-fresh-fruit finish-fresh-fruit'],
+  ['사과 -사과꽃 -구운 사과 -말린 사과 -사과 사탕 -캐러멜 사과, 레몬 -레몬 사탕, 라임, 오렌지, 귤, 자몽, 시트러스, 상큼, 새콤', 'palate-fresh-fruit finish-fresh-fruit'],
   ['복숭아, 살구, 바나나, 망고, 파인애플, 멜론, 열대, 잘 익은 과일', 'palate-ripe-fruit'],
   // 달콤함
   ['바닐라', 'nose-vanilla'],
@@ -35,12 +35,12 @@ const TABLE = [
   ['쌉쌀, 쌉싸름, 쓴맛', 'palate-bitter'],
   // 연기
   ['연기, 피트, 훈연, 훈제, 모닥불', 'nose-smoke palate-smoke finish-smoke'],
-  ['숯, 탄내, 탄맛, 그을', 'nose-char palate-burnt'],
+  ['숯, 탄내, 탄맛, 그을 -그을린 레몬', 'nose-char palate-burnt'],
   ['소독약, 요오드, 반창고', 'nose-medicinal finish-medicinal'],
   ['^흙, 이끼', 'nose-earth'],
   // 꽃과 풀
   ['꽃 -꽃꿀 -불꽃, 장미', 'nose-flower palate-floral finish-floral'],
-  ['=풀, 풀잎, 잔디, 건초', 'nose-grass'],
+  ['=풀, 풀밭, 풀잎, 잔디, 건초', 'nose-grass'],
   ['홍차, 녹차, 찻잎', 'nose-tea'],
   ['허브, =풀, 풀잎', 'palate-herbal finish-herbal'],
   // 향신료
