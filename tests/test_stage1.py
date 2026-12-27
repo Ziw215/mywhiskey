@@ -57,9 +57,11 @@ class Site:
         if not real:  # 사전이 늘어도 숫자가 흔들리지 않게 59종 견본을 쓴다. 실제 사전은 test_real_dict.py가 본다
             for name, data in DICT_59.items():
                 (self.app / f"data/{name}.json").write_text(json.dumps(data, ensure_ascii=False))
+            for path in (self.app / "bottles").glob("*.webp"):  # 병 사진이 늘어도 흔들리지 않게 비우고, 필요한 테스트가 넣는다
+                path.unlink()
             subprocess.run([sys.executable, self.app / "tools/update_sw.py"], check=True, capture_output=True)
             # 테스트 서버는 바뀐 시각을 초 단위로만 견준다. 곧바로 새 배포를 흉내 내도 알아채게 과거로 돌린다
-            for name in ("sw.js", *(f"data/{n}.json" for n in DICT_59)):
+            for name in ("sw.js", "bottles/index.json", *(f"data/{n}.json" for n in DICT_59)):
                 os.utime(self.app / name, (time.time() - 60,) * 2)
         self.port = 0
         self.start()

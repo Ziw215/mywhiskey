@@ -324,6 +324,240 @@
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+    },
+    "jack-daniels-old-no-7": {
+      "title": "Jack Daniels bottle.jpg",
+      "author": "Clément Bucco-Lechat",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Jack_Daniels_bottle.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "jack-daniels-single-barrel-select": {
+      "title": "Jack Daniel's Single Barrel Select (8241586283).jpg",
+      "author": "warrenski",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Jack_Daniel's_Single_Barrel_Select_(8241586283).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "jameson-black-barrel": {
+      "title": "Jameson Signature Reserve & Jameson Black Barrel Select Reserve.jpg",
+      "author": "Iceman7840",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Jameson_Signature_Reserve_%26_Jameson_Black_Barrel_Select_Reserve.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "jameson": {
+      "title": "Jameson Irish Whiskey.JPG",
+      "author": "Datenralfi",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Datenralfi",
+      "source": "https://commons.wikimedia.org/wiki/File:Jameson_Irish_Whiskey.JPG",
+      "license": "CC BY-SA 3.0 de",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "glenlivet-12": {
+      "title": "The Glenlivet - 12 yr Single Malt.JPG",
+      "author": "ChickenFalls",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:ChickenFalls",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Glenlivet_-_12_yr_Single_Malt.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "johnnie-walker-gold-reserve": {
+      "title": "Johnnie Walker Gold Label Reserve.jpg",
+      "author": "Iceman7840",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Gold_Label_Reserve.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "highland-park-12": {
+      "title": "Highland Park 12 Years Old Single Malt.JPG",
+      "author": "Datenralfi",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Datenralfi",
+      "source": "https://commons.wikimedia.org/wiki/File:Highland_Park_12_Years_Old_Single_Malt.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "laphroaig-10": {
+      "title": "Laphroaig - 10 years old - Scotch Whisky.JPG",
+      "author": "Datenralfi",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Datenralfi",
+      "source": "https://commons.wikimedia.org/wiki/File:Laphroaig_-_10_years_old_-_Scotch_Whisky.JPG",
+      "license": "CC BY-SA 3.0 de",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "bowmore-12": {
+      "title": "Bowmore12yo.jpg",
+      "author": "Keeezawa",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Keeezawa",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowmore12yo.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "glenallachie-12": {
+      "title": "Glen allachie 12yo.jpg",
+      "author": "Keeezawa",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Keeezawa",
+      "source": "https://commons.wikimedia.org/wiki/File:Glen_allachie_12yo.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "hakushu-distillers-reserve": {
+      "title": "Yamazaki,Hakushu,Hibiki.JPG",
+      "author": "Satoru Shimizu",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Satoru_Shimizu",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamazaki,Hakushu,Hibiki.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "famous-grouse": {
+      "title": "Famous Grouse.JPG",
+      "author": "Popperipopp",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Popperipopp",
+      "source": "https://commons.wikimedia.org/wiki/File:Famous_Grouse.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "auchentoshan-three-wood": {
+      "title": "Auchentoshan family.jpg",
+      "author": "Chtotakoeosen",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Chtotakoeosen",
+      "source": "https://commons.wikimedia.org/wiki/File:Auchentoshan_family.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "auchentoshan-12": {
+      "title": "Auchentoshan 12.jpg",
+      "author": "Nebydlogop",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Nebydlogop",
+      "source": "https://commons.wikimedia.org/wiki/File:Auchentoshan_12.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "nikka-from-the-barrel": {
+      "title": "Nikka Whisky From The Barrel 50cl Bottle.jpg",
+      "author": "Hispania",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Hispania",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikka_Whisky_From_The_Barrel_50cl_Bottle.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "glenlivet-18": {
+      "title": "The Glenlivet 12, 15 and 18.jpg",
+      "author": "CCFoodTravel.com",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:The_Glenlivet_12,_15_and_18.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "glenfiddich-12": {
+      "title": "Glenfiddich12yo.jpg",
+      "author": "Sternzeichen:Mann",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Sternzeichen%3AMann",
+      "source": "https://commons.wikimedia.org/wiki/File:Glenfiddich12yo.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "four-roses-small-batch": {
+      "title": "Four Roses Small Batch Bourbon.jpg",
+      "author": "King4120",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:King4120",
+      "source": "https://commons.wikimedia.org/wiki/File:Four_Roses_Small_Batch_Bourbon.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "glendronach-12": {
+      "title": "Ruou whisky glendronach.jpg",
+      "author": "Thanhtour",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Thanhtour",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruou_whisky_glendronach.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "glendronach-15": {
+      "title": "Ruou whisky glendronach.jpg",
+      "author": "Thanhtour",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Thanhtour",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruou_whisky_glendronach.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "glen-scotia-victoriana": {
+      "title": "Glen Scotia Victoriana Single Malt .jpg",
+      "author": "Abbieclements",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Abbieclements",
+      "source": "https://commons.wikimedia.org/wiki/File:Glen_Scotia_Victoriana_Single_Malt_.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "잔을 잘라 내고, 잔에 가린 가장자리를 반대쪽 그림으로 채우고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "green-spot": {
+      "title": "Green Spot and Yellow Spot Irish Whiskey.jpg",
+      "author": "Matt Wunderle",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Spot_and_Yellow_Spot_Irish_Whiskey.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "buffalo-trace": {
+      "title": "Buffalo Trace.JPG",
+      "author": "Craiglduncan",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Craiglduncan",
+      "source": "https://commons.wikimedia.org/wiki/File:Buffalo_Trace.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "springbank-15": {
+      "title": "Springbank15yo s.jpg",
+      "author": "BjörnR",
+      "authorUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Springbank15yo_s.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "배경과 그림자를 지우고, 작은 사진을 키움"
+    },
+    "knob-creek-9": {
+      "title": "Knob Creek bottle2.JPG",
+      "author": "LittleGun",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:LittleGun",
+      "source": "https://commons.wikimedia.org/wiki/File:Knob_Creek_bottle2.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File%3AKnob_Creek_bottle2.JPG",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+    },
+    "nikka-miyagikyo": {
+      "title": "Miyagikyou bottle.jpg",
+      "author": "KASEI",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:KASEI",
+      "source": "https://commons.wikimedia.org/wiki/File:Miyagikyou_bottle.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "배경과 그림자를 지우고, 크기를 줄임"
     }
   }
 }

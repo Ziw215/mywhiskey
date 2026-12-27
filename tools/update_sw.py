@@ -12,7 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-images = sorted((ROOT / "bottles").glob("*.webp"))
+images = sorted((ROOT / "bottles").glob("*.webp"), key=lambda p: p.stem)
 index_path = ROOT / "bottles/index.json"
 index_text = json.dumps({"images": [p.stem for p in images]}, ensure_ascii=False, indent=2) + "\n"
 
