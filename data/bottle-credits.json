@@ -8,7 +8,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:The_Balvenie_DoubleWood.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤"
+      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤, 색과 밝기를 맞춤"
     },
     "dalmore-12": {
       "title": "Dalmore 12yo.jpg",
@@ -17,7 +17,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Dalmore_12yo.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤"
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 맞춤, 색과 밝기를 맞춤"
     },
     "talisker-10": {
       "title": "Talisker 10 Jahre alt, 2022er Edition, mit Geschenkverpackung.JPG",
@@ -44,7 +44,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Red_Label_2.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 기울기를 바로잡고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "johnnie-walker-green-15": {
       "title": "Johnnie Walker Greenlabel15yo.jpg",
@@ -107,7 +107,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Oban_14yo.jpg",
       "license": "Public domain",
       "licenseUrl": "https://commons.wikimedia.org/wiki/File%3AOban_14yo.jpg",
-      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "bowmore-15": {
       "title": "Bowmore 15yo.jpg",
@@ -125,7 +125,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Laphroaig_Quarter_Cask.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "suntory-kakubin": {
       "title": "Suntory Kakubin.jpg",
@@ -134,7 +134,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Suntory_Kakubin.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "yamazaki-distillers-reserve": {
       "title": "Yamazaki NA 180ml (cropped).jpg",
@@ -170,7 +170,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Caol_Ila_Aged_12_Years.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "cutty-sark-prohibition": {
       "title": "Cutty Sark and Cutty Sark Prohibition.jpg",
@@ -215,7 +215,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Lagavulin_Single_Islay_Malt_16.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "woodford-reserve": {
       "title": "Woodford.jpg",
@@ -287,7 +287,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:W_L_Weller.JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "wild-turkey-rare-breed": {
       "title": "Wild Turkey Rare Breed.jpg",
@@ -296,7 +296,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Wild_Turkey_Rare_Breed.jpg",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "evan-williams-black": {
       "title": "Evan Williams.JPG",
@@ -305,7 +305,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Evan_Williams.JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "balvenie-14-caribbean-cask": {
       "title": "Balvenie 14.jpg",
@@ -314,7 +314,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Balvenie_14.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "상자를 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "jim-beam-white": {
       "title": "Jim Bean Kentucky Straight Bourbon (2025-12-19).jpg",
@@ -341,7 +341,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Jack_Daniel's_Single_Barrel_Select_(8241586283).jpg",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "jameson-black-barrel": {
       "title": "Jameson Signature Reserve & Jameson Black Barrel Select Reserve.jpg",
@@ -368,7 +368,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:The_Glenlivet_-_12_yr_Single_Malt.JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "johnnie-walker-gold-reserve": {
       "title": "Johnnie Walker Gold Label Reserve.jpg",
@@ -413,7 +413,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Glen_allachie_12yo.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "hakushu-distillers-reserve": {
       "title": "Yamazaki,Hakushu,Hibiki.JPG",
@@ -422,7 +422,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Yamazaki,Hakushu,Hibiki.JPG",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "famous-grouse": {
       "title": "Famous Grouse.JPG",
@@ -431,7 +431,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Famous_Grouse.JPG",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "auchentoshan-three-wood": {
       "title": "Auchentoshan family.jpg",
@@ -440,7 +440,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Auchentoshan_family.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "auchentoshan-12": {
       "title": "Auchentoshan 12.jpg",
@@ -458,7 +458,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Nikka_Whisky_From_The_Barrel_50cl_Bottle.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "배경과 그림자를 지우고, 작은 사진을 키움"
+      "changes": "배경과 그림자를 지우고, 작은 사진을 키움, 색과 밝기를 맞춤"
     },
     "glenlivet-18": {
       "title": "The Glenlivet 12, 15 and 18.jpg",
@@ -476,7 +476,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Glenfiddich12yo.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "상자와 잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "four-roses-small-batch": {
       "title": "Four Roses Small Batch Bourbon.jpg",
@@ -485,7 +485,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Four_Roses_Small_Batch_Bourbon.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "glendronach-12": {
       "title": "Ruou whisky glendronach.jpg",
@@ -494,7 +494,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ruou_whisky_glendronach.jpg",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움, 색과 밝기를 맞춤"
     },
     "glendronach-15": {
       "title": "Ruou whisky glendronach.jpg",
@@ -503,7 +503,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ruou_whisky_glendronach.jpg",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움, 색과 밝기를 맞춤"
     },
     "glen-scotia-victoriana": {
       "title": "Glen Scotia Victoriana Single Malt .jpg",
@@ -512,7 +512,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Glen_Scotia_Victoriana_Single_Malt_.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "잔을 잘라 내고, 잔에 가린 가장자리를 반대쪽 그림으로 채우고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 잔에 가린 가장자리를 반대쪽 그림으로 채우고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "green-spot": {
       "title": "Green Spot and Yellow Spot Irish Whiskey.jpg",
@@ -521,7 +521,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Green_Spot_and_Yellow_Spot_Irish_Whiskey.jpg",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움"
+      "changes": "옆의 병을 잘라 내고, 배경과 그림자를 지우고, 작은 사진을 키움, 색과 밝기를 맞춤"
     },
     "buffalo-trace": {
       "title": "Buffalo Trace.JPG",
@@ -530,7 +530,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Buffalo_Trace.JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임"
+      "changes": "잔을 잘라 내고, 배경과 그림자를 지우고, 크기를 줄임, 색과 밝기를 맞춤"
     },
     "springbank-15": {
       "title": "Springbank15yo s.jpg",
@@ -539,7 +539,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Springbank15yo_s.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "배경과 그림자를 지우고, 작은 사진을 키움"
+      "changes": "배경과 그림자를 지우고, 작은 사진을 키움, 색과 밝기를 맞춤"
     },
     "knob-creek-9": {
       "title": "Knob Creek bottle2.JPG",

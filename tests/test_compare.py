@@ -4,7 +4,7 @@ import re
 
 from playwright.sync_api import expect
 
-from test_stage1 import XSS, add, heading, main, shot, until
+from test_stage1 import XSS, YEAR, add, heading, main, shot, until
 from test_stage3 import file, jpeg, new, photo_count, put
 
 TESTS = []
@@ -182,8 +182,8 @@ def 같은_시각과_빈_값(page, site):
     ])
     page.goto(site.url + "#/compare/glenfiddich-12")
     expect(page.locator("#pick-before")).to_have_value("a")  # 먼저 적은 것이 이전
-    expect(page.locator("#pick-before option:checked")).to_have_text("1번째, 12월 1일 오후 8:00")
-    expect(page.locator("#pick-after option:checked")).to_have_text("2번째, 12월 1일 오후 8:00")
+    expect(page.locator("#pick-before option:checked")).to_have_text(f"1번째, {YEAR}12월 1일 오후 8:00")
+    expect(page.locator("#pick-after option:checked")).to_have_text(f"2번째, {YEAR}12월 1일 오후 8:00")
     expect(page.locator(".compare__pair-preference")).to_have_text("고른 두 기록의 선호도: 이전 4, 이번 안 적음")
     expect(page.get_by_text("두 기록 모두 고른 태그가 없어요.")).to_be_visible()
     expect(page.locator(".flow li")).to_have_count(1)

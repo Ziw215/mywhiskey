@@ -10,7 +10,7 @@ import tarfile
 
 from playwright.sync_api import expect
 
-from test_stage1 import DICT_59, ROOT, add, fill, heading, main, rows, save, shot, until
+from test_stage1 import DICT_59, ROOT, YEAR, add, fill, heading, main, rows, save, shot, until
 
 TESTS = []
 ITEMS = DICT_59["whiskies"]["whiskies"]
@@ -229,7 +229,7 @@ def 사전에서_누르면_정보가_먼저다(page, site):
     fill(page, pref=6, line="연기가 세다", wall="2026-12-19T21:12")
     save(page)
     # 저장하면 정보 화면으로 돌아온다
-    expect(page.locator(".summary__sub")).to_have_text("1번 마심, 최근 12월 19일")
+    expect(page.locator(".summary__sub")).to_have_text(f"1번 마심, 최근 {YEAR}12월 19일")
     expect(page.locator(".summary__quote")).to_have_text("“연기가 세다”")
     expect(page.get_by_role("button", name="다시 기록하기")).to_be_visible()
     expect(page.locator(".spot--tasted")).to_have_count(1)
@@ -429,7 +429,7 @@ def 다_모은_기록은_사전이_늘어도_남는다(page, site):
     update(page)
     expect_count(page, "대만", 1, 2, ", 1종일 때 완성")
     label(page, "대만").click()
-    expect(page.locator(".badge--past")).to_have_text("8월 20일, 1종일 때 완성")
+    expect(page.locator(".badge--past")).to_have_text(f"{YEAR}8월 20일, 1종일 때 완성")
     shot(page, "past-complete", full=False)
     page.goto(site.url + "#/whisky/kavalan-classic")
     page.click(".records a")

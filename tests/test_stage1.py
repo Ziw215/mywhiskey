@@ -47,6 +47,10 @@ class Server(http.server.ThreadingHTTPServer):
         pass  # 화면을 옮기며 끊긴 요청
 
 
+# 견본 기록은 2026년 것이다. 앱은 올해가 아닌 날짜에 연도를 붙인다.
+YEAR = "" if time.localtime().tm_year == 2026 else "2026년 "
+
+
 class Site:
     """저장소 사본을 하위 경로로 서빙한다. 사본이라 파일을 바꿔 새 배포를 흉내 낼 수 있다."""
 
@@ -485,12 +489,12 @@ def 병_이미지는_목록에_있을_때만_불러온다(page, site):
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
     page.reload()
     page.click("text=새로 고침")
-    img = page.locator(".hero .bottle--photo img")
+    img = page.locator(".hero .bottle img")
     expect(img).to_be_visible()
     until(page, "document.querySelector('.hero img')?.naturalWidth === 300")
     shot(page, "12-bottle-photo", full=False)
     page.goto(site.url + "#/")
-    expect(page.locator(".shelf .bottle--photo img")).to_be_visible()
+    expect(page.locator(".shelf .bottle img")).to_be_visible()
     shot(page, "13-bottle-photo-shelf", full=False)
 
 

@@ -23,7 +23,7 @@
   flex: none; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
   background: var(--niche);
 }
-.spot--tasted { background: var(--niche-tasted); }
+.spot--tasted { background: var(--niche-tasted) var(--copper); }
 .spot--tasted .bottle__cap { fill: #7A412B; }
 .spot--small { width: 48px; height: 66px; padding: 4px 4px 3px; border-radius: 6px; }
 .spot--large { width: 116px; height: 236px; padding: 10px; border-radius: 10px; }

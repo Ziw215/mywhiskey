@@ -288,7 +288,7 @@ def 태그_하나를_본다(page, site):
     heading(page, "연기향")
     expect(page.get_by_text("3종에서 느꼈고, 선호도는 5에서 8까지 갈렸어요.")).to_be_visible()
     text = [" ".join(t.split()) for t in page.locator(".tag-record").all_inner_texts()]
-    assert [t.split("월")[0] for t in text] == ["라가불린 16년 11", "조니워커 블랙 라벨 12", "같은 술의 지난 기록 11", "같은 술의 지난 기록 10", "아드벡 10년 12", "같은 술의 지난 기록 11", "글렌리벳 12년 12"], text
+    assert [t.replace("2026년 ", "").split("월")[0] for t in text] == ["라가불린 16년 11", "조니워커 블랙 라벨 12", "같은 술의 지난 기록 11", "같은 술의 지난 기록 10", "아드벡 10년 12", "같은 술의 지난 기록 11", "글렌리벳 12년 12"], text
     assert "세기 안 적음" in text[1] and "안 적음" in text[1] and "이 기록에서는 안 고름" in text[4] and "안 적음" in text[6], text
     expect(page.locator(".tag-record .pref-label")).to_have_text([re.compile("8$"), re.compile("7$"), re.compile("5$")])  # 평균에 넣은 것만 라벨
     shot(page, "T2-tag")

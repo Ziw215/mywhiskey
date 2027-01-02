@@ -4,18 +4,18 @@
 // FILES는 { 파일: 내용의 SHA-256 앞부분 }.
 // 앱 파일이 바뀌면 VERSION이 바뀌고, 브라우저는 새 묶음을 통째로 받은 뒤 옛 묶음을 지운다.
 /* generated:start */
-const VERSION = '2af163f9f509';
+const VERSION = '46164e189c4f';
 const FILES = {
   "index.html": "d1f62d08ff3aad37",
   "manifest.webmanifest": "8bcd03bd44a60881",
   "bottles/index.json": "1a1f5a51d1166fd7",
-  "data/bottle-credits.json": "e68d170f3833bc99",
+  "data/bottle-credits.json": "0475b1d46d66453b",
   "data/details.json": "c2515caf5bb7959a",
   "data/whiskies.json": "53c6729fd0499adb",
   "css/base.css": "b29044fc196a0401",
   "css/compare.css": "e7e3215722cffbc6",
   "css/components.css": "1c8906b081e3c926",
-  "css/dict.css": "a3029580c6a59cec",
+  "css/dict.css": "27e48804c8411c92",
   "css/photo.css": "738c1b64144c35d1",
   "css/record.css": "0baa17add4a2101b",
   "css/screens.css": "3ace268b6ed9039e",
@@ -25,7 +25,7 @@ const FILES = {
   "js/backup.js": "66219603363a975c",
   "js/compare.js": "1a2ed0a83dcbfa20",
   "js/components/bars.js": "1a08d4ddeb18589e",
-  "js/components/bottle.js": "f07feb0bd74ab507",
+  "js/components/bottle.js": "221da2273dae624b",
   "js/components/celebrate.js": "3b9908cfb6e81ec6",
   "js/components/color-picker.js": "e2c73eddda24def2",
   "js/components/dict-list.js": "008064279be29b79",

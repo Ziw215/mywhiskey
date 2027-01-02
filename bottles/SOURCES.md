@@ -71,6 +71,8 @@
 | knob-creek-9 | 2009-11-15 | **이전 라벨로 보임.** 2009년 사진. 비스듬한 각도, 마신 병 |
 | nikka-miyagikyo | 2014-11-24 | **이전 라벨로 보임.** 숙성 연수가 없는 500ml 병 |
 
+2027-01-02에 조명 때문에 튀는 27장의 색과 밝기를 맞췄습니다(bottle-credits.json의 changes에 적음): buffalo-trace, evan-williams-black, weller-special-reserve, oban-14, wild-turkey-rare-breed, balvenie-14-caribbean-cask, balvenie-12-doublewood, glenfiddich-12, famous-grouse, caol-ila-12, springbank-15, nikka-from-the-barrel, four-roses-small-batch, hakushu-distillers-reserve, auchentoshan-three-wood, glendronach-12, glendronach-15, suntory-kakubin, johnnie-walker-red, dalmore-12, laphroaig-quarter-cask, glen-scotia-victoriana, glenallachie-12, jack-daniels-single-barrel-select, green-spot, lagavulin-16, glenlivet-12.
+
 ## 쓰지 않은 사진
 
 | id | 위키미디어 공용 파일 | 까닭 |

@@ -64,7 +64,7 @@ function drawnBottle(id) {
   return staticSvg(`<svg viewBox="0 0 ${w} ${height}" preserveAspectRatio="xMidYMax meet">
 <clipPath id="${clip}"><path d="${outline}"/></clipPath><path d="${outline}" fill="#2C5142"/>
 <g clip-path="url(#${clip})"><rect class="bottle__liquid" y="${liquid}" width="${w}" height="${height - liquid}" style="fill:${LIQUIDS[(hash >>> 4) % 4]}"/>
-<path d="M${w - 6} 0V${height}H${w}V0Z" fill="#14241F" opacity=".22"/><path d="M${cap + 2.5} 14V${liquid - 22}M4.5 ${liquid - 4}V${height - 8}" stroke="#F4F1DC" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></g>
+<path d="M${w - 6} 0V${height}H${w}V0Z" fill="#14241F" fill-opacity=".22"/><path d="M${cap + 2.5} 14V${liquid - 22}M4.5 ${liquid - 4}V${height - 8}" stroke="#F4F1DC" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".5"/></g>
 <rect class="bottle__cap" x="${cap}" y="2" width="10" height="11"/><path d="M3 ${label}H${w - 3}V${label + 21}H3Z" fill="#E4E6D6"/><path d="M${w / 2 - 5} ${label + 6}H${w / 2 + 5}M${w / 2 - 7} ${label + 11}H${w / 2 + 7}M${w / 2 - 4} ${label + 16}H${w / 2 + 4}" stroke="#6F8478" stroke-width="1.1"/>
 <path class="bottle__edge" d="${outline}" stroke-width="1"/></svg>`);
 }

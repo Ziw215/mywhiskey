@@ -61,6 +61,8 @@ def 연수가_다르면_섞이지_않는다(page, site):
     page.goto(site.url + "#/record")
     assert search(page, "글렌피딕 15") == ["글렌피딕 15년"]
     assert search(page, "글렌피딕 12") == ["글렌피딕 12년"]
+    page.goto(site.url + "#/")  # 같은 주소를 다시 열면 다시 그리는 사이에 친 글자가 사라질 수 있다
+    heading(page, "My 위스키")
     add(page, site, "글렌피딕 12년")  # 직접 쳐도 사전과 이어진다(사전 개편에서 바뀜)
     page.goto(site.url + "#/record")
     pick(page, "글렌피딕 15", "글렌피딕 15년")
@@ -171,7 +173,7 @@ def 이어진_위스키는_사전의_병_이미지를_쓴다(page, site):
     subprocess.run([sys.executable, site.app / "tools/update_sw.py"], check=True, capture_output=True)
     add_unlinked(page, site, "아드벡 10년")
     page.reload()
-    expect(page.locator('.hero .bottle--photo img')).to_have_attribute("src", "bottles/ardbeg-10.webp")
+    expect(page.locator('.hero .bottle img')).to_have_attribute("src", "bottles/ardbeg-10.webp")
     assert rows(page, "whiskies")[0]["id"].startswith("user-")
 
 
