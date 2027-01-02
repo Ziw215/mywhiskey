@@ -66,7 +66,7 @@
 .five__unknown { width: 38px; height: 34px; border: 1.5px dashed var(--text-sub); display: grid; place-items: center; font-size: 18px; }
 .spot--five { height: 78px; padding: 4px; border-radius: 6px; }
 .spot--five svg { width: 40px; height: 64px; }
-.spot--empty { border-style: dashed; }
+.spot--empty { border: 1.5px dashed var(--border-strong); background: none; }
 .taste .taste__lead { margin-top: 22px; font: 600 22px/1.35 var(--font-title); }
 .taste__lead ~ p { margin-top: 8px; color: var(--text-sub-raised); }
 .taste__record { margin-top: 18px; width: 100%; border: 1.5px solid var(--text); color: var(--text); font-weight: 600; }

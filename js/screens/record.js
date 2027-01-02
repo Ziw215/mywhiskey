@@ -258,9 +258,11 @@ function recordForm({
   const time = timeField({ form, change, editing, photoTime, isAlive: () => session.alive && el.isConnected });
   const optional = (id, text, field) => h('div', { class: 'field' },
     h('label', { for: id }, `${text} `, h('span', { class: 'field__optional' }, '선택')), field);
-  const rest = [
+  const verdict = [
     preferencePicker(form.preference, (value) => change({ preference: value })),
     optional('one-liner', '한줄평', oneLiner),
+  ];
+  const rest = [
     h('section', { class: 'field' }, h('h2', null, '사진 ', h('span', { class: 'field__optional' }, '선택, 6장까지')), photo.el),
     time.el,
     placeField({ form, change, drunk, hidden: hiddenPlaces }),
@@ -296,11 +298,14 @@ function recordForm({
     if (!guided) {
       paintPart();
       return [
-        note, whisky.nameEl, whisky.infoEl, offer,
+        // 이름, 선호도, 한줄평만으로 한 잔이 남는다. 나머지는 그 아래에 둔다.
+        note, whisky.nameEl, ...verdict,
+        h('p', { class: 'form__more' }, '더 남기고 싶다면'),
+        offer, whisky.infoEl,
         h('section', { class: 'field' }, h('h2', null, '색 ', h('span', { class: 'field__optional' }, '선택')), color),
         h('section', { class: 'field' },
           h('h2', null, '태그와 강도 ', h('span', { class: 'field__optional' }, '선택')),
-          h('p', { class: 'field__hint' }, '느낀 것을 고르고 얼마나 강했는지 남겨요. 좋고 싫음은 아래 선호도에 따로 적어요.'),
+          h('p', { class: 'field__hint' }, '느낀 것을 고르고 얼마나 강했는지 남겨요. 좋고 싫음은 위 선호도에 따로 적어요.'),
           quickAdder.el,
           h('div', { class: 'segments', role: 'group', 'aria-label': '언제 느꼈나요' }, partTabs), partHolder, intensity.el),
         ...rest,
@@ -309,7 +314,7 @@ function recordForm({
     if (step === 'start') return [note, whisky.nameEl, whisky.infoEl];
     const top = [note, stepper(step, hasPick, goSub), stepIntro(step)];
     if (step === 'color') return [...top, color];
-    if (step === 'final') return [...top, h('div', null, noTags, intensity.el, guideAdder.el), ...rest];
+    if (step === 'final') return [...top, h('div', null, noTags, intensity.el, guideAdder.el), ...verdict, ...rest];
     return [...top, partPickers[step].el, guideAdder.el, dictNote(step)];
   }
 
@@ -323,7 +328,7 @@ function recordForm({
   function paintBar() {
     const index = STEPS.indexOf(step);
     const back = () => h('button', { type: 'button', class: 'btn', onclick: () => goSub(STEPS[index - 1]) }, '이전');
-    const next = (text) => h('button', { type: 'button', class: 'btn btn--main', 'data-key': 'next', onclick: goNext }, text);
+    const next = (text, main = true) => h('button', { type: 'button', class: `btn${main ? ' btn--main' : ''}`, 'data-key': 'next', onclick: goNext }, text);
     const pair = (...children) => h('div', { class: 'actionbar__pair' }, children);
     let content;
     saveLabel = '저장';
@@ -341,7 +346,7 @@ function recordForm({
       const picked = step === 'color' ? colorName(form.color) : partTags(step).map((t) => tagName(tags, t.tagId)).join(', ');
       content = [
         h('div', { class: 'picked' }, h('p', null, picked && [h('span', null, `고른 ${STEP_NAMES[step]} `), picked]), saveButton),
-        pair(back(), next(picked ? `다음: ${STEP_NAMES[STEPS[index + 1]]}` : '건너뛰기')),
+        pair(back(), picked ? next(`다음: ${STEP_NAMES[STEPS[index + 1]]}`) : next('건너뛰기', false)),
       ];
     }
     if (!saving) saveButton.textContent = saveLabel;

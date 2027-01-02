@@ -18,26 +18,19 @@
 
 /* 병 자리 */
 .bottle__cap { fill: #C98462; }
-.bottle__edge { fill: none; stroke: #86BFA9; }
+.bottle__edge { fill: none; stroke: #16251F; }
 .spot {
   flex: none; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
-  border: 1.5px solid var(--border-strong);
+  background: var(--niche);
 }
-.spot--tasted { border-color: var(--copper); background: var(--copper); }
-.spot--tasted .bottle__cap { fill: var(--on-copper); }
-.spot--tasted .bottle__edge { stroke: var(--on-copper); }
+.spot--tasted { background: var(--niche-tasted); }
+.spot--tasted .bottle__cap { fill: #7A412B; }
 .spot--small { width: 48px; height: 66px; padding: 4px 4px 3px; border-radius: 6px; }
 .spot--large { width: 116px; height: 236px; padding: 10px; border-radius: 10px; }
-.spot--small svg { width: 36px; height: 54px; }
-.spot--large svg { width: 88px; height: 210px; }
+.spot--small svg { width: 40px; height: 59px; }
+.spot--large svg { width: 96px; height: 216px; }
 .spot svg { flex: none; }
 .spot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-/* 어두운 병 사진이 어두운 바탕에 묻히지 않게 */
-.spot:not(.spot--tasted) img, .bottle-shelf img, .complete__shelf img { filter: drop-shadow(0 0 1.5px rgb(221 227 208 / .7)); }
-
-/* 갈색 병이 구리색에 묻히지 않게 */
-.spot--tasted img { filter: drop-shadow(0 0 1px rgb(22 37 31 / .75)); }
-
 /* 사전 첫 화면 */
 .dict-home { padding: 28px var(--gutter) 0; }
 .dict-home__title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
@@ -52,7 +45,7 @@
 
 .bottle-shelf { margin-top: 18px; }
 .bottle-shelf__row {
-  height: 84px; padding: 0 4px; border-bottom: 2px solid var(--shelf);
+  height: 92px; padding: 8px 8px 0; border-radius: 8px 8px 0 0; background: var(--niche); border-bottom: 2px solid var(--shelf);
   display: flex; align-items: flex-end; gap: 4px;
 }
 .bottle-shelf__row svg, .bottle-shelf__row img { flex: 0 1 40px; min-width: 0; height: 74px; object-fit: contain; object-position: 50% 100%; }

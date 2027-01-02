@@ -26,6 +26,9 @@
   --label-selected: #1D4A3A;
   --on-label-selected: #F2F5EA;
 
+  --niche: linear-gradient(#5E7C6C, #3F5D4F); /* 병 자리. 어두운 병도 투명한 병도 드러나는 중간 밝기 */
+  --niche-tasted: linear-gradient(#E6A888, #C9835F);
+
   --font-title: 'Hahmlet', 'Noto Serif KR', 'Noto Serif CJK KR', 'AppleMyungjo', 'Nanum Myeongjo', serif;
   --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
 

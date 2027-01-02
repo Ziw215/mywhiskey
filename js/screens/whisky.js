@@ -28,7 +28,7 @@ export async function whiskyScreen({ id }) {
   const { whisky, tastings, preference } = entry;
   const latest = tastings[0];
   const [cover] = (await getPhotos(latest?.photoIds.slice(0, 1) ?? [])).values();
-  const drawing = () => bottle(whisky, 'bottle', { color: tastings.find((t) => t.color)?.color });
+  const drawing = () => bottle(whisky, 'hero', { color: tastings.find((t) => t.color)?.color });
   const quoted = tastings.find((t) => t.oneLiner);
 
   return {

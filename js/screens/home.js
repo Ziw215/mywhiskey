@@ -32,7 +32,7 @@ function row({ whisky, tastings, preference }, tags, photos) {
   const latest = tastings[0];
   // 대표 태그. 태그를 남긴 적이 없으면 한줄평
   const line = topTagNames(tastings, tags).join(', ') || latest.oneLiner;
-  const drawing = () => bottle(whisky, 'glass', { color: tastings.find((t) => t.color)?.color });
+  const drawing = () => bottle(whisky, 'shelf', { color: tastings.find((t) => t.color)?.color });
   const photo = photos.get(latest.photoIds[0]);
   return h('li', { class: 'shelf__item' },
     photo ? coverPhoto(photo, 'shelf', drawing) : drawing(),

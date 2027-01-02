@@ -1,5 +1,6 @@
 /* 기록 폼의 태그, 강도, 가이드와 백업 화면 */
 .form h2 { font-size: 18px; }
+.form__more { margin: 4px calc(-1 * var(--gutter)) -8px; padding: 20px var(--gutter) 0; border-top: 1px solid var(--divider); font: 600 20px/1.35 var(--font-title); }
 .topbar__corner { justify-self: end; }
 .topbar .topbar__corner button { max-width: none; padding: 0 12px; white-space: nowrap; }
 .topbar h1 { max-width: calc(min(100vw, var(--column)) - 220px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

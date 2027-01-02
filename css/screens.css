@@ -41,7 +41,7 @@
 .page-title { padding: 28px var(--gutter) 0; }
 
 /* 위스키 상세 */
-.hero { padding: 8px var(--gutter) 0; border-bottom: 2px solid var(--shelf); display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
+.hero { padding: 8px var(--gutter) 0; border-bottom: 2px solid var(--shelf); display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 20px; }
 .hero__text { align-self: center; padding-bottom: 20px; }
 .facts { margin-top: 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 10px; font-size: 15px; line-height: 1.45; }
 .facts dt { color: var(--text-sub); }
